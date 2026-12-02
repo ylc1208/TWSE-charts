@@ -193,27 +193,24 @@ def fetch_market_data(codes, period="6mo"):
 
 def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
                    bench_close: pd.Series, bench_turnover: pd.Series,
-                   short=10, long=40, norm_window=60, out_days=20):
-    """計算波段資金進駐強度 (X) 與 推力動能 (Y) — 對齊主流波段 RRG"""
+                   short=10, long=40, out_days=20):
+    """正統穩健版 RRG：固定比例相對強弱 + 平滑動能斜率（消除單日暴衝與鋸齒）"""
+    # 1. 純價格相對強弱 (Price RS)
     price_rs = (target_close / bench_close) * 100
-    turn_share = (target_turnover / bench_turnover.replace(0, np.nan)).fillna(0)
-    turn_rs = (turn_share / turn_share.rolling(long, min_periods=10).mean().replace(0, np.nan)).fillna(1.0) * 100
-    composite_rs = 0.9 * price_rs + 0.1 * turn_rs
 
-    ema_s = composite_rs.ewm(span=short, adjust=False).mean()
-    ema_l = composite_rs.ewm(span=long, adjust=False).mean()
-    ratio_raw = (ema_s / ema_l) * 100
+    # 2. 趨勢強度 (RS-Ratio / X軸)：10日均線相對於40日均線的百分比偏離，再做5日平滑
+    ema_s = price_rs.ewm(span=short, adjust=False).mean()
+    ema_l = price_rs.ewm(span=long, adjust=False).mean()
+    raw_ratio = 100 + ((ema_s / ema_l) - 1) * 100 * 0.8
+    rs_ratio = raw_ratio.ewm(span=5, adjust=False).mean()
 
-    std_r = ratio_raw.rolling(norm_window, min_periods=20).std().replace(0, np.nan).fillna(1.0)
-    rs_ratio = 100 + ((ratio_raw - ratio_raw.rolling(norm_window, min_periods=20).mean()) / std_r) * 2.0
-
-    mom_raw = (rs_ratio / rs_ratio.ewm(span=short, adjust=False).mean()) * 100
-    std_m = mom_raw.rolling(norm_window, min_periods=20).std().replace(0, np.nan).fillna(1.0)
-    rs_momentum = 100 + ((mom_raw - mom_raw.rolling(norm_window, min_periods=20).mean()) / std_m) * 2.0
+    # 3. 推力動能 (RS-Momentum / Y軸)：直接衡量 X 軸近 5 個交易日的推進速度，再做5日平滑
+    raw_mom = 100 + (rs_ratio - rs_ratio.shift(5)) * 1.6
+    rs_momentum = raw_mom.ewm(span=5, adjust=False).mean()
 
     df_out = pd.DataFrame({
-        "x": rs_ratio.clip(88, 112).round(2),
-        "y": rs_momentum.clip(88, 112).round(2)
+        "x": rs_ratio.clip(90, 110).round(2),
+        "y": rs_momentum.clip(90, 110).round(2)
     }).dropna()
 
     return df_out.tail(out_days)
