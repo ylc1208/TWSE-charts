@@ -188,21 +188,26 @@ def main():
         for c in valid_codes:
             s_df = stock_data[c]
             s_rrg = calc_rrg_trail(s_df["close"], s_df["turnover"], bench_close, total_market_turn, out_days=out_days)
-            if len(s_rrg) < out_days:
+            if len(s_rrg) < out_days or s_rrg.isna().any().any():
                 continue
             s_name = name_map.get(c, c)
+            turn_val = float(s_df["turnover"].iloc[-1])
             stocks_output.append({
                 "id": c,
                 "name": f"{c} {s_name}",
-                "turnover_billion": round(float(s_df["turnover"].iloc[-1]), 1),
+                "turnover_billion": 0.0 if np.isnan(turn_val) else round(turn_val, 1),
                 "trail": s_rrg[["x", "y"]].values.tolist()
             })
 
+        if sec_rrg.isna().any().any():
+            continue
+
+        sec_turn_val = float(sec_turn.iloc[-1])
         sectors_output.append({
             "id": sec_id,
             "name": meta["name"],
             "group": meta["group"],
-            "turnover_billion": round(float(sec_turn.iloc[-1]), 1),
+            "turnover_billion": 0.0 if np.isnan(sec_turn_val) else round(sec_turn_val, 1),
             "trail": sec_rrg[["x", "y"]].values.tolist(),
             "stocks": stocks_output
         })
@@ -210,8 +215,8 @@ def main():
     os.makedirs("data", exist_ok=True)
     result = {"dates": dates, "sectors": sectors_output}
     with open("data/sectors_49.json", "w", encoding="utf-8") as f:
-        json.dump(result, f, ensure_ascii=False)
-    print(f"成功輸出 data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
+        json.dump(result, f, ensure_ascii=False, allow_nan=False)
+    print(f"成功輸出合法 JSON data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
 
 
 if __name__ == "__main__":
