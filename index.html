@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>台股資金輪動雷達 | 49大概念族群 & 個股動態圖</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
   <style>
     body { background-color: #0f172a; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -24,9 +24,8 @@
         <div>
           <h1 class="text-base font-bold tracking-wide text-slate-100 flex items-center gap-2">
             台股資金輪動雷達
-            <span id="data-source-badge" class="text-[11px] font-normal px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">載入中...</span>
+            <span id="data-source-badge" class="text-[11px] font-normal px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">初始化中...</span>
           </h1>
-          <!-- 麵包屑導航 -->
           <div id="breadcrumb" class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
             <button onclick="switchToSectors()" class="text-emerald-400 hover:underline font-medium">全市場 49 概念族群</button>
           </div>
@@ -35,21 +34,18 @@
 
       <!-- 參數控制區 -->
       <div class="flex flex-wrap items-center gap-4 text-xs">
-        <!-- 軌跡天數 -->
         <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
           <span class="text-slate-400">軌跡長度</span>
           <input id="tail-slider" type="range" min="3" max="15" value="6" class="w-20 accent-emerald-500 cursor-pointer" />
           <span id="tail-label" class="font-mono text-emerald-400 w-7 text-right">6日</span>
         </div>
 
-        <!-- 播放控制 -->
         <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
           <button id="play-btn" onclick="togglePlay()" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-medium transition">▶ 播放</button>
           <input id="date-slider" type="range" min="0" max="19" value="19" class="w-28 md:w-36 accent-emerald-500 cursor-pointer" />
           <span id="current-date-label" class="font-mono text-slate-200 w-24 text-right">--</span>
         </div>
 
-        <!-- 返回類股按鈕 (僅個股層級顯示) -->
         <button id="back-btn" onclick="switchToSectors()" class="hidden px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-100 font-medium border border-slate-600 transition">
           ← 返回 49 族群總覽
         </button>
@@ -58,4 +54,555 @@
   </header>
 
   <!-- 頂部四象限 KPI 統計儀表板 -->
-  <section class="max-w-[1600px
+  <section class="max-w-[1600px] w-full mx-auto px-4 pt-3">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <button onclick="toggleQuadrantFilter('leading')" id="card-leading" class="text-left p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/50 hover:border-emerald-500 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-emerald-400">🟢 加速區 (右上 Leading)</span>
+          <span id="delta-leading" class="text-[11px] font-mono text-emerald-300/80">--</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="count-leading" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+          <span class="text-xs text-slate-400">資金加速流入・主力攻擊</span>
+        </div>
+      </button>
+
+      <button onclick="toggleQuadrantFilter('weakening')" id="card-weakening" class="text-left p-3 rounded-xl bg-amber-950/30 border border-amber-800/50 hover:border-amber-500 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-amber-400">🟡 觀望區 (右下 Weakening)</span>
+          <span id="delta-weakening" class="text-[11px] font-mono text-amber-300/80">--</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="count-weakening" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+          <span class="text-xs text-slate-400">高檔換手・動能推力趨緩</span>
+        </div>
+      </button>
+
+      <button onclick="toggleQuadrantFilter('lagging')" id="card-lagging" class="text-left p-3 rounded-xl bg-rose-950/30 border border-rose-800/50 hover:border-rose-500 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-rose-400">🔴 流出區 (左下 Lagging)</span>
+          <span id="delta-lagging" class="text-[11px] font-mono text-rose-300/80">--</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="count-lagging" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+          <span class="text-xs text-slate-400">資金撤出・弱勢整理</span>
+        </div>
+      </button>
+
+      <button onclick="toggleQuadrantFilter('improving')" id="card-improving" class="text-left p-3 rounded-xl bg-sky-950/30 border border-sky-800/50 hover:border-sky-500 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold text-sky-400">🔵 卡位區 (左上 Improving)</span>
+          <span id="delta-improving" class="text-[11px] font-mono text-sky-300/80">--</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="count-improving" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+          <span class="text-xs text-slate-400">低檔翻正・資金逆勢布局</span>
+        </div>
+      </button>
+    </div>
+
+    <div id="group-tabs" class="flex items-center gap-1.5 overflow-x-auto py-2.5 mt-1 text-xs"></div>
+  </section>
+
+  <!-- 主工作區 -->
+  <main class="max-w-[1600px] w-full mx-auto px-4 pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex flex-col relative min-h-[560px]">
+      <div id="rrg-chart" class="w-full h-full min-h-[540px]"></div>
+      <div class="absolute bottom-3 left-4 text-[11px] text-slate-500 pointer-events-none">
+        提示：點擊圖表節點或右側列表可下鑽檢視成分股輪動；滾輪縮放、拖曳平移
+      </div>
+    </div>
+
+    <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl flex flex-col overflow-hidden max-h-[640px]">
+      <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
+        <span id="list-title" class="text-sm font-bold text-slate-200">族群資金強度排行</span>
+        <input id="search-input" type="text" placeholder="搜尋代號或名稱..." class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 w-36" />
+      </div>
+      <div class="grid grid-cols-12 px-3 py-2 text-[11px] text-slate-400 bg-slate-800/40 border-b border-slate-800 font-medium">
+        <div class="col-span-5">名稱</div>
+        <div class="col-span-3 text-center">象限狀態</div>
+        <div class="col-span-2 text-right">強度X</div>
+        <div class="col-span-2 text-right">推力Y</div>
+      </div>
+      <div id="item-list" class="overflow-y-auto divide-y divide-slate-800/60 flex-1"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    const CONCEPTS_49_SEED = [
+      { id: "01_adv_process_fab", name: "先進製程與廠務", group: "半導體", stocks: [["2330","台積電"],["3680","家登"],["2404","漢唐"],["6196","帆宣"],["5536","聖暉*"],["6667","信紘科"],["3413","京鼎"],["1560","中砂"],["8028","昇陽半導體"]] },
+      { id: "02_adv_packaging", name: "先進封裝 (CoWoS/FOPLP)", group: "半導體", stocks: [["3711","日月光投控"],["3131","弘塑"],["3583","辛耘"],["6187","萬潤"],["2449","京元電子"],["5443","均豪"],["3374","精材"],["6239","力成"],["2467","志聖"]] },
+      { id: "03_testing_interface", name: "半導體測試介面", group: "半導體", stocks: [["6515","穎崴"],["6223","旺矽"],["6510","精測"],["6683","雍智科技"]] },
+      { id: "04_mature_foundry", name: "晶圓代工與成熟製程", group: "半導體", stocks: [["2303","聯電"],["5347","世界"],["6770","力積電"],["6147","頎邦"]] },
+      { id: "05_silicon_wafer", name: "矽晶圓與再生晶圓", group: "半導體", stocks: [["6488","環球晶"],["5483","中美晶"],["3532","台勝科"],["6182","合晶"],["8028","昇陽半導體"]] },
+      { id: "06_asic_ip", name: "IC設計服務 (ASIC/IP)", group: "IC設計", stocks: [["3661","世芯-KY"],["3443","創意"],["3529","力旺"],["6643","M31"],["6531","愛普*"],["3035","智原"]] },
+      { id: "07_highspeed_ic", name: "高速傳輸與消費IC", group: "IC設計", stocks: [["2454","聯發科"],["3034","聯詠"],["2379","瑞昱"],["5269","祥碩"],["4966","譜瑞-KY"],["3227","原相"],["6415","矽力*-KY"]] },
+      { id: "08_pmic_mosfet", name: "電源管理IC與MOSFET", group: "IC設計", stocks: [["6138","茂達"],["8081","致新"],["2436","偉詮電"],["2481","強茂"],["5425","台半"],["3675","德微"],["8261","富鼎"]] },
+      { id: "09_third_gen_semi", name: "第三代半導體", group: "半導體", stocks: [["3707","漢磊"],["3016","嘉晶"],["2340","台亞"],["5483","中美晶"]] },
+      { id: "10_dram_flash", name: "記憶體製造 (DRAM/Flash)", group: "記憶體", stocks: [["2408","南亞科"],["2344","華邦電"],["2337","旺宏"],["3006","晶豪科"]] },
+      { id: "11_memory_module", name: "記憶體模組與控制IC", group: "記憶體", stocks: [["8299","群聯"],["3260","威剛"],["4967","十銓"],["5289","宜鼎"],["8271","宇瞻"],["8088","品安"]] },
+      { id: "12_specialty_chem", name: "半導體特用化學", group: "材料", stocks: [["4772","台特化"],["5234","達興材料"],["4749","新應材"],["1773","勝一"],["1717","長興"]] },
+      { id: "13_highspeed_pcb", name: "高速PCB與多層板", group: "PCB供應鏈", stocks: [["2368","金像電"],["3044","健鼎"],["2313","華通"],["4958","臻鼎-KY"],["5469","瀚宇博"],["6153","嘉聯益"],["3715","定穎投控"]] },
+      { id: "14_ccl_copper", name: "CCL銅箔基板與玻纖布", group: "PCB供應鏈", stocks: [["2383","台光電"],["6274","台燿"],["6213","聯茂"],["8358","金居"],["1815","富喬"],["1802","台玻"],["8039","台虹"],["1303","南亞"]] },
+      { id: "15_abf_substrate", name: "ABF與BT載板", group: "PCB供應鏈", stocks: [["3037","欣興"],["8046","南電"],["3189","景碩"]] },
+      { id: "16_glass_substrate", name: "玻璃基板與TGV", group: "次世代封裝", stocks: [["3037","欣興"],["3481","群創"],["2409","友達"],["3131","弘塑"],["6667","信紘科"],["3563","牧德"],["8027","鈦昇"],["2464","盟立"],["1802","台玻"]] },
+      { id: "17_cpo_silicon_photonics", name: "矽光子與CPO", group: "光通訊", stocks: [["3081","聯亞"],["3363","上詮"],["3163","波若威"],["4979","華星光"],["6451","訊芯-KY"],["3450","聯鈞"],["2345","智邦"]] },
+      { id: "18_optical_transceiver", name: "光通訊與光收發模組", group: "光通訊", stocks: [["6442","光聖"],["4908","前鼎"],["3234","眾達-KY"],["3163","波若威"],["4979","華星光"]] },
+      { id: "19_low_orbit_satellite", name: "低軌衛星與微波通訊", group: "網通衛星", stocks: [["3491","昇達科"],["2313","華通"],["6285","啟碁"],["6274","台燿"],["3596","智易"],["5388","中磊"]] },
+      { id: "20_networking_switch", name: "網通設備與高速交換器", group: "網通衛星", stocks: [["2345","智邦"],["6285","啟碁"],["5388","中磊"],["3596","智易"],["3704","合勤控"]] },
+      { id: "21_ai_server_odm", name: "AI伺服器組裝", group: "AI硬體", stocks: [["2317","鴻海"],["2382","廣達"],["3231","緯創"],["6669","緯穎"],["2356","英業達"],["2376","技嘉"],["2324","仁寶"],["4938","和碩"]] },
+      { id: "22_server_chassis_rail", name: "伺服器機殼與導軌", group: "AI硬體", stocks: [["2059","川湖"],["8210","勤誠"],["3693","營邦"],["7711","永擎"],["6117","迎廣"]] },
+      { id: "23_liquid_cooling", name: "散熱模組與水冷零組件", group: "AI硬體", stocks: [["3017","奇鋐"],["3324","雙鴻"],["3653","健策"],["2421","建準"],["6230","尼得科超眾"],["3338","泰碩"],["8996","高力"],["6125","廣運"]] },
+      { id: "24_ai_power_supply", name: "AI電源供應器", group: "AI電力", stocks: [["2308","台達電"],["2301","光寶科"],["6412","群電"],["6282","康舒"],["3032","偉訓"]] },
+      { id: "25_bbu_battery", name: "BBU備援電池模組", group: "AI電力", stocks: [["6781","AES-KY"],["6121","新普"],["3211","順達"],["4931","新盛力"],["5309","系統電"]] },
+      { id: "26_robotics_vision", name: "機器人與機器視覺", group: "自動化", stocks: [["2359","所羅門"],["8374","羅昇"],["6215","和椿"],["6166","凌華"],["2464","盟立"],["3563","牧德"],["3059","華晶科"]] },
+      { id: "27_automation_precision", name: "精密傳動與工具機", group: "自動化", stocks: [["2049","上銀"],["1590","亞德客-KY"],["4576","大銀微系統"],["4562","全球傳動"],["1536","和大"],["4583","台灣精銳"]] },
+      { id: "28_ai_pc_brand", name: "AI PC與品牌主機板", group: "終端裝置", stocks: [["2357","華碩"],["2377","微星"],["2353","宏碁"],["2376","技嘉"]] },
+      { id: "29_ipc_edge_ai", name: "工業電腦與邊緣AI", group: "終端裝置", stocks: [["2395","研華"],["6414","樺漢"],["8114","振樺電"],["3022","威強電"],["6166","凌華"]] },
+      { id: "30_optical_lens", name: "光學鏡頭與車載鏡頭", group: "光電零組件", stocks: [["3008","大立光"],["3406","玉晶光"],["3504","揚明光"],["3019","亞光"],["6209","今國光"]] },
+      { id: "31_panel_microled", name: "面板與MicroLED", group: "光電零組件", stocks: [["3481","群創"],["2409","友達"],["6116","彩晶"],["3714","富采"],["8069","元太"]] },
+      { id: "32_passive_quartz", name: "被動元件與石英元件", group: "電子元件", stocks: [["2327","國巨"],["2492","華新科"],["2375","凱美"],["3042","晶技"],["8042","金山電"],["6173","信昌電"]] },
+      { id: "33_connector_cable", name: "高速連接器與線束", group: "電子元件", stocks: [["3665","貿聯-KY"],["3533","嘉澤"],["3003","健和興"],["6197","佳必琪"],["3023","信邦"],["5457","宣德"]] },
+      { id: "34_heavy_electric", name: "重電與強韌電網", group: "電力能源", stocks: [["1519","華城"],["1513","中興電"],["1503","士電"],["1504","東元"],["1514","亞力"]] },
+      { id: "35_wire_cable", name: "電線電纜", group: "電力能源", stocks: [["1609","大亞"],["1605","華新"],["1608","華榮"],["1618","合機"]] },
+      { id: "36_green_energy_wind", name: "綠能與離岸風電", group: "電力能源", stocks: [["6806","森崴能源"],["9958","世紀鋼"],["3708","上緯投控"],["6443","元晶"],["8936","國統"]] },
+      { id: "37_container_shipping", name: "貨櫃航運", group: "航運航空", stocks: [["2603","長榮"],["2609","陽明"],["2615","萬海"]] },
+      { id: "38_bulk_shipping", name: "散裝航運", group: "航運航空", stocks: [["2606","裕民"],["2637","慧洋-KY"],["2605","新興"],["2612","中航"],["5608","四維航"]] },
+      { id: "39_aviation_tourism", name: "航空與觀光餐飲", group: "航運航空", stocks: [["2618","長榮航"],["2610","華航"],["2646","星宇航空"],["2727","王品"],["2731","雄獅"]] },
+      { id: "40_financial_holding", name: "金控與大型銀行", group: "金融", stocks: [["2881","富邦金"],["2882","國泰金"],["2891","中信金"],["2886","兆豐金"],["2884","玉山金"],["2885","元大金"],["2892","第一金"],["5880","合庫金"]] },
+      { id: "41_securities_life", name: "證券與獨立壽險", group: "金融", stocks: [["6005","群益證"],["2855","統一證"],["2834","臺企銀"],["2801","彰銀"],["2812","台中銀"]] },
+      { id: "42_biotech_newdrug", name: "生技新藥與CDMO", group: "生技醫療", stocks: [["6446","藥華藥"],["6472","保瑞"],["4743","合一"],["1795","美時"],["6547","高端疫苗"],["4162","智擎"],["4105","東洋"]] },
+      { id: "43_medtech_beauty", name: "醫材與醫美保健", group: "生技醫療", stocks: [["1760","寶齡富錦"],["4107","邦特"],["8436","大江"],["4137","麗豐-KY"],["6782","視陽"]] },
+      { id: "44_steel_metal", name: "鋼鐵與不鏽鋼", group: "傳產原物料", stocks: [["2002","中鋼"],["2014","中鴻"],["2027","大成鋼"],["2006","東和鋼鐵"],["2031","新光鋼"]] },
+      { id: "45_petrochem_plastics", name: "塑化與台塑四寶", group: "傳產原物料", stocks: [["1301","台塑"],["1303","南亞"],["1326","台化"],["6505","台塑化"],["1312","國喬"]] },
+      { id: "46_cement_construction", name: "水泥與營建資產", group: "傳產原物料", stocks: [["1101","台泥"],["1102","亞泥"],["2542","興富發"],["2501","國建"],["2520","冠德"],["5522","遠雄"]] },
+      { id: "47_auto_am_parts", name: "汽車零組件與AM售後", group: "車用", stocks: [["1319","東陽"],["1522","堤維西"],["1524","耿鼎"],["6605","帝寶"],["6279","胡連"],["2207","和泰車"],["2201","裕隆"]] },
+      { id: "48_aerospace_defense", name: "軍工與航太工業", group: "政策題材", stocks: [["2634","漢翔"],["8033","雷虎"],["2645","長榮航太"],["5284","jpp-KY"],["3004","豐達科"],["4541","晟田"]] },
+      { id: "49_software_telecom", name: "資安軟體與電信服務", group: "軟體防禦", stocks: [["2412","中華電"],["3045","台灣大"],["4904","遠傳"],["6214","精誠"],["3029","零壹"],["6690","安碁資訊"],["6752","叡揚"]] }
+    ];
+
+    function generateMockDatabase() {
+      const days = 20;
+      const dates = [];
+      const baseDate = new Date();
+      for (let i = days - 1; i >= 0; i--) {
+        const d = new Date(baseDate);
+        d.setDate(baseDate.getDate() - i);
+        dates.push(d.toISOString().slice(0, 10));
+      }
+
+      const makeTrail = (seedIdx, radiusScale = 2.8) => {
+        const phase = (seedIdx * 1.37) % (Math.PI * 2);
+        const speed = 0.22 + (seedIdx % 5) * 0.03;
+        const rx = radiusScale + (seedIdx % 4) * 0.65;
+        const ry = radiusScale + ((seedIdx + 2) % 4) * 0.65;
+        const trail = [];
+        for (let t = 0; t < days; t++) {
+          const angle = phase - t * speed;
+          const x = +(100 + Math.cos(angle) * rx).toFixed(2);
+          const y = +(100 + Math.sin(angle) * ry).toFixed(2);
+          trail.push([x, y]);
+        }
+        return trail;
+      };
+
+      const sectors = CONCEPTS_49_SEED.map((sec, idx) => ({
+        id: sec.id,
+        name: sec.name,
+        group: sec.group,
+        turnover_billion: +(15 + (idx * 7) % 180).toFixed(1),
+        trail: makeTrail(idx, 2.5),
+        stocks: sec.stocks.map(([code, sName], sIdx) => ({
+          id: code,
+          name: `${code} ${sName}`,
+          turnover_billion: +(2 + ((idx + sIdx) * 5) % 65).toFixed(1),
+          trail: makeTrail(idx * 11 + sIdx, 3.0)
+        }))
+      }));
+
+      return { dates, sectors };
+    }
+
+    let RRG_DATABASE;
+    const badge = document.getElementById('data-source-badge');
+    try {
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const res = await fetch(`./data/sectors_49.json?v=${todayKey}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const parsed = await res.json();
+      if (!parsed || !Array.isArray(parsed.dates) || parsed.dates.length === 0 || !Array.isArray(parsed.sectors) || parsed.sectors.length === 0) {
+        throw new Error('JSON 資料陣列為空');
+      }
+      RRG_DATABASE = parsed;
+      badge.textContent = `實盤數據 (${RRG_DATABASE.dates[RRG_DATABASE.dates.length - 1]})`;
+      badge.className = 'text-[11px] font-normal px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700';
+    } catch (e) {
+      console.warn('資料載入降級為展示模式:', e);
+      RRG_DATABASE = generateMockDatabase();
+      badge.textContent = `展示模式 (${e.message})`;
+      badge.className = 'text-[11px] font-normal px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/60';
+    }
+
+    let currentSectorId = null;
+    let selectedGroup = 'ALL';
+    let quadrantFilter = null;
+    let tailLength = 6;
+    let currentDateIdx = RRG_DATABASE.dates.length - 1;
+    let highlightedId = null;
+    let playTimer = null;
+
+    const chartDom = document.getElementById('rrg-chart');
+    const myChart = echarts.init(chartDom);
+    window.addEventListener('resize', () => myChart.resize());
+
+    const dateSlider = document.getElementById('date-slider');
+    dateSlider.max = RRG_DATABASE.dates.length - 1;
+    dateSlider.value = currentDateIdx;
+
+    function initGroupTabs() {
+      const tabsEl = document.getElementById('group-tabs');
+      if (currentSectorId) {
+        tabsEl.classList.add('hidden');
+        return;
+      }
+      tabsEl.classList.remove('hidden');
+      const groups = ['ALL', ...new Set(RRG_DATABASE.sectors.map(s => s.group))];
+      tabsEl.innerHTML = groups.map(g => {
+        const active = selectedGroup === g;
+        const label = g === 'ALL' ? `全部族群 (${RRG_DATABASE.sectors.length})` : g;
+        return `<button onclick="selectGroup('${g}')" class="px-3 py-1 rounded-full whitespace-nowrap transition border ${
+          active
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60 font-semibold'
+            : 'bg-slate-800/70 text-slate-400 border-slate-700/80 hover:text-slate-200'
+        }">${label}</button>`;
+      }).join('');
+    }
+
+    function getQuadrant(x, y) {
+      if (x >= 100 && y >= 100) return 'leading';
+      if (x >= 100 && y < 100) return 'weakening';
+      if (x < 100 && y < 100) return 'lagging';
+      return 'improving';
+    }
+
+    const QUADRANT_META = {
+      leading:   { label: '加速區', color: '#10b981', badgeBg: 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30' },
+      weakening: { label: '觀望區', color: '#f59e0b', badgeBg: 'bg-amber-500/15 text-amber-400 border-amber-500/30' },
+      lagging:   { label: '流出區', color: '#f43f5e', badgeBg: 'bg-rose-500/15 text-rose-400 border-rose-500/30' },
+      improving: { label: '卡位區', color: '#38bdf8', badgeBg: 'bg-sky-500/15 text-sky-400 border-sky-500/30' }
+    };
+
+    function renderAll() {
+      document.getElementById('current-date-label').textContent = RRG_DATABASE.dates[currentDateIdx] || '--';
+      document.getElementById('tail-label').textContent = `${tailLength}日`;
+
+      let rawItems = [];
+      if (!currentSectorId) {
+        rawItems = RRG_DATABASE.sectors.filter(s => selectedGroup === 'ALL' || s.group === selectedGroup);
+      } else {
+        const sec = RRG_DATABASE.sectors.find(s => s.id === currentSectorId);
+        rawItems = sec ? (sec.stocks || []) : [];
+      }
+
+      const counts = { leading: 0, weakening: 0, lagging: 0, improving: 0 };
+      const prevCounts = { leading: 0, weakening: 0, lagging: 0, improving: 0 };
+      const prevIdx = Math.max(0, currentDateIdx - 1);
+
+      rawItems.forEach(item => {
+        if (!item.trail || !item.trail[currentDateIdx]) return;
+        const [x, y] = item.trail[currentDateIdx];
+        counts[getQuadrant(x, y)]++;
+        const [px, py] = item.trail[prevIdx] || [x, y];
+        prevCounts[getQuadrant(px, py)]++;
+      });
+
+      ['leading', 'weakening', 'lagging', 'improving'].forEach(q => {
+        document.getElementById(`count-${q}`).textContent = counts[q];
+        const diff = counts[q] - prevCounts[q];
+        const diffStr = diff > 0 ? `+${diff}` : `${diff}`;
+        document.getElementById(`delta-${q}`).textContent = currentDateIdx === 0 ? '基準日' : `較前日 ${diffStr}`;
+        const card = document.getElementById(`card-${q}`);
+        card.classList.toggle('ring-2', quadrantFilter === q);
+        card.classList.toggle('ring-white/60', quadrantFilter === q);
+      });
+
+      const keyword = document.getElementById('search-input').value.trim().toLowerCase();
+      const visibleItems = rawItems.filter(item => {
+        if (!item.trail || !item.trail[currentDateIdx]) return false;
+        const [x, y] = item.trail[currentDateIdx];
+        const qMatch = !quadrantFilter || getQuadrant(x, y) === quadrantFilter;
+        const kMatch = !keyword || item.name.toLowerCase().includes(keyword) || item.id.toLowerCase().includes(keyword);
+        return qMatch && kMatch;
+      });
+
+      let maxDelta = 3.5;
+      const startIdx = Math.max(0, currentDateIdx - tailLength + 1);
+      visibleItems.forEach(item => {
+        for (let i = startIdx; i <= currentDateIdx; i++) {
+          const [px, py] = item.trail[i];
+          maxDelta = Math.max(maxDelta, Math.abs(px - 100) + 0.8, Math.abs(py - 100) + 0.8);
+        }
+      });
+      maxDelta = Math.ceil(maxDelta * 10) / 10;
+      const axisMin = +(100 - maxDelta).toFixed(1);
+      const axisMax = +(100 + maxDelta).toFixed(1);
+
+      const lineData = [];
+      const scatterData = [];
+
+      visibleItems.forEach(item => {
+        const slice = item.trail.slice(startIdx, currentDateIdx + 1);
+        const [curX, curY] = slice[slice.length - 1];
+        const q = getQuadrant(curX, curY);
+        const color = QUADRANT_META[q].color;
+        const isDimmed = highlightedId && highlightedId !== item.id;
+
+        if (slice.length >= 2) {
+          lineData.push({
+            id: item.id,
+            name: item.name,
+            coords: slice,
+            lineStyle: {
+              color: color,
+              width: highlightedId === item.id ? 3.5 : 1.8,
+              opacity: isDimmed ? 0.12 : 0.65,
+              curveness: 0.15
+            }
+          });
+        }
+
+        const bubbleSize = Math.min(34, Math.max(11, Math.sqrt(item.turnover_billion || 20) * 2.1));
+        scatterData.push({
+          id: item.id,
+          name: item.name,
+          value: [curX, curY, item.turnover_billion || 0],
+          symbolSize: highlightedId === item.id ? bubbleSize * 1.25 : bubbleSize,
+          itemStyle: {
+            color: color,
+            opacity: isDimmed ? 0.18 : 0.92,
+            borderColor: '#0f172a',
+            borderWidth: 1.5
+          },
+          label: {
+            show: true,
+            position: 'top',
+            formatter: item.name.replace(/^\d+\s/, ''),
+            color: isDimmed ? 'rgba(248,250,252,0.2)' : '#f1f5f9',
+            fontSize: highlightedId === item.id ? 13 : 11,
+            fontWeight: highlightedId === item.id ? 'bold' : 'normal'
+          }
+        });
+      });
+
+      const option = {
+        backgroundColor: 'transparent',
+        tooltip: {
+          trigger: 'item',
+          backgroundColor: 'rgba(15, 23, 42, 0.95)',
+          borderColor: '#334155',
+          textStyle: { color: '#f8fafc', fontSize: 12 },
+          formatter: (params) => {
+            if (!params.data || !Array.isArray(params.data.value)) return '';
+            const [x, y, turn] = params.data.value;
+            const q = QUADRANT_META[getQuadrant(x, y)];
+            return `
+              <div class="font-bold text-sm mb-1">${params.data.name}</div>
+              <div>狀態：<span style="color:${q.color};font-weight:bold">${q.label}</span></div>
+              <div>資金進駐強度 (X)：<span class="font-mono">${x}</span></div>
+              <div>資金推力動能 (Y)：<span class="font-mono">${y}</span></div>
+              <div>成交規模：<span class="font-mono">${turn} 億</span></div>
+              ${!currentSectorId ? '<div class="text-[11px] text-emerald-400 mt-1">點擊氣泡檢視成分股 →</div>' : ''}
+            `;
+          }
+        },
+        grid: { left: 48, right: 28, top: 28, bottom: 38 },
+        dataZoom: [
+          { type: 'inside', xAxisIndex: 0 },
+          { type: 'inside', yAxisIndex: 0 }
+        ],
+        xAxis: {
+          name: '資金進駐強度 →',
+          nameLocation: 'middle',
+          nameGap: 24,
+          nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+          min: axisMin,
+          max: axisMax,
+          axisLine: { lineStyle: { color: '#334155' } },
+          splitLine: { lineStyle: { color: 'rgba(51, 65, 85, 0.35)', type: 'dashed' } },
+          axisLabel: { color: '#64748b', fontSize: 10 }
+        },
+        yAxis: {
+          name: '資金推力動能 →',
+          nameLocation: 'middle',
+          nameGap: 34,
+          nameTextStyle: { color: '#94a3b8', fontSize: 11 },
+          min: axisMin,
+          max: axisMax,
+          axisLine: { lineStyle: { color: '#334155' } },
+          splitLine: { lineStyle: { color: 'rgba(51, 65, 85, 0.35)', type: 'dashed' } },
+          axisLabel: { color: '#64748b', fontSize: 10 }
+        },
+        series: [
+          {
+            type: 'lines',
+            coordinateSystem: 'cartesian2d',
+            polyline: true,
+            silent: true,
+            data: lineData,
+            z: 2
+          },
+          {
+            type: 'scatter',
+            coordinateSystem: 'cartesian2d',
+            data: scatterData,
+            z: 3,
+            markArea: {
+              silent: true,
+              data: [
+                [{ xAxis: 100, yAxis: 100, itemStyle: { color: 'rgba(16, 185, 129, 0.06)' } }, { xAxis: axisMax, yAxis: axisMax }],
+                [{ xAxis: 100, yAxis: axisMin, itemStyle: { color: 'rgba(245, 158, 11, 0.06)' } }, { xAxis: axisMax, yAxis: 100 }],
+                [{ xAxis: axisMin, yAxis: axisMin, itemStyle: { color: 'rgba(244, 63, 94, 0.06)' } }, { xAxis: 100, yAxis: 100 }],
+                [{ xAxis: axisMin, yAxis: 100, itemStyle: { color: 'rgba(56, 189, 248, 0.06)' } }, { xAxis: 100, yAxis: axisMax }]
+              ]
+            },
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              lineStyle: { color: '#64748b', width: 1.5, type: 'solid' },
+              label: { show: false },
+              data: [{ xAxis: 100 }, { yAxis: 100 }]
+            }
+          }
+        ]
+      };
+
+      myChart.setOption(option, true);
+      renderSideList(visibleItems);
+    }
+
+    function renderSideList(items) {
+      const listEl = document.getElementById('item-list');
+      const sorted = [...items].sort((a, b) => {
+        const [ax, ay] = a.trail[currentDateIdx];
+        const [bx, by] = b.trail[currentDateIdx];
+        return (bx + by) - (ax + ay);
+      });
+
+      listEl.innerHTML = sorted.map(item => {
+        const [x, y] = item.trail[currentDateIdx];
+        const q = QUADRANT_META[getQuadrant(x, y)];
+        const isActive = highlightedId === item.id;
+        return `
+          <div
+            onmouseenter="setHighlight('${item.id}')"
+            onmouseleave="setHighlight(null)"
+            onclick="handleItemClick('${item.id}')"
+            class="grid grid-cols-12 items-center px-3 py-2.5 text-xs cursor-pointer transition ${isActive ? 'bg-slate-800' : 'hover:bg-slate-800/60'}"
+          >
+            <div class="col-span-5 font-medium text-slate-100 truncate pr-1" title="${item.name}">${item.name}</div>
+            <div class="col-span-3 text-center">
+              <span class="px-2 py-0.5 rounded border text-[10px] ${q.badgeBg}">${q.label}</span>
+            </div>
+            <div class="col-span-2 text-right font-mono ${x >= 100 ? 'text-emerald-400' : 'text-slate-400'}">${x.toFixed(1)}</div>
+            <div class="col-span-2 text-right font-mono ${y >= 100 ? 'text-emerald-400' : 'text-slate-400'}">${y.toFixed(1)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    myChart.on('click', (params) => {
+      if (params.seriesType === 'scatter' && params.data && params.data.id) {
+        handleItemClick(params.data.id);
+      }
+    });
+
+    window.handleItemClick = (id) => {
+      if (!currentSectorId) {
+        currentSectorId = id;
+        quadrantFilter = null;
+        highlightedId = null;
+        document.getElementById('search-input').value = '';
+        const sec = RRG_DATABASE.sectors.find(s => s.id === id);
+        document.getElementById('breadcrumb').innerHTML = `
+          <button onclick="switchToSectors()" class="text-slate-400 hover:text-emerald-400 transition">全市場 49 概念族群</button>
+          <span>/</span>
+          <span class="text-emerald-400 font-semibold">${sec ? sec.name : id} (成分股輪動)</span>
+        `;
+        document.getElementById('list-title').textContent = `${sec ? sec.name : ''} 成分股排行`;
+        document.getElementById('back-btn').classList.remove('hidden');
+        initGroupTabs();
+        renderAll();
+      }
+    };
+
+    window.switchToSectors = () => {
+      currentSectorId = null;
+      quadrantFilter = null;
+      highlightedId = null;
+      document.getElementById('search-input').value = '';
+      document.getElementById('breadcrumb').innerHTML = `
+        <button onclick="switchToSectors()" class="text-emerald-400 hover:underline font-medium">全市場 49 概念族群</button>
+      `;
+      document.getElementById('list-title').textContent = '族群資金強度排行';
+      document.getElementById('back-btn').classList.add('hidden');
+      initGroupTabs();
+      renderAll();
+    };
+
+    window.selectGroup = (g) => {
+      selectedGroup = g;
+      initGroupTabs();
+      renderAll();
+    };
+
+    window.toggleQuadrantFilter = (q) => {
+      quadrantFilter = quadrantFilter === q ? null : q;
+      renderAll();
+    };
+
+    window.setHighlight = (id) => {
+      if (highlightedId !== id) {
+        highlightedId = id;
+        renderAll();
+      }
+    };
+
+    document.getElementById('tail-slider').addEventListener('input', (e) => {
+      tailLength = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    dateSlider.addEventListener('input', (e) => {
+      currentDateIdx = parseInt(e.target.value, 10);
+      renderAll();
+    });
+
+    document.getElementById('search-input').addEventListener('input', () => renderAll());
+
+    window.togglePlay = () => {
+      const btn = document.getElementById('play-btn');
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+        btn.textContent = '▶ 播放';
+        return;
+      }
+      if (currentDateIdx >= RRG_DATABASE.dates.length - 1) currentDateIdx = 0;
+      btn.textContent = '⏸ 暫停';
+      playTimer = setInterval(() => {
+        currentDateIdx++;
+        dateSlider.value = currentDateIdx;
+        renderAll();
+        if (currentDateIdx >= RRG_DATABASE.dates.length - 1) {
+          clearInterval(playTimer);
+          playTimer = null;
+          btn.textContent = '▶ 播放';
+        }
+      }, 650);
+    };
+
+    initGroupTabs();
+    renderAll();
+  </script>
+</body>
+</html>
