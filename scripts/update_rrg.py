@@ -197,19 +197,19 @@ def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
     """計算波段資金進駐強度 (X) 與 推力動能 (Y) — 對齊主流波段 RRG"""
     price_rs = (target_close / bench_close) * 100
     turn_share = (target_turnover / bench_turnover.replace(0, np.nan)).fillna(0)
-    turn_rs = (turn_share / turn_share.rolling(long).mean().replace(0, np.nan)).fillna(1.0) * 100
+    turn_rs = (turn_share / turn_share.rolling(long, min_periods=10).mean().replace(0, np.nan)).fillna(1.0) * 100
     composite_rs = 0.9 * price_rs + 0.1 * turn_rs
 
     ema_s = composite_rs.ewm(span=short, adjust=False).mean()
     ema_l = composite_rs.ewm(span=long, adjust=False).mean()
     ratio_raw = (ema_s / ema_l) * 100
 
-    std_r = ratio_raw.rolling(norm_window).std().replace(0, np.nan).fillna(1.0)
-    rs_ratio = 100 + ((ratio_raw - ratio_raw.rolling(norm_window).mean()) / std_r) * 2.0
+    std_r = ratio_raw.rolling(norm_window, min_periods=20).std().replace(0, np.nan).fillna(1.0)
+    rs_ratio = 100 + ((ratio_raw - ratio_raw.rolling(norm_window, min_periods=20).mean()) / std_r) * 2.0
 
     mom_raw = (rs_ratio / rs_ratio.ewm(span=short, adjust=False).mean()) * 100
-    std_m = mom_raw.rolling(norm_window).std().replace(0, np.nan).fillna(1.0)
-    rs_momentum = 100 + ((mom_raw - mom_raw.rolling(norm_window).mean()) / std_m) * 2.0
+    std_m = mom_raw.rolling(norm_window, min_periods=20).std().replace(0, np.nan).fillna(1.0)
+    rs_momentum = 100 + ((mom_raw - mom_raw.rolling(norm_window, min_periods=20).mean()) / std_m) * 2.0
 
     df_out = pd.DataFrame({
         "x": rs_ratio.clip(88, 112).round(2),
@@ -220,7 +220,7 @@ def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
 
 
 def main():
-    bench_close, stock_data, name_map = fetch_market_data(all_codes, period="6mo")
+    bench_close, stock_data, name_map = fetch_market_data(all_codes, period="1y")
 
     total_market_turn = sum(df["turnover"] for df in stock_data.values())
     out_days = 20
