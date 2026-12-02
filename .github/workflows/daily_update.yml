@@ -31,4 +31,8 @@ jobs:
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add data/sectors_49.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: update daily RRG data" && git push)
+          if ! git diff --quiet || ! git diff --staged --quiet; then
+            git commit -m "chore: update daily RRG data"
+            git pull --rebase origin main
+            git push origin main
+          fi
