@@ -251,14 +251,14 @@ def fetch_market_data(codes, period="1y"):
     return bench_close, stock_data, name_map
 
 
-def calc_raw_rs_series(target_close: pd.Series, bench_close: pd.Series, short=10, long=40):
+def calc_raw_rs_series(target_close: pd.Series, bench_close: pd.Series, short=5, long=20):
     price_rs = (target_close / bench_close) * 100
     ema_s = price_rs.ewm(span=short, adjust=False).mean()
     ema_l = price_rs.ewm(span=long, adjust=False).mean()
     raw_ratio = ((ema_s / ema_l) - 1.0) * 100
-    smooth_ratio = raw_ratio.ewm(span=4, adjust=False).mean()
-    raw_mom = (smooth_ratio - smooth_ratio.shift(5)) * 1.5
-    smooth_mom = raw_mom.ewm(span=4, adjust=False).mean()
+    smooth_ratio = raw_ratio.ewm(span=3, adjust=False).mean()
+    raw_mom = (smooth_ratio - smooth_ratio.shift(3)) * 1.5
+    smooth_mom = raw_mom.ewm(span=3, adjust=False).mean()
     return smooth_ratio, smooth_mom
 
 
@@ -293,11 +293,9 @@ def main():
         if not valid_codes:
             continue
 
+        # 改用等權重計算族群日報酬，避免單一權值股成交量大卻漲不動時拖累整個族群
         ret_df = pd.DataFrame({c: stock_data[c]["close"].pct_change().fillna(0) for c in valid_codes})
-        turn_df = pd.DataFrame({c: stock_data[c]["turnover"].shift(1).fillna(0) for c in valid_codes})
-        weights = turn_df.div(turn_df.sum(axis=1).replace(0, np.nan), axis=0).fillna(1.0 / len(valid_codes))
-
-        sec_ret = (ret_df * weights).sum(axis=1)
+        sec_ret = ret_df.mean(axis=1)
         sec_index = (1 + sec_ret).cumprod() * 1000
         sec_turn = sum(stock_data[c]["turnover"].fillna(0) for c in valid_codes)
 
