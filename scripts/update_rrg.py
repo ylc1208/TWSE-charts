@@ -139,7 +139,7 @@ def fetch_market_data(codes, period="6mo"):
     off_date_str, off_bench, off_stocks = fetch_official_today_snapshot()
     off_ts = pd.to_datetime(off_date_str) if off_date_str else None
 
-    bench_df = yf.download("^TWII", period=period, progress=False)
+    bench_df = yf.download("^TWII", period=period, progress=False, auto_adjust=True)
     if isinstance(bench_df.columns, pd.MultiIndex):
         bench_df.columns = bench_df.columns.get_level_values(0)
     bench_close = bench_df["Close"].dropna()
@@ -190,6 +190,18 @@ def fetch_market_data(codes, period="6mo"):
     print(f"歷史與最新盤後合併完成，有效個股共 {len(stock_data)} 檔")
     return bench_close, stock_data, name_map
 
+def calc_raw_rs_series(target_close: pd.Series, bench_close: pd.Series, short=10, long=40):
+    """計算單一標的相對於大盤的平滑趨勢線與動能斜率（未經橫截面校正前）"""
+    price_rs = (target_close / bench_close) * 100
+    ema_s = price_rs.ewm(span=short, adjust=False).mean()
+    ema_l = price_rs.ewm(span=long, adjust=False).mean()
+    # 趨勢強度 (百分比偏離)
+    raw_ratio = ((ema_s / ema_l) - 1.0) * 100
+    smooth_ratio = raw_ratio.ewm(span=4, adjust=False).mean()
+    # 動能斜率 (近 5 日趨勢變化速度)
+    raw_mom = (smooth_ratio - smooth_ratio.shift(5)) * 1.5
+    smooth_mom = raw_mom.ewm(span=4, adjust=False).mean()
+    return smooth_ratio, smooth_mom
 
 def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
                    bench_close: pd.Series, bench_turnover: pd.Series,
@@ -219,17 +231,19 @@ def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
 def main():
     bench_close, stock_data, name_map = fetch_market_data(all_codes, period="1y")
 
-    total_market_turn = sum(df["turnover"] for df in stock_data.values())
     out_days = 20
     dates = [d.strftime("%Y-%m-%d") for d in bench_close.index[-out_days:]]
 
-    sectors_output = []
+    # 第一階段：先計算各族群合成指數與原始 RS 序列
+    sec_series_map = {}
+    sec_turn_map = {}
+    sec_valid_codes = {}
+
     for sec_id, meta in CONCEPTS.items():
         valid_codes = [c for c in meta["stocks"] if c in stock_data]
         if not valid_codes:
             continue
 
-        # 前一日成交金額加權報酬（讓高成交值權值股主導族群趨勢）
         ret_df = pd.concat([stock_data[c]["close"].pct_change().fillna(0) for c in valid_codes], axis=1)
         turn_df = pd.concat([stock_data[c]["turnover"].shift(1).fillna(0) for c in valid_codes], axis=1)
         weights = turn_df.div(turn_df.sum(axis=1).replace(0, np.nan), axis=0).fillna(1.0 / len(valid_codes))
@@ -238,16 +252,43 @@ def main():
         sec_index = (1 + sec_ret).cumprod() * 1000
         sec_turn = sum(stock_data[c]["turnover"] for c in valid_codes)
 
-        sec_rrg = calc_rrg_trail(sec_index, sec_turn, bench_close, total_market_turn, out_days=out_days)
-        if len(sec_rrg) < out_days or sec_rrg.isna().any().any():
+        r_ratio, r_mom = calc_raw_rs_series(sec_index, bench_close)
+        sec_series_map[sec_id] = (r_ratio, r_mom)
+        sec_turn_map[sec_id] = sec_turn
+        sec_valid_codes[sec_id] = valid_codes
+
+    # 橫截面校準：每日扣除 49 族群的中位數（濾除大盤共同波動的同質化干擾）
+    all_ratios_df = pd.DataFrame({sid: val[0] for sid, val in sec_series_map.items()})
+    all_moms_df = pd.DataFrame({sid: val[1] for sid, val in sec_series_map.items()})
+    market_median_ratio = all_ratios_df.median(axis=1)
+    market_median_mom = all_moms_df.median(axis=1)
+
+    sectors_output = []
+    for sec_id, meta in CONCEPTS.items():
+        if sec_id not in sec_series_map:
             continue
 
+        r_ratio, r_mom = sec_series_map[sec_id]
+        # 扣除全市場中位數後以 100 為中心展開（比例尺 1.2 倍）
+        cal_x = (100 + (r_ratio - market_median_ratio) * 1.2).clip(90, 110).round(2)
+        cal_y = (100 + (r_mom - market_median_mom) * 1.4).clip(90, 110).round(2)
+
+        sec_df = pd.DataFrame({"x": cal_x, "y": cal_y}).dropna().tail(out_days)
+        if len(sec_df) < out_days or sec_df.isna().any().any():
+            continue
+
+        # 計算該族群內成分股的軌跡（同樣扣除市場中位數基準，方便直接與族群對比）
         stocks_output = []
-        for c in valid_codes:
+        for c in sec_valid_codes[sec_id]:
             s_df = stock_data[c]
-            s_rrg = calc_rrg_trail(s_df["close"], s_df["turnover"], bench_close, total_market_turn, out_days=out_days)
+            s_ratio, s_mom = calc_raw_rs_series(s_df["close"], bench_close)
+            s_x = (100 + (s_ratio - market_median_ratio) * 1.0).clip(90, 110).round(2)
+            s_y = (100 + (s_mom - market_median_mom) * 1.2).clip(90, 110).round(2)
+            s_rrg = pd.DataFrame({"x": s_x, "y": s_y}).dropna().tail(out_days)
+
             if len(s_rrg) < out_days or s_rrg.isna().any().any():
                 continue
+
             s_name = name_map.get(c, c)
             turn_val = float(s_df["turnover"].iloc[-1])
             stocks_output.append({
@@ -257,13 +298,13 @@ def main():
                 "trail": s_rrg[["x", "y"]].values.tolist()
             })
 
-        sec_turn_val = float(sec_turn.iloc[-1])
+        sec_turn_val = float(sec_turn_map[sec_id].iloc[-1])
         sectors_output.append({
             "id": sec_id,
             "name": meta["name"],
             "group": meta["group"],
             "turnover_billion": 0.0 if np.isnan(sec_turn_val) else round(sec_turn_val, 1),
-            "trail": sec_rrg[["x", "y"]].values.tolist(),
+            "trail": sec_df[["x", "y"]].values.tolist(),
             "stocks": stocks_output
         })
 
@@ -271,7 +312,7 @@ def main():
     result = {"dates": dates, "sectors": sectors_output}
     with open("data/sectors_49.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, allow_nan=False)
-    print(f"成功輸出波段資金加權版 data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
+    print(f"成功輸出橫截面校準版 data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
 
 
 if __name__ == "__main__":
