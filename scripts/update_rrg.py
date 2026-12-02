@@ -1,4 +1,5 @@
 import json
+import logging
 import os
 from datetime import datetime, timedelta, timezone
 import numpy as np
@@ -6,24 +7,79 @@ import pandas as pd
 import requests
 import yfinance as yf
 
+# 屏蔽 yfinance 冗餘警告
+logging.getLogger("yfinance").setLevel(logging.CRITICAL)
+
 # 載入概念族群清單
 with open("concepts_49.json", "r", encoding="utf-8") as f:
     CONCEPTS = json.load(f)
 
 all_codes = sorted(list({code for sec in CONCEPTS.values() for code in sec["stocks"]}))
 
-
-def get_taiwan_today_str():
-    tz_tw = timezone(timedelta(hours=8))
-    return datetime.now(tz_tw).strftime("%Y-%m-%d")
+# 內建完整成分股中文名稱備援字典（確保半夜或官方 API 維護時 100% 顯示中文名稱）
+BUILTIN_NAMES = {
+    "1101": "台泥", "1102": "亞泥", "1301": "台塑", "1303": "南亞", "1312": "國喬",
+    "1319": "東陽", "1326": "台化", "1503": "士電", "1504": "東元", "1513": "中興電",
+    "1514": "亞力", "1519": "華城", "1522": "堤維西", "1524": "耿鼎", "1536": "和大",
+    "1560": "中砂", "1590": "亞德客-KY", "1605": "華新", "1608": "華榮", "1609": "大亞",
+    "1618": "合機", "1717": "長興", "1760": "寶齡富錦", "1773": "勝一", "1795": "美時",
+    "1802": "台玻", "1815": "富喬", "2002": "中鋼", "2006": "東和鋼鐵", "2014": "中鴻",
+    "2027": "大成鋼", "2031": "新光鋼", "2049": "上銀", "2059": "川湖", "2201": "裕隆",
+    "2207": "和泰車", "2301": "光寶科", "2303": "聯電", "2308": "台達電", "2313": "華通",
+    "2317": "鴻海", "2324": "仁寶", "2327": "國巨", "2330": "台積電", "2337": "旺宏",
+    "2340": "台亞", "2344": "華邦電", "2345": "智邦", "2353": "宏碁", "2356": "英業達",
+    "2357": "華碩", "2359": "所羅門", "2368": "金像電", "2375": "凱美", "2376": "技嘉",
+    "2377": "微星", "2379": "瑞昱", "2382": "廣達", "2383": "台光電", "2395": "研華",
+    "2404": "漢唐", "2408": "南亞科", "2409": "友達", "2412": "中華電", "2421": "建準",
+    "2436": "偉詮電", "2449": "京元電子", "2454": "聯發科", "2464": "盟立", "2467": "志聖",
+    "2481": "強茂", "2492": "華新科", "2501": "國建", "2520": "冠德", "2542": "興富發",
+    "2603": "長榮", "2605": "新興", "2606": "裕民", "2609": "陽明", "2610": "華航",
+    "2612": "中航", "2615": "萬海", "2618": "長榮航", "2634": "漢翔", "2637": "慧洋-KY",
+    "2645": "長榮航太", "2646": "星宇航空", "2727": "王品", "2731": "雄獅", "2801": "彰銀",
+    "2812": "台中銀", "2834": "臺企銀", "2855": "統一證", "2881": "富邦金", "2882": "國泰金",
+    "2884": "玉山金", "2885": "元大金", "2886": "兆豐金", "2891": "中信金", "2892": "第一金",
+    "3003": "健和興", "3004": "豐達科", "3006": "晶豪科", "3008": "大立光", "3016": "嘉晶",
+    "3017": "奇鋐", "3019": "亞光", "3022": "威強電", "3023": "信邦", "3029": "零壹",
+    "3032": "偉訓", "3034": "聯詠", "3035": "智原", "3037": "欣興", "3042": "晶技",
+    "3044": "健鼎", "3045": "台灣大", "3059": "華晶科", "3081": "聯亞", "3131": "弘塑",
+    "3163": "波若威", "3189": "景碩", "3211": "順達", "3227": "原相", "3231": "緯創",
+    "3234": "眾達-KY", "3260": "威剛", "3324": "雙鴻", "3338": "泰碩", "3363": "上詮",
+    "3374": "精材", "3406": "玉晶光", "3413": "京鼎", "3443": "創意", "3450": "聯鈞",
+    "3481": "群創", "3491": "昇達科", "3504": "揚明光", "3529": "力旺", "3532": "台勝科",
+    "3533": "嘉澤", "3563": "牧德", "3583": "辛耘", "3596": "智易", "3653": "健策",
+    "3661": "世芯-KY", "3665": "貿聯-KY", "3675": "德微", "3680": "家登", "3693": "營邦",
+    "3704": "合勤控", "3707": "漢磊", "3708": "上緯投控", "3711": "日月光投控", "3714": "富采",
+    "3715": "定穎投控", "4105": "東洋", "4107": "邦特", "4137": "麗豐-KY", "4162": "智擎",
+    "4541": "晟田", "4562": "全球傳動", "4576": "大銀微系統", "4583": "台灣精銳", "4743": "合一",
+    "4749": "新應材", "4772": "台特化", "4904": "遠傳", "4908": "前鼎", "4931": "新盛力",
+    "4938": "和碩", "4958": "臻鼎-KY", "4966": "譜瑞-KY", "4967": "十銓", "4979": "華星光",
+    "5234": "達興材料", "5269": "祥碩", "5284": "jpp-KY", "5289": "宜鼎", "5309": "系統電",
+    "5347": "世界", "5388": "中磊", "5425": "台半", "5443": "均豪", "5457": "宣德",
+    "5469": "瀚宇博", "5483": "中美晶", "5522": "遠雄", "5536": "聖暉*", "5608": "四維航",
+    "5880": "合庫金", "6005": "群益證", "6116": "彩晶", "6117": "迎廣", "6121": "新普",
+    "6125": "廣運", "6138": "茂達", "6147": "頎邦", "6153": "嘉聯益", "6166": "凌華",
+    "6173": "信昌電", "6182": "合晶", "6187": "萬潤", "6196": "帆宣", "6197": "佳必琪",
+    "6209": "今國光", "6213": "聯茂", "6214": "精誠", "6215": "和椿", "6223": "旺矽",
+    "6230": "尼得科超眾", "6239": "力成", "6274": "台燿", "6279": "胡連", "6282": "康舒",
+    "6285": "啟碁", "6412": "群電", "6414": "樺漢", "6415": "矽力*-KY", "6442": "光聖",
+    "6443": "元晶", "6446": "藥華藥", "6451": "訊芯-KY", "6472": "保瑞", "6488": "環球晶",
+    "6505": "台塑化", "6510": "精測", "6515": "穎崴", "6531": "愛普*", "6547": "高端疫苗",
+    "6605": "帝寶", "6643": "M31", "6667": "信紘科", "6669": "緯穎", "6683": "雍智科技",
+    "6690": "安碁資訊", "6752": "叡揚", "6770": "力積電", "6781": "AES-KY", "6782": "視陽",
+    "6806": "森崴能源", "7711": "永擎", "8027": "鈦昇", "8028": "昇陽半導體", "8033": "雷虎",
+    "8039": "台虹", "8042": "金山電", "8046": "南電", "8069": "元太", "8081": "致新",
+    "8088": "品安", "8114": "振樺電", "8210": "勤誠", "8261": "富鼎", "8271": "宇瞻",
+    "8299": "群聯", "8358": "金居", "8374": "羅昇", "8436": "大江", "8936": "國統",
+    "8996": "高力", "9958": "世紀鋼"
+}
 
 
 def fetch_official_today_snapshot():
-    """向證交所與櫃買中心官方 OpenAPI 抓取最新一個交易日的全市場收盤價與成交值（億元）"""
+    """向證交所與櫃買中心官方 OpenAPI 抓取最新一個交易日的全市場收盤價、成交值（億元）與市場別"""
     headers = {"User-Agent": "Mozilla/5.0"}
     today_date = None
     bench_today = None
-    stocks_today = {}  # {code: {"close": float, "turnover": float, "name": str}}
+    stocks_today = {}  # {code: {"close": float, "turnover": float, "name": str, "market": "TW"|"TWO"}}
 
     # 1. 抓取加權指數最新收盤 (TWSE FMTQIK)
     try:
@@ -31,7 +87,6 @@ def fetch_official_today_snapshot():
         data_idx = r_idx.json().get("data", [])
         if data_idx:
             last_row = data_idx[-1]
-            # 民國年轉西元年: e.g. "115/12/02" -> "2026-12-02"
             parts = last_row[0].strip().split("/")
             year = int(parts[0]) + 1911
             today_date = f"{year}-{parts[1].zfill(2)}-{parts[2].zfill(2)}"
@@ -39,7 +94,7 @@ def fetch_official_today_snapshot():
     except Exception as e:
         print("TWSE 加權指數官方 API 抓取異常:", e)
 
-    # 2. 抓取上市個股當日收盤與成交金額 (TWSE STOCK_DAY_ALL)
+    # 2. 抓取上市個股 (TWSE STOCK_DAY_ALL)
     try:
         r_twse = requests.get("https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data", headers=headers, timeout=20)
         for line in r_twse.text.splitlines()[1:]:
@@ -48,70 +103,76 @@ def fetch_official_today_snapshot():
                 code = parts[0].strip()
                 name = parts[1].strip()
                 try:
-                    # 成交金額單位為元 -> 轉為億元
                     turnover_b = float(parts[3].replace(",", "")) / 1e8
                     close_p = float(parts[7].replace(",", ""))
                     if close_p > 0:
-                        stocks_today[code] = {"close": close_p, "turnover": turnover_b, "name": name}
+                        stocks_today[code] = {"close": close_p, "turnover": turnover_b, "name": name, "market": "TW"}
                 except ValueError:
                     continue
     except Exception as e:
         print("TWSE 上市全市場官方 API 抓取異常:", e)
 
-    # 3. 抓取上櫃個股當日收盤與成交金額 (TPEx dailyQuotes)
+    # 3. 抓取上櫃個股 (TPEx OpenAPI 官方標準端點，結構最穩定)
     try:
-        r_tpex = requests.get("https://www.tpex.org.tw/www/zh-tw/afterTrading/dailyQuotes?response=json", headers=headers, timeout=20)
-        tables = r_tpex.json().get("tables", [])
-        if tables:
-            for row in tables[0].get("data", []):
-                if len(row) >= 10:
-                    code = row[0].strip()
-                    name = row[1].strip()
-                    try:
-                        close_p = float(row[2].replace(",", ""))
-                        # 上櫃成交金額單位為千元 -> 轉為億元 (/ 1e5)
-                        turnover_b = float(row[9].replace(",", "")) / 1e5
-                        if close_p > 0:
-                            stocks_today[code] = {"close": close_p, "turnover": turnover_b, "name": name}
-                    except ValueError:
-                        continue
+        r_tpex = requests.get("https://www.tpex.org.tw/openapi/v1/tpex_mainboard_quotes", headers=headers, timeout=20)
+        for item in r_tpex.json():
+            code = str(item.get("SecuritiesCompanyCode", "")).strip()
+            name = str(item.get("CompanyName", "")).strip()
+            try:
+                close_p = float(str(item.get("Close", "0")).replace(",", ""))
+                # TPEx OpenAPI 成交金額(TransactionAmount)單位為元 -> 轉為億元
+                turnover_b = float(str(item.get("TransactionAmount", "0")).replace(",", "")) / 1e8
+                if close_p > 0 and code:
+                    stocks_today[code] = {"close": close_p, "turnover": turnover_b, "name": name, "market": "TWO"}
+            except ValueError:
+                continue
     except Exception as e:
-        print("TPEx 上櫃全市場官方 API 抓取異常:", e)
+        print("TPEx 上櫃 OpenAPI 抓取異常:", e)
 
     print(f"官方盤後快照日期: {today_date} | 加權指數: {bench_today} | 取得個股數: {len(stocks_today)}")
     return today_date, bench_today, stocks_today
 
 
-def fetch_market_data(codes, period="4mo"):
-    print(f"開始抓取大盤與 {len(codes)} 檔台股歷史行情...")
+def fetch_market_data(codes, period="6mo"):
+    print(f"開始抓取大盤與 {len(codes)} 檔台股波段行情...")
+    # 先抓官方快照，順便精準分流上市(.TW)與上櫃(.TWO)
+    off_date_str, off_bench, off_stocks = fetch_official_today_snapshot()
+    off_ts = pd.to_datetime(off_date_str) if off_date_str else None
+
     bench_df = yf.download("^TWII", period=period, progress=False)
     if isinstance(bench_df.columns, pd.MultiIndex):
         bench_df.columns = bench_df.columns.get_level_values(0)
     bench_close = bench_df["Close"].dropna()
     bench_close.index = pd.to_datetime(bench_close.index).tz_localize(None)
 
-    tw_list = [f"{c}.TW" for c in codes]
-    two_list = [f"{c}.TWO" for c in codes]
-    raw_tw = yf.download(tw_list, period=period, group_by="ticker", progress=False, threads=True)
-    raw_two = yf.download(two_list, period=period, group_by="ticker", progress=False, threads=True)
-
-    # 取得官方最新盤後快照並補齊時間差
-    off_date_str, off_bench, off_stocks = fetch_official_today_snapshot()
-    off_ts = pd.to_datetime(off_date_str) if off_date_str else None
-
     if off_ts is not None and off_bench is not None:
         if off_ts not in bench_close.index or pd.isna(bench_close.loc[off_ts]):
             bench_close.loc[off_ts] = off_bench
             bench_close = bench_close.sort_index()
 
+    # 依據官方回傳市場別精準分流，未知市場別才兩邊都試
+    tw_list = [f"{c}.TW" for c in codes if off_stocks.get(c, {}).get("market") != "TWO"]
+    two_list = [f"{c}.TWO" for c in codes if off_stocks.get(c, {}).get("market") != "TW"]
+
+    raw_tw = yf.download(tw_list, period=period, group_by="ticker", progress=False, threads=True) if tw_list else pd.DataFrame()
+    raw_two = yf.download(two_list, period=period, group_by="ticker", progress=False, threads=True) if two_list else pd.DataFrame()
+
+    # 合併名稱字典：內建字典為基底 -> 官方 API 最新名稱覆蓋（同步公司更名）
+    name_map = dict(BUILTIN_NAMES)
+    for code, info in off_stocks.items():
+        if info.get("name"):
+            name_map[code] = info["name"]
+
     stock_data = {}
     for code in codes:
         df = None
         for suffix, raw_pool in [(".TW", raw_tw), (".TWO", raw_two)]:
+            if raw_pool.empty:
+                continue
             ticker = f"{code}{suffix}"
             if ticker in raw_pool.columns.get_level_values(0):
                 sub = raw_pool[ticker].dropna(subset=["Close", "Volume"]).copy()
-                if len(sub) >= 25:
+                if len(sub) >= 45:
                     sub.index = pd.to_datetime(sub.index).tz_localize(None)
                     df = sub
                     break
@@ -120,50 +181,46 @@ def fetch_market_data(codes, period="4mo"):
             turnover_b = (df["Close"] * df["Volume"]) / 1e8
             s_df = pd.DataFrame({"close": df["Close"], "turnover": turnover_b})
 
-            # 若官方 API 有最新一日資料且 yfinance 尚未更新，直接寫入最新一列
             if off_ts is not None and code in off_stocks:
                 s_df.loc[off_ts] = [off_stocks[code]["close"], off_stocks[code]["turnover"]]
                 s_df = s_df.sort_index()
 
             stock_data[code] = s_df.reindex(bench_close.index).ffill()
 
-    name_map = {code: info["name"] for code, info in off_stocks.items()}
     print(f"歷史與最新盤後合併完成，有效個股共 {len(stock_data)} 檔")
     return bench_close, stock_data, name_map
 
 
 def calc_rrg_trail(target_close: pd.Series, target_turnover: pd.Series,
                    bench_close: pd.Series, bench_turnover: pd.Series,
-                   short=5, long=20, out_days=20):
-    """計算資金進駐強度 (X) 與 資金推力動能 (Y)"""
+                   short=10, long=40, norm_window=60, out_days=20):
+    """計算波段資金進駐強度 (X) 與 推力動能 (Y) — 對齊主流波段 RRG"""
     price_rs = (target_close / bench_close) * 100
     turn_share = (target_turnover / bench_turnover.replace(0, np.nan)).fillna(0)
     turn_rs = (turn_share / turn_share.rolling(long).mean().replace(0, np.nan)).fillna(1.0) * 100
-
-    # 綜合強度指標 (70% 價格相對強弱 + 30% 資金比重變化)
-    composite_rs = 0.7 * price_rs + 0.3 * turn_rs
+    composite_rs = 0.9 * price_rs + 0.1 * turn_rs
 
     ema_s = composite_rs.ewm(span=short, adjust=False).mean()
     ema_l = composite_rs.ewm(span=long, adjust=False).mean()
     ratio_raw = (ema_s / ema_l) * 100
 
-    std_r = ratio_raw.rolling(long).std().replace(0, np.nan).fillna(1.0)
-    rs_ratio = 100 + ((ratio_raw - ratio_raw.rolling(long).mean()) / std_r) * 1.5
+    std_r = ratio_raw.rolling(norm_window).std().replace(0, np.nan).fillna(1.0)
+    rs_ratio = 100 + ((ratio_raw - ratio_raw.rolling(norm_window).mean()) / std_r) * 2.0
 
     mom_raw = (rs_ratio / rs_ratio.ewm(span=short, adjust=False).mean()) * 100
-    std_m = mom_raw.rolling(long).std().replace(0, np.nan).fillna(1.0)
-    rs_momentum = 100 + ((mom_raw - mom_raw.rolling(long).mean()) / std_m) * 1.5
+    std_m = mom_raw.rolling(norm_window).std().replace(0, np.nan).fillna(1.0)
+    rs_momentum = 100 + ((mom_raw - mom_raw.rolling(norm_window).mean()) / std_m) * 2.0
 
     df_out = pd.DataFrame({
-        "x": rs_ratio.clip(90, 110).round(2),
-        "y": rs_momentum.clip(90, 110).round(2)
+        "x": rs_ratio.clip(88, 112).round(2),
+        "y": rs_momentum.clip(88, 112).round(2)
     }).dropna()
 
     return df_out.tail(out_days)
 
 
 def main():
-    bench_close, stock_data, name_map = fetch_market_data(all_codes)
+    bench_close, stock_data, name_map = fetch_market_data(all_codes, period="6mo")
 
     total_market_turn = sum(df["turnover"] for df in stock_data.values())
     out_days = 20
@@ -175,13 +232,17 @@ def main():
         if not valid_codes:
             continue
 
-        returns_df = pd.concat([stock_data[c]["close"].pct_change().fillna(0) for c in valid_codes], axis=1)
-        sec_ret = returns_df.mean(axis=1)
+        # 前一日成交金額加權報酬（讓高成交值權值股主導族群趨勢）
+        ret_df = pd.concat([stock_data[c]["close"].pct_change().fillna(0) for c in valid_codes], axis=1)
+        turn_df = pd.concat([stock_data[c]["turnover"].shift(1).fillna(0) for c in valid_codes], axis=1)
+        weights = turn_df.div(turn_df.sum(axis=1).replace(0, np.nan), axis=0).fillna(1.0 / len(valid_codes))
+
+        sec_ret = (ret_df * weights).sum(axis=1)
         sec_index = (1 + sec_ret).cumprod() * 1000
         sec_turn = sum(stock_data[c]["turnover"] for c in valid_codes)
 
         sec_rrg = calc_rrg_trail(sec_index, sec_turn, bench_close, total_market_turn, out_days=out_days)
-        if len(sec_rrg) < out_days:
+        if len(sec_rrg) < out_days or sec_rrg.isna().any().any():
             continue
 
         stocks_output = []
@@ -199,9 +260,6 @@ def main():
                 "trail": s_rrg[["x", "y"]].values.tolist()
             })
 
-        if sec_rrg.isna().any().any():
-            continue
-
         sec_turn_val = float(sec_turn.iloc[-1])
         sectors_output.append({
             "id": sec_id,
@@ -216,7 +274,7 @@ def main():
     result = {"dates": dates, "sectors": sectors_output}
     with open("data/sectors_49.json", "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, allow_nan=False)
-    print(f"成功輸出合法 JSON data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
+    print(f"成功輸出波段資金加權版 data/sectors_49.json，最新日期: {dates[-1]}，共 {len(sectors_output)} 個族群。")
 
 
 if __name__ == "__main__":
