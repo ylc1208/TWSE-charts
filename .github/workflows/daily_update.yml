@@ -25,6 +25,9 @@ jobs:
 
       - name: Run RRG calculation script
         run: python scripts/update_rrg.py
+      
+      - name: Run Flow calculation script
+        run: python scripts/update_flow.py
 
       - name: Commit and push updated JSON
         run: |

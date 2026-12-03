@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>台股資金輪動雷達 | 49大概念族群 & 個股動態圖</title>
+  <title>台股資金輪動雷達 | 49大概念族群 & 資金流向消長</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
   <style>
@@ -19,21 +19,33 @@
   <!-- 頂部導航與控制列 -->
   <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 sticky top-0 z-20">
     <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold">R</div>
-        <div>
-          <h1 class="text-base font-bold tracking-wide text-slate-100 flex items-center gap-2">
-            台股資金輪動雷達
-            <span id="data-source-badge" class="text-[11px] font-normal px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">初始化中...</span>
-          </h1>
-          <div id="breadcrumb" class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
-            <button onclick="switchToSectors()" class="text-emerald-400 hover:underline font-medium">全市場 49 概念族群</button>
+      <div class="flex items-center gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 font-bold">R</div>
+          <div>
+            <h1 class="text-base font-bold tracking-wide text-slate-100 flex items-center gap-2">
+              台股資金輪動雷達
+              <span id="data-source-badge" class="text-[11px] font-normal px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">初始化中...</span>
+            </h1>
+            <div id="breadcrumb" class="text-xs text-slate-400 flex items-center gap-1.5 mt-0.5">
+              <button onclick="switchToSectors()" class="text-emerald-400 hover:underline font-medium">全市場 49 概念族群</button>
+            </div>
           </div>
         </div>
+
+        <!-- 主分頁切換 Tab -->
+        <nav class="flex items-center bg-slate-950/90 p-1 rounded-lg border border-slate-800 text-xs">
+          <button id="main-tab-rrg" onclick="switchMainTab('rrg')" class="px-3 py-1.5 rounded-md font-semibold transition bg-emerald-600 text-white shadow">
+            RRG 輪動四象限
+          </button>
+          <button id="main-tab-flow" onclick="switchMainTab('flow')" class="px-3 py-1.5 rounded-md font-semibold transition text-slate-400 hover:text-slate-200">
+            資金流向消長 (pp)
+          </button>
+        </nav>
       </div>
 
-      <!-- 參數控制區 -->
-      <div class="flex flex-wrap items-center gap-4 text-xs">
+      <!-- RRG 參數控制區 -->
+      <div id="rrg-controls" class="flex flex-wrap items-center gap-4 text-xs">
         <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
           <span class="text-slate-400">軌跡長度</span>
           <input id="tail-slider" type="range" min="3" max="15" value="6" class="w-20 accent-emerald-500 cursor-pointer" />
@@ -50,83 +62,125 @@
           ← 返回 49 族群總覽
         </button>
       </div>
+
+      <!-- 資金流向 (pp) 參數控制區 -->
+      <div id="flow-controls" class="hidden flex flex-wrap items-center gap-3 text-xs">
+        <div class="flex items-center bg-slate-800/80 p-1 rounded-lg border border-slate-700">
+          <button id="flow-mode-1d" onclick="setFlowMode('pp_1d')" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-medium transition">對比昨日 (1D)</button>
+          <button id="flow-mode-5d" onclick="setFlowMode('pp_5d')" class="px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 font-medium transition">對比 5 日均量 (5D)</button>
+        </div>
+        <input id="flow-search-input" type="text" placeholder="搜尋族群或成分股..." class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 w-44" />
+      </div>
     </div>
   </header>
 
-  <!-- 頂部四象限 KPI 統計儀表板 -->
-  <section class="max-w-[1600px] w-full mx-auto px-4 pt-3">
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-      <button onclick="toggleQuadrantFilter('leading')" id="card-leading" class="text-left p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/50 hover:border-emerald-500 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-emerald-400">🟢 加速區 (右上 Leading)</span>
-          <span id="delta-leading" class="text-[11px] font-mono text-emerald-300/80">--</span>
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span id="count-leading" class="text-2xl font-bold text-slate-100 font-mono">0</span>
-          <span class="text-xs text-slate-400">資金加速流入・主力攻擊</span>
-        </div>
-      </button>
+  <!-- ==================== 分頁一：RRG 資金輪動四象限 ==================== -->
+  <div id="view-rrg" class="flex-1 flex flex-col">
+    <section class="max-w-[1600px] w-full mx-auto px-4 pt-3">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <button onclick="toggleQuadrantFilter('leading')" id="card-leading" class="text-left p-3 rounded-xl bg-emerald-950/30 border border-emerald-800/50 hover:border-emerald-500 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-emerald-400">🟢 加速區 (右上 Leading)</span>
+            <span id="delta-leading" class="text-[11px] font-mono text-emerald-300/80">--</span>
+          </div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="count-leading" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+            <span class="text-xs text-slate-400">資金加速流入・主力攻擊</span>
+          </div>
+        </button>
 
-      <button onclick="toggleQuadrantFilter('weakening')" id="card-weakening" class="text-left p-3 rounded-xl bg-amber-950/30 border border-amber-800/50 hover:border-amber-500 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-amber-400">🟡 觀望區 (右下 Weakening)</span>
-          <span id="delta-weakening" class="text-[11px] font-mono text-amber-300/80">--</span>
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span id="count-weakening" class="text-2xl font-bold text-slate-100 font-mono">0</span>
-          <span class="text-xs text-slate-400">高檔換手・動能推力趨緩</span>
-        </div>
-      </button>
+        <button onclick="toggleQuadrantFilter('weakening')" id="card-weakening" class="text-left p-3 rounded-xl bg-amber-950/30 border border-amber-800/50 hover:border-amber-500 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-amber-400">🟡 觀望區 (右下 Weakening)</span>
+            <span id="delta-weakening" class="text-[11px] font-mono text-amber-300/80">--</span>
+          </div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="count-weakening" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+            <span class="text-xs text-slate-400">高檔換手・動能推力趨緩</span>
+          </div>
+        </button>
 
-      <button onclick="toggleQuadrantFilter('lagging')" id="card-lagging" class="text-left p-3 rounded-xl bg-rose-950/30 border border-rose-800/50 hover:border-rose-500 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-rose-400">🔴 流出區 (左下 Lagging)</span>
-          <span id="delta-lagging" class="text-[11px] font-mono text-rose-300/80">--</span>
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span id="count-lagging" class="text-2xl font-bold text-slate-100 font-mono">0</span>
-          <span class="text-xs text-slate-400">資金撤出・弱勢整理</span>
-        </div>
-      </button>
+        <button onclick="toggleQuadrantFilter('lagging')" id="card-lagging" class="text-left p-3 rounded-xl bg-rose-950/30 border border-rose-800/50 hover:border-rose-500 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-rose-400">🔴 流出區 (左下 Lagging)</span>
+            <span id="delta-lagging" class="text-[11px] font-mono text-rose-300/80">--</span>
+          </div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="count-lagging" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+            <span class="text-xs text-slate-400">資金撤出・弱勢整理</span>
+          </div>
+        </button>
 
-      <button onclick="toggleQuadrantFilter('improving')" id="card-improving" class="text-left p-3 rounded-xl bg-sky-950/30 border border-sky-800/50 hover:border-sky-500 transition">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-sky-400">🔵 卡位區 (左上 Improving)</span>
-          <span id="delta-improving" class="text-[11px] font-mono text-sky-300/80">--</span>
-        </div>
-        <div class="mt-1 flex items-baseline gap-2">
-          <span id="count-improving" class="text-2xl font-bold text-slate-100 font-mono">0</span>
-          <span class="text-xs text-slate-400">低檔翻正・資金逆勢布局</span>
-        </div>
-      </button>
-    </div>
-
-    <div id="group-tabs" class="flex items-center gap-1.5 overflow-x-auto py-2.5 mt-1 text-xs"></div>
-  </section>
-
-  <!-- 主工作區 -->
-  <main class="max-w-[1600px] w-full mx-auto px-4 pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
-    <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex flex-col relative min-h-[560px]">
-      <div id="rrg-chart" class="w-full h-full min-h-[540px]"></div>
-      <div class="absolute bottom-3 left-4 text-[11px] text-slate-500 pointer-events-none">
-        提示：點擊圖表節點或右側列表可下鑽檢視成分股輪動；滾輪縮放、拖曳平移
+        <button onclick="toggleQuadrantFilter('improving')" id="card-improving" class="text-left p-3 rounded-xl bg-sky-950/30 border border-sky-800/50 hover:border-sky-500 transition">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-sky-400">🔵 卡位區 (左上 Improving)</span>
+            <span id="delta-improving" class="text-[11px] font-mono text-sky-300/80">--</span>
+          </div>
+          <div class="mt-1 flex items-baseline gap-2">
+            <span id="count-improving" class="text-2xl font-bold text-slate-100 font-mono">0</span>
+            <span class="text-xs text-slate-400">低檔翻正・資金逆勢布局</span>
+          </div>
+        </button>
       </div>
-    </div>
 
-    <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl flex flex-col overflow-hidden max-h-[640px]">
-      <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
-        <span id="list-title" class="text-sm font-bold text-slate-200">族群資金強度排行</span>
-        <input id="search-input" type="text" placeholder="搜尋代號或名稱..." class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 w-36" />
+      <div id="group-tabs" class="flex items-center gap-1.5 overflow-x-auto py-2.5 mt-1 text-xs"></div>
+    </section>
+
+    <main class="max-w-[1600px] w-full mx-auto px-4 pb-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-xl p-2 flex flex-col relative min-h-[560px]">
+        <div id="rrg-chart" class="w-full h-full min-h-[540px]"></div>
+        <div class="absolute bottom-3 left-4 text-[11px] text-slate-500 pointer-events-none">
+          提示：點擊圖表節點或右側列表可下鑽檢視成分股輪動；滾輪縮放、拖曳平移
+        </div>
       </div>
-      <div class="grid grid-cols-12 px-3 py-2 text-[11px] text-slate-400 bg-slate-800/40 border-b border-slate-800 font-medium">
-        <div class="col-span-5">名稱</div>
-        <div class="col-span-3 text-center">象限狀態</div>
-        <div class="col-span-2 text-right">強度X</div>
-        <div class="col-span-2 text-right">推力Y</div>
+
+      <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-xl flex flex-col overflow-hidden max-h-[640px]">
+        <div class="p-3 border-b border-slate-800 flex items-center justify-between gap-2">
+          <span id="list-title" class="text-sm font-bold text-slate-200">族群資金強度排行</span>
+          <input id="search-input" type="text" placeholder="搜尋代號或名稱..." class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 w-36" />
+        </div>
+        <div class="grid grid-cols-12 px-3 py-2 text-[11px] text-slate-400 bg-slate-800/40 border-b border-slate-800 font-medium">
+          <div class="col-span-5">名稱</div>
+          <div class="col-span-3 text-center">象限狀態</div>
+          <div class="col-span-2 text-right">強度X</div>
+          <div class="col-span-2 text-right">推力Y</div>
+        </div>
+        <div id="item-list" class="overflow-y-auto divide-y divide-slate-800/60 flex-1"></div>
       </div>
-      <div id="item-list" class="overflow-y-auto divide-y divide-slate-800/60 flex-1"></div>
-    </div>
-  </main>
+    </main>
+  </div>
+
+  <!-- ==================== 分頁二：資金流向消長 (pp) ==================== -->
+  <div id="view-flow" class="hidden flex-1 flex flex-col">
+    <section class="max-w-[1600px] w-full mx-auto px-4 pt-3">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-2">
+        <div class="p-3 rounded-xl bg-rose-950/25 border border-rose-800/40">
+          <div class="text-xs text-rose-400 font-semibold">🔥 資金淨流入冠軍</div>
+          <div id="flow-top-inflow" class="text-base font-bold text-slate-100 mt-1">--</div>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-950/25 border border-emerald-800/40">
+          <div class="text-xs text-emerald-400 font-semibold">❄️ 資金淨流出最多</div>
+          <div id="flow-top-outflow" class="text-base font-bold text-slate-100 mt-1">--</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900 border border-slate-800">
+          <div class="text-xs text-slate-400 font-semibold">📊 計算基準說明</div>
+          <div class="text-xs text-slate-300 mt-1">族群成交額佔追蹤市場總額比重變化（紅條吸金 +pp / 綠條失血 -pp）</div>
+        </div>
+      </div>
+      <div id="flow-group-tabs" class="flex items-center gap-1.5 overflow-x-auto py-2 text-xs"></div>
+    </section>
+
+    <main class="max-w-[1600px] w-full mx-auto px-4 pb-6 flex-1">
+      <div class="bg-slate-900/95 border border-slate-800 rounded-xl overflow-hidden">
+        <div class="grid grid-cols-12 px-4 py-2.5 text-xs text-slate-400 bg-slate-800/50 border-b border-slate-800 font-medium">
+          <div class="col-span-4 md:col-span-3">概念族群（點擊展開代表股）</div>
+          <div class="col-span-5 md:col-span-6 text-center">資金比重消長幅度（百分點 pp）</div>
+          <div class="col-span-3 md:col-span-3 text-right">消長 pp / 今日均漲跌</div>
+        </div>
+        <div id="flow-list" class="divide-y divide-slate-800/60"></div>
+      </div>
+    </main>
+  </div>
 
   <script type="module">
     const CONCEPTS_49_SEED = [
@@ -138,7 +192,7 @@
       { id: "06_asic_ip", name: "IC設計服務 (ASIC/IP)", group: "IC設計", stocks: [["3661","世芯-KY"],["3443","創意"],["3529","力旺"],["6643","M31"],["6531","愛普*"],["3035","智原"]] },
       { id: "07_highspeed_ic", name: "高速傳輸與消費IC", group: "IC設計", stocks: [["2454","聯發科"],["3034","聯詠"],["2379","瑞昱"],["5269","祥碩"],["4966","譜瑞-KY"],["3227","原相"],["6415","矽力*-KY"]] },
       { id: "08_pmic_mosfet", name: "電源管理IC與MOSFET", group: "IC設計", stocks: [["6138","茂達"],["8081","致新"],["2436","偉詮電"],["2481","強茂"],["5425","台半"],["3675","德微"],["8261","富鼎"]] },
-      { id: "09_third_gen_semi", name: "第三代半導體", group: "半導體", stocks: [["3707","漢磊"],["3016","嘉晶"],["2340","台亞"],["5483","中美晶"]] },
+      { id: "09_third_gen_semi", name: "化合物與第三代半導體", group: "半導體", stocks: [["3707","漢磊"],["3016","嘉晶"],["2340","台亞"],["5483","中美晶"],["2455","全新"]] },
       { id: "10_dram_flash", name: "記憶體製造 (DRAM/Flash)", group: "記憶體", stocks: [["2408","南亞科"],["2344","華邦電"],["2337","旺宏"],["3006","晶豪科"]] },
       { id: "11_memory_module", name: "記憶體模組與控制IC", group: "記憶體", stocks: [["8299","群聯"],["3260","威剛"],["4967","十銓"],["5289","宜鼎"],["8271","宇瞻"],["8088","品安"]] },
       { id: "12_specialty_chem", name: "半導體特用化學", group: "材料", stocks: [["4772","台特化"],["5234","達興材料"],["4749","新應材"],["1773","勝一"],["1717","長興"]] },
@@ -146,9 +200,9 @@
       { id: "14_ccl_copper", name: "CCL銅箔基板與玻纖布", group: "PCB供應鏈", stocks: [["2383","台光電"],["6274","台燿"],["6213","聯茂"],["8358","金居"],["1815","富喬"],["1802","台玻"],["8039","台虹"],["1303","南亞"]] },
       { id: "15_abf_substrate", name: "ABF與BT載板", group: "PCB供應鏈", stocks: [["3037","欣興"],["8046","南電"],["3189","景碩"]] },
       { id: "16_glass_substrate", name: "玻璃基板與TGV", group: "次世代封裝", stocks: [["3037","欣興"],["3481","群創"],["2409","友達"],["3131","弘塑"],["6667","信紘科"],["3563","牧德"],["8027","鈦昇"],["2464","盟立"],["1802","台玻"]] },
-      { id: "17_cpo_silicon_photonics", name: "矽光子與CPO", group: "光通訊", stocks: [["3081","聯亞"],["3363","上詮"],["3163","波若威"],["4979","華星光"],["6451","訊芯-KY"],["3450","聯鈞"],["2345","智邦"]] },
-      { id: "18_optical_transceiver", name: "光通訊與光收發模組", group: "光通訊", stocks: [["6442","光聖"],["4908","前鼎"],["3234","眾達-KY"],["3163","波若威"],["4979","華星光"]] },
-      { id: "19_low_orbit_satellite", name: "低軌衛星與微波通訊", group: "網通衛星", stocks: [["3491","昇達科"],["2313","華通"],["6285","啟碁"],["6274","台燿"],["3596","智易"],["5388","中磊"]] },
+      { id: "17_cpo_silicon_photonics", name: "矽光子與CPO", group: "光通訊", stocks: [["3081","聯亞"],["3363","上詮"],["3163","波若威"],["4979","華星光"],["6451","訊芯-KY"],["3450","聯鈞"],["2345","智邦"],["2455","全新"]] },
+      { id: "18_optical_transceiver", name: "光通訊與光收發模組", group: "光通訊", stocks: [["6442","光聖"],["4908","前鼎"],["3234","眾達-KY"],["3163","波若威"],["4979","華星光"],["2455","全新"]] },
+      { id: "19_low_orbit_satellite", name: "低軌衛星與微波通訊", group: "網通衛星", stocks: [["3491","昇達科"],["2313","華通"],["6285","啟碁"],["6274","台燿"],["3596","智易"],["5388","中磊"],["2455","全新"]] },
       { id: "20_networking_switch", name: "網通設備與高速交換器", group: "網通衛星", stocks: [["2345","智邦"],["6285","啟碁"],["5388","中磊"],["3596","智易"],["3704","合勤控"]] },
       { id: "21_ai_server_odm", name: "AI伺服器組裝", group: "AI硬體", stocks: [["2317","鴻海"],["2382","廣達"],["3231","緯創"],["6669","緯穎"],["2356","英業達"],["2376","技嘉"],["2324","仁寶"],["4938","和碩"]] },
       { id: "22_server_chassis_rail", name: "伺服器機殼與導軌", group: "AI硬體", stocks: [["2059","川湖"],["8210","勤誠"],["3693","營邦"],["7711","永擎"],["6117","迎廣"]] },
@@ -170,7 +224,7 @@
       { id: "38_bulk_shipping", name: "散裝航運", group: "航運航空", stocks: [["2606","裕民"],["2637","慧洋-KY"],["2605","新興"],["2612","中航"],["5608","四維航"]] },
       { id: "39_aviation_tourism", name: "航空與觀光餐飲", group: "航運航空", stocks: [["2618","長榮航"],["2610","華航"],["2646","星宇航空"],["2727","王品"],["2731","雄獅"]] },
       { id: "40_financial_holding", name: "金控與大型銀行", group: "金融", stocks: [["2881","富邦金"],["2882","國泰金"],["2891","中信金"],["2886","兆豐金"],["2884","玉山金"],["2885","元大金"],["2892","第一金"],["5880","合庫金"]] },
-      { id: "41_securities_life", name: "證券與獨立壽險", group: "金融", stocks: [["6005","群益證"],["2855","統一證"],["2834","臺企銀"],["2801","彰銀"],["2812","台中銀"]] },
+      { id: "41_securities_life", name: "證券與獨立銀行壽險", group: "金融", stocks: [["6005","群益證"],["2855","統一證"],["2834","臺企銀"],["2801","彰銀"],["2812","台中銀"]] },
       { id: "42_biotech_newdrug", name: "生技新藥與CDMO", group: "生技醫療", stocks: [["6446","藥華藥"],["6472","保瑞"],["4743","合一"],["1795","美時"],["6547","高端疫苗"],["4162","智擎"],["4105","東洋"]] },
       { id: "43_medtech_beauty", name: "醫材與醫美保健", group: "生技醫療", stocks: [["1760","寶齡富錦"],["4107","邦特"],["8436","大江"],["4137","麗豐-KY"],["6782","視陽"]] },
       { id: "44_steel_metal", name: "鋼鐵與不鏽鋼", group: "傳產原物料", stocks: [["2002","中鋼"],["2014","中鴻"],["2027","大成鋼"],["2006","東和鋼鐵"],["2031","新光鋼"]] },
@@ -211,11 +265,15 @@
         name: sec.name,
         group: sec.group,
         turnover_billion: +(15 + (idx * 7) % 180).toFixed(1),
+        vol_ratio: +(0.8 + (idx % 9) * 0.12).toFixed(2),
+        foreign_trust_net_billion: +(((idx % 7) - 3) * 2.4).toFixed(2),
         trail: makeTrail(idx, 2.5),
         stocks: sec.stocks.map(([code, sName], sIdx) => ({
           id: code,
           name: `${code} ${sName}`,
           turnover_billion: +(2 + ((idx + sIdx) * 5) % 65).toFixed(1),
+          vol_ratio: +(0.85 + ((idx + sIdx) % 8) * 0.1).toFixed(2),
+          foreign_trust_net_billion: +((((idx + sIdx) % 5) - 2) * 0.8).toFixed(2),
           trail: makeTrail(idx * 11 + sIdx, 3.0)
         }))
       }));
@@ -223,10 +281,40 @@
       return { dates, sectors };
     }
 
+    function generateMockFlow(rrgDb) {
+      const totalTurn = rrgDb.sectors.reduce((acc, s) => acc + (s.turnover_billion || 20), 0);
+      return {
+        date: rrgDb.dates[rrgDb.dates.length - 1],
+        items: rrgDb.sectors.map((s, idx) => {
+          const pp1 = +(((idx % 15) - 7) * 0.55).toFixed(2);
+          const pp5 = +(((idx % 13) - 6) * 0.45).toFixed(2);
+          return {
+            id: s.id,
+            name: s.name,
+            group: s.group,
+            share_pct: +(((s.turnover_billion || 20) / totalTurn) * 100).toFixed(2),
+            turnover_billion: s.turnover_billion || 20,
+            pp_1d: pp1,
+            pp_5d: pp5,
+            ret_pct: +(((idx % 9) - 4) * 0.75).toFixed(2),
+            top_stocks: (s.stocks || []).slice(0, 4).map((st, sIdx) => ({
+              id: st.id,
+              name: st.name.replace(/^\d+\s/, ''),
+              ret_pct: +(((sIdx % 5) - 1) * 1.4).toFixed(2),
+              turnover_billion: st.turnover_billion || 5,
+              ft_net_billion: st.foreign_trust_net_billion || 0
+            }))
+          };
+        })
+      };
+    }
+
     let RRG_DATABASE;
+    let FLOW_DATABASE;
     const badge = document.getElementById('data-source-badge');
+    const todayKey = new Date().toISOString().slice(0, 10);
+
     try {
-      const todayKey = new Date().toISOString().slice(0, 10);
       const res = await fetch(`./data/sectors_49.json?v=${todayKey}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const parsed = await res.json();
@@ -237,12 +325,54 @@
       badge.textContent = `實盤數據 (${RRG_DATABASE.dates[RRG_DATABASE.dates.length - 1]})`;
       badge.className = 'text-[11px] font-normal px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-700';
     } catch (e) {
-      console.warn('資料載入降級為展示模式:', e);
+      console.warn('RRG 資料載入降級為展示模式:', e);
       RRG_DATABASE = generateMockDatabase();
       badge.textContent = `展示模式 (${e.message})`;
       badge.className = 'text-[11px] font-normal px-2 py-0.5 rounded bg-amber-950/60 text-amber-300 border border-amber-700/60';
     }
 
+    try {
+      const resFlow = await fetch(`./data/money_flow.json?v=${todayKey}`);
+      if (!resFlow.ok) throw new Error(`HTTP ${resFlow.status}`);
+      const parsedFlow = await resFlow.json();
+      if (!parsedFlow || !Array.isArray(parsedFlow.items) || parsedFlow.items.length === 0) {
+        throw new Error('money_flow 為空');
+      }
+      FLOW_DATABASE = parsedFlow;
+    } catch (e) {
+      console.warn('資金流向 JSON 尚未產生，暫用估算資料:', e);
+      FLOW_DATABASE = generateMockFlow(RRG_DATABASE);
+    }
+
+    // ==================== 雙主分頁切換邏輯 ====================
+    let activeMainTab = 'rrg';
+    window.switchMainTab = (tab) => {
+      activeMainTab = tab;
+      const isRrg = tab === 'rrg';
+
+      document.getElementById('view-rrg').classList.toggle('hidden', !isRrg);
+      document.getElementById('view-flow').classList.toggle('hidden', isRrg);
+      document.getElementById('rrg-controls').classList.toggle('hidden', !isRrg);
+      document.getElementById('flow-controls').classList.toggle('hidden', isRrg);
+
+      const btnRrg = document.getElementById('main-tab-rrg');
+      const btnFlow = document.getElementById('main-tab-flow');
+      btnRrg.className = isRrg
+        ? 'px-3 py-1.5 rounded-md font-semibold transition bg-emerald-600 text-white shadow'
+        : 'px-3 py-1.5 rounded-md font-semibold transition text-slate-400 hover:text-slate-200';
+      btnFlow.className = !isRrg
+        ? 'px-3 py-1.5 rounded-md font-semibold transition bg-emerald-600 text-white shadow'
+        : 'px-3 py-1.5 rounded-md font-semibold transition text-slate-400 hover:text-slate-200';
+
+      if (isRrg) {
+        myChart.resize();
+      } else {
+        initFlowGroupTabs();
+        renderFlow();
+      }
+    };
+
+    // ==================== 分頁一：RRG 邏輯 ====================
     let currentSectorId = null;
     let selectedGroup = 'ALL';
     let quadrantFilter = null;
@@ -253,7 +383,7 @@
 
     const chartDom = document.getElementById('rrg-chart');
     const myChart = echarts.init(chartDom);
-    window.addEventListener('resize', () => myChart.resize());
+    window.addEventListener('resize', () => { if (activeMainTab === 'rrg') myChart.resize(); });
 
     const dateSlider = document.getElementById('date-slider');
     dateSlider.max = RRG_DATABASE.dates.length - 1;
@@ -375,7 +505,7 @@
         scatterData.push({
           id: item.id,
           name: item.name,
-          value: [curX, curY, item.turnover_billion || 0],
+          value: [curX, curY, item.turnover_billion || 0, item.vol_ratio || 1.0, item.foreign_trust_net_billion || 0],
           symbolSize: highlightedId === item.id ? bubbleSize * 1.25 : bubbleSize,
           itemStyle: {
             color: color,
@@ -403,14 +533,16 @@
           textStyle: { color: '#f8fafc', fontSize: 12 },
           formatter: (params) => {
             if (!params.data || !Array.isArray(params.data.value)) return '';
-            const [x, y, turn] = params.data.value;
+            const [x, y, turn, volR, ftNet] = params.data.value;
             const q = QUADRANT_META[getQuadrant(x, y)];
+            const ftColor = ftNet > 0 ? '#f43f5e' : (ftNet < 0 ? '#10b981' : '#94a3b8');
             return `
               <div class="font-bold text-sm mb-1">${params.data.name}</div>
               <div>狀態：<span style="color:${q.color};font-weight:bold">${q.label}</span></div>
               <div>資金進駐強度 (X)：<span class="font-mono">${x}</span></div>
               <div>資金推力動能 (Y)：<span class="font-mono">${y}</span></div>
-              <div>成交規模：<span class="font-mono">${turn} 億</span></div>
+              <div>成交規模：<span class="font-mono">${turn} 億</span> <span class="text-slate-400">(量比 ${volR}x)</span></div>
+              <div>外資+投信：<span class="font-mono" style="color:${ftColor}">${ftNet > 0 ? '+' : ''}${ftNet} 億</span></div>
               ${!currentSectorId ? '<div class="text-[11px] text-emerald-400 mt-1">點擊氣泡檢視成分股 →</div>' : ''}
             `;
           }
@@ -600,6 +732,133 @@
         }
       }, 650);
     };
+
+    // ==================== 分頁二：資金流向消長 (pp) 邏輯 ====================
+    let flowMode = 'pp_1d';
+    let flowGroup = 'ALL';
+    const expandedFlowIds = new Set();
+
+    window.setFlowMode = (mode) => {
+      flowMode = mode;
+      const is1d = mode === 'pp_1d';
+      document.getElementById('flow-mode-1d').className = is1d
+        ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-medium transition'
+        : 'px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 font-medium transition';
+      document.getElementById('flow-mode-5d').className = !is1d
+        ? 'px-2.5 py-1 rounded bg-emerald-600 text-white font-medium transition'
+        : 'px-2.5 py-1 rounded text-slate-400 hover:text-slate-200 font-medium transition';
+      renderFlow();
+    };
+
+    window.selectFlowGroup = (g) => {
+      flowGroup = g;
+      initFlowGroupTabs();
+      renderFlow();
+    };
+
+    window.toggleFlowRow = (id) => {
+      if (expandedFlowIds.has(id)) expandedFlowIds.delete(id);
+      else expandedFlowIds.add(id);
+      renderFlow();
+    };
+
+    window.jumpToRrgSector = (secId) => {
+      switchMainTab('rrg');
+      switchToSectors();
+      handleItemClick(secId);
+    };
+
+    function initFlowGroupTabs() {
+      const tabsEl = document.getElementById('flow-group-tabs');
+      const groups = ['ALL', ...new Set(FLOW_DATABASE.items.map(s => s.group))];
+      tabsEl.innerHTML = groups.map(g => {
+        const active = flowGroup === g;
+        const label = g === 'ALL' ? `全部族群 (${FLOW_DATABASE.items.length})` : g;
+        return `<button onclick="selectFlowGroup('${g}')" class="px-3 py-1 rounded-full whitespace-nowrap transition border ${
+          active
+            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/60 font-semibold'
+            : 'bg-slate-800/70 text-slate-400 border-slate-700/80 hover:text-slate-200'
+        }">${label}</button>`;
+      }).join('');
+    }
+
+    function renderFlow() {
+      const kw = document.getElementById('flow-search-input').value.trim().toLowerCase();
+      let items = FLOW_DATABASE.items.filter(item => {
+        const gOk = flowGroup === 'ALL' || item.group === flowGroup;
+        const sOk = !kw || item.name.toLowerCase().includes(kw) || (item.top_stocks || []).some(st => st.name.toLowerCase().includes(kw) || st.id.includes(kw));
+        return gOk && sOk;
+      });
+
+      items = [...items].sort((a, b) => (b[flowMode] || 0) - (a[flowMode] || 0));
+
+      if (items.length > 0) {
+        const topIn = items[0];
+        const topOut = items[items.length - 1];
+        document.getElementById('flow-top-inflow').innerHTML = `${topIn.name} <span class="font-mono text-rose-400 ml-1">${topIn[flowMode] >= 0 ? '+' : ''}${topIn[flowMode].toFixed(2)}pp</span>`;
+        document.getElementById('flow-top-outflow').innerHTML = `${topOut.name} <span class="font-mono text-emerald-400 ml-1">${topOut[flowMode] >= 0 ? '+' : ''}${topOut[flowMode].toFixed(2)}pp</span>`;
+      }
+
+      const maxAbs = Math.max(0.5, ...items.map(i => Math.abs(i[flowMode] || 0)));
+      const listEl = document.getElementById('flow-list');
+
+      listEl.innerHTML = items.map(item => {
+        const val = item[flowMode] || 0;
+        const pctWidth = Math.min(48, (Math.abs(val) / maxAbs) * 48);
+        const isPos = val > 0;
+        const isZero = Math.abs(val) < 0.01;
+        const valColor = isZero ? 'text-slate-500' : (isPos ? 'text-rose-400' : 'text-emerald-400');
+        const sign = val > 0 ? '+' : '';
+        const isOpen = expandedFlowIds.has(item.id);
+
+        const barHtml = isZero
+          ? ''
+          : isPos
+            ? `<div class="absolute left-1/2 h-3.5 rounded-r bg-rose-500/85 transition-all" style="width:${pctWidth}%"></div>`
+            : `<div class="absolute right-1/2 h-3.5 rounded-l bg-emerald-500/85 transition-all" style="width:${pctWidth}%"></div>`;
+
+        const stocksDetail = (item.top_stocks || []).map(st => {
+          const rCls = st.ret_pct > 0 ? 'text-rose-400' : (st.ret_pct < 0 ? 'text-emerald-400' : 'text-slate-400');
+          return `<span class="px-2 py-1 rounded bg-slate-800 border border-slate-700/80 text-slate-200">
+            ${st.id} ${st.name}
+            <span class="font-mono ${rCls} ml-1">${st.ret_pct >= 0 ? '+' : ''}${st.ret_pct}%</span>
+            <span class="text-slate-400 ml-1">(${st.turnover_billion}億)</span>
+          </span>`;
+        }).join('');
+
+        return `
+          <div class="transition hover:bg-slate-800/40">
+            <div onclick="toggleFlowRow('${item.id}')" class="grid grid-cols-12 items-center px-4 py-2.5 text-xs cursor-pointer">
+              <div class="col-span-4 md:col-span-3 flex items-center gap-1.5 font-medium text-slate-100 truncate pr-2">
+                <span class="text-slate-500 text-[10px] transition-transform ${isOpen ? 'rotate-90' : ''}">▶</span>
+                <span class="truncate" title="${item.name}">${item.name}</span>
+              </div>
+              <div class="col-span-5 md:col-span-6 relative h-5 flex items-center">
+                <div class="absolute left-1/2 top-0 bottom-0 w-px bg-slate-700"></div>
+                ${barHtml}
+              </div>
+              <div class="col-span-3 md:col-span-3 text-right font-mono">
+                <span class="font-bold ${valColor}">${sign}${val.toFixed(2)}pp</span>
+                <span class="text-[11px] text-slate-400 ml-2 hidden sm:inline">(${item.ret_pct >= 0 ? '+' : ''}${item.ret_pct}%)</span>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="px-4 pb-3 pt-1 bg-slate-950/60 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-slate-400">成交額 <b class="text-slate-200 font-mono">${item.turnover_billion}億</b>（佔比 ${item.share_pct}%）：</span>
+                  ${stocksDetail}
+                </div>
+                <button onclick="jumpToRrgSector('${item.id}')" class="px-2.5 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-medium transition">
+                  在 RRG 雷達檢視軌跡 →
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('flow-search-input').addEventListener('input', () => renderFlow());
 
     initGroupTabs();
     renderAll();
