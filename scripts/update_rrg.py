@@ -318,34 +318,26 @@ def fetch_market_data(codes, period="1y"):
 
 def calc_vol_price_rs_series(target_close: pd.Series, target_turnover: pd.Series,
                              bench_close: pd.Series, window=20):
-    # 1. X 軸：相對強弱位階 (Price RS 相對於 20 日均線的乖離率)
+    # 1. X 軸：相對於大盤的 20 日位階（月線生命線，平滑度只用 span=2 減少延遲）
     price_rs = (target_close / bench_close) * 100
     rs_ma20 = price_rs.rolling(window, min_periods=5).mean()
     raw_ratio = ((price_rs / rs_ma20) - 1.0) * 100
     smooth_ratio = raw_ratio.ewm(span=2, adjust=False).mean()
 
-    # 2. 20 日相對量能比 (當日成交額 / 20日平均成交額)
+    # 2. 量能比改為「3日均量 / 20日均量」，提早捕捉資金剛進駐的轉折
+    turn_ma3 = target_turnover.rolling(3, min_periods=1).mean()
     turn_ma20 = target_turnover.rolling(window, min_periods=5).mean().replace(0, np.nan)
-    vol_ratio = (target_turnover / turn_ma20).fillna(1.0).clip(0.3, 3.0)
+    vol_ratio = (turn_ma3 / turn_ma20).fillna(1.0).clip(0.5, 2.5)
 
-    # 3. Y 軸基礎資金加速度
-    target_ret = target_close.pct_change().fillna(0)
-    bench_ret = bench_close.pct_change().fillna(0)
-    excess_ret = (target_ret - bench_ret) * 100
-    flow_impulse = excess_ret * np.sqrt(vol_ratio)
-
-    # 4. 爆量平盤修正（偵測 vol_ratio > 1.3 且 |超額報酬| < 0.8%）
-    # 高檔(smooth_ratio > 0)爆量平盤 -> 滯漲出貨，給負向推力往右下壓
-    # 低檔(smooth_ratio < 0)爆量平盤 -> 止跌換手，給正向推力往左上推
-    is_churning = (vol_ratio > 1.3) & (excess_ret.abs() < 0.8)
-    churn_penalty = np.where(
-        is_churning,
-        -np.sign(smooth_ratio) * (vol_ratio - 1.0) * 0.8,
-        0.0
+    # 3. Y 軸改為「近 3 日斜率推進速度」，比 5 日提早 2 個交易日抓到起漲點
+    rs_slope_3d = smooth_ratio - smooth_ratio.shift(3)
+    vol_weight = np.where(
+        rs_slope_3d > 0,
+        np.sqrt(vol_ratio),
+        np.where(vol_ratio > 1.2, np.sqrt(vol_ratio), 1.0)
     )
-
-    total_impulse = pd.Series(flow_impulse + churn_penalty, index=smooth_ratio.index)
-    smooth_mom = total_impulse.ewm(span=3, adjust=False).mean()
+    weighted_mom = pd.Series(rs_slope_3d * vol_weight, index=smooth_ratio.index)
+    smooth_mom = weighted_mom.ewm(span=2, adjust=False).mean()
 
     return smooth_ratio, smooth_mom, vol_ratio
 
