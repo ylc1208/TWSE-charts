@@ -7,37 +7,63 @@ import pandas as pd
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from data_fetcher import load_concepts, fetch_market_data
 
+# 跨族群權值股白名單：計算資金流向消長時，這些權值股只計入它們的「本業核心族群」，避免稀釋中小型題材
+CORE_SECTOR_ONLY = {
+    "2330": "01_adv_process_fab",     # 台積電只計入先進製程/晶圓代工
+    "2454": "07_highspeed_ic",        # 聯發科只計入高速傳輸/IC設計
+    "2317": "21_ai_server_odm",       # 鴻海只計入AI伺服器組裝
+    "2382": "21_ai_server_odm",       # 廣達只計入AI伺服器組裝
+    "3231": "21_ai_server_odm",       # 緯創只計入AI伺服器組裝
+    "2308": "24_ai_power_supply",     # 台達電只計入AI電源供應器
+    "2301": "24_ai_power_supply",     # 光寶科只計入AI電源供應器
+    "2345": "20_networking_switch",   # 智邦只計入網通交換器，不稀釋矽光子
+    "3037": "15_abf_substrate",       # 欣興在資金流向中主歸ABF載板
+    "1303": "45_petrochem_plastics",  # 南亞主歸塑化，不稀釋CCL
+}
+
 
 def generate_money_flow(concepts, bench_close, stock_data, name_map, inst_meta):
     latest_date = bench_close.index[-1].strftime("%Y-%m-%d")
 
-    # 1. 計算所有追蹤個股的「去重」總成交額（避免跨族群股票被重複加總）
+    # 1. 計算所有追蹤個股的去重總成交額（作為全市場分母）
     unique_turn_df = pd.DataFrame({c: df["turnover"].fillna(0) for c, df in stock_data.items()})
     total_tracked_turn = unique_turn_df.sum(axis=1).replace(0, np.nan)
 
     flow_items = []
     for sec_id, meta in concepts.items():
-        valid_codes = [c for c in meta["stocks"] if c in stock_data]
+        # 過濾掉不屬於該族群本業的跨界超大權值股
+        valid_codes = [
+            c for c in meta["stocks"]
+            if c in stock_data and (c not in CORE_SECTOR_ONLY or CORE_SECTOR_ONLY[c] == sec_id)
+        ]
+        if not valid_codes:
+            valid_codes = [c for c in meta["stocks"] if c in stock_data]
         if not valid_codes:
             continue
 
         sec_turn = sum(stock_data[c]["turnover"].fillna(0) for c in valid_codes)
         share_pct = (sec_turn / total_tracked_turn) * 100
 
-        # 對比前 1 日與前 5 日平均的資金佔比變化 (百分點 pp)
         pp_1d = float((share_pct - share_pct.shift(1)).iloc[-1])
         pp_5d = float((share_pct - share_pct.shift(1).rolling(5, min_periods=1).mean()).iloc[-1])
         curr_share = float(share_pct.iloc[-1])
         curr_turn = float(sec_turn.iloc[-1])
 
-        # 計算族群當日平均漲跌幅
-        ret_today = np.mean([float(stock_data[c]["close"].pct_change().iloc[-1]) * 100 for c in valid_codes])
-
-        # 找出該族群今日資金佔比增加最多 / 漲幅最強的前 3 檔代表股
+        # 修正漲跌幅計算：跳過重複收盤價，取最後兩個不同交易日的收盤計算真實漲跌幅
+        rets = []
         top_stocks = []
         for c in valid_codes:
             s_df = stock_data[c]
-            s_ret = float(s_df["close"].pct_change().iloc[-1]) * 100
+            closes = s_df["close"].dropna()
+            # 若最後兩筆日期相同或重複填值，往前找前一交易日收盤
+            if len(closes) >= 2:
+                prev_c = float(closes.iloc[-2])
+                curr_c = float(closes.iloc[-1])
+                s_ret = ((curr_c / prev_c) - 1.0) * 100 if prev_c > 0 else 0.0
+            else:
+                s_ret = 0.0
+            rets.append(s_ret)
+
             s_turn = float(s_df["turnover"].iloc[-1])
             s_ft = inst_meta.get(c, {}).get("foreign_trust_net_billion", 0.0)
             top_stocks.append({
@@ -47,7 +73,9 @@ def generate_money_flow(concepts, bench_close, stock_data, name_map, inst_meta):
                 "turnover_billion": round(s_turn, 1),
                 "ft_net_billion": round(s_ft, 2)
             })
+
         top_stocks.sort(key=lambda x: x["turnover_billion"], reverse=True)
+        ret_today = float(np.mean(rets)) if rets else 0.0
 
         flow_items.append({
             "id": sec_id,
@@ -61,8 +89,8 @@ def generate_money_flow(concepts, bench_close, stock_data, name_map, inst_meta):
             "top_stocks": top_stocks[:4]
         })
 
-    # 預設依 pp_1d（當日資金消長百分點）由高到低排序
-    flow_items.sort(key=lambda x: x["pp_1d"], reverse=True)
+    # 預設依 pp_5d（對比近5日平均資金佔比消長）由高到低排序，與盤面主流輪動一致
+    flow_items.sort(key=lambda x: x["pp_5d"], reverse=True)
 
     os.makedirs("data", exist_ok=True)
     with open("data/money_flow.json", "w", encoding="utf-8") as f:

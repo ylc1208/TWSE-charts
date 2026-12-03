@@ -42,102 +42,15 @@
       ]
     },
     {
-      "id": "14_ccl_copper",
-      "name": "CCL銅箔基板與玻纖布",
-      "group": "PCB供應鏈",
-      "share_pct": 14.79,
-      "turnover_billion": 1301.5,
-      "pp_1d": 0.4,
-      "pp_5d": 1.46,
-      "ret_pct": 3.73,
-      "top_stocks": [
-        {
-          "id": "2383",
-          "name": "台光電",
-          "ret_pct": 0.0,
-          "turnover_billion": 278.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6213",
-          "name": "聯茂",
-          "ret_pct": 0.0,
-          "turnover_billion": 268.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1303",
-          "name": "南亞",
-          "ret_pct": 0.0,
-          "turnover_billion": 210.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1802",
-          "name": "台玻",
-          "ret_pct": 0.0,
-          "turnover_billion": 176.1,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "23_liquid_cooling",
-      "name": "散熱模組與水冷零組件",
-      "group": "AI硬體",
-      "share_pct": 3.37,
-      "turnover_billion": 296.2,
-      "pp_1d": 0.38,
-      "pp_5d": 0.22,
-      "ret_pct": 1.74,
-      "top_stocks": [
-        {
-          "id": "3017",
-          "name": "奇鋐",
-          "ret_pct": 0.0,
-          "turnover_billion": 104.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3653",
-          "name": "健策",
-          "ret_pct": 0.0,
-          "turnover_billion": 99.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3324",
-          "name": "雙鴻",
-          "ret_pct": 9.96,
-          "turnover_billion": 76.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "8996",
-          "name": "高力",
-          "ret_pct": 0.0,
-          "turnover_billion": 13.8,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
       "id": "06_asic_ip",
       "name": "IC設計服務 (ASIC/IP)",
       "group": "IC設計",
-      "share_pct": 11.8,
-      "turnover_billion": 1037.9,
-      "pp_1d": 0.37,
-      "pp_5d": 2.41,
-      "ret_pct": 2.39,
+      "share_pct": 6.29,
+      "turnover_billion": 553.2,
+      "pp_1d": 0.24,
+      "pp_5d": 2.66,
+      "ret_pct": 2.78,
       "top_stocks": [
-        {
-          "id": "2454",
-          "name": "聯發科",
-          "ret_pct": 0.0,
-          "turnover_billion": 484.7,
-          "ft_net_billion": 0.0
-        },
         {
           "id": "3443",
           "name": "創意",
@@ -158,6 +71,13 @@
           "ret_pct": 8.76,
           "turnover_billion": 30.0,
           "ft_net_billion": 0.0
+        },
+        {
+          "id": "6531",
+          "name": "愛普*",
+          "ret_pct": 0.0,
+          "turnover_billion": 19.8,
+          "ft_net_billion": 0.0
         }
       ]
     },
@@ -165,19 +85,12 @@
       "id": "13_highspeed_pcb",
       "name": "高速PCB與多層板",
       "group": "PCB供應鏈",
-      "share_pct": 11.46,
-      "turnover_billion": 1008.6,
-      "pp_1d": 0.25,
-      "pp_5d": 3.65,
+      "share_pct": 6.77,
+      "turnover_billion": 595.8,
+      "pp_1d": 0.15,
+      "pp_5d": 1.89,
       "ret_pct": 0.0,
       "top_stocks": [
-        {
-          "id": "3037",
-          "name": "欣興",
-          "ret_pct": 0.0,
-          "turnover_billion": 412.8,
-          "ft_net_billion": 0.0
-        },
         {
           "id": "2313",
           "name": "華通",
@@ -197,6 +110,93 @@
           "name": "臻鼎-KY",
           "ret_pct": 0.0,
           "turnover_billion": 118.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3715",
+          "name": "定穎投控",
+          "ret_pct": 0.0,
+          "turnover_billion": 77.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "14_ccl_copper",
+      "name": "CCL銅箔基板與玻纖布",
+      "group": "PCB供應鏈",
+      "share_pct": 12.4,
+      "turnover_billion": 1091.3,
+      "pp_1d": 0.34,
+      "pp_5d": 1.8,
+      "ret_pct": 4.26,
+      "top_stocks": [
+        {
+          "id": "2383",
+          "name": "台光電",
+          "ret_pct": 0.0,
+          "turnover_billion": 278.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6213",
+          "name": "聯茂",
+          "ret_pct": 0.0,
+          "turnover_billion": 268.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1802",
+          "name": "台玻",
+          "ret_pct": 0.0,
+          "turnover_billion": 176.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6274",
+          "name": "台燿",
+          "ret_pct": 9.95,
+          "turnover_billion": 167.8,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "09_third_gen_semi",
+      "name": "化合物與第三代半導體",
+      "group": "半導體",
+      "share_pct": 4.9,
+      "turnover_billion": 430.9,
+      "pp_1d": -0.1,
+      "pp_5d": 1.54,
+      "ret_pct": 3.09,
+      "top_stocks": [
+        {
+          "id": "3105",
+          "name": "穩懋",
+          "ret_pct": 8.51,
+          "turnover_billion": 315.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2455",
+          "name": "全新",
+          "ret_pct": 0.0,
+          "turnover_billion": 50.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6488",
+          "name": "環球晶",
+          "ret_pct": 6.55,
+          "turnover_billion": 48.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3016",
+          "name": "嘉晶",
+          "ret_pct": 0.0,
+          "turnover_billion": 6.6,
           "ft_net_billion": 0.0
         }
       ]
@@ -235,514 +235,81 @@
       ]
     },
     {
-      "id": "16_glass_substrate",
-      "name": "玻璃基板與TGV",
-      "group": "次世代封裝",
-      "share_pct": 8.19,
-      "turnover_billion": 720.4,
-      "pp_1d": 0.15,
-      "pp_5d": 2.09,
-      "ret_pct": 1.11,
+      "id": "18_optical_transceiver",
+      "name": "光通訊與光收發模組",
+      "group": "光通訊",
+      "share_pct": 2.71,
+      "turnover_billion": 238.1,
+      "pp_1d": -0.2,
+      "pp_5d": 0.92,
+      "ret_pct": 5.68,
       "top_stocks": [
         {
-          "id": "3037",
-          "name": "欣興",
-          "ret_pct": 0.0,
-          "turnover_billion": 412.8,
+          "id": "3081",
+          "name": "聯亞",
+          "ret_pct": 9.91,
+          "turnover_billion": 77.5,
           "ft_net_billion": 0.0
         },
         {
-          "id": "1802",
-          "name": "台玻",
+          "id": "2455",
+          "name": "全新",
           "ret_pct": 0.0,
-          "turnover_billion": 176.1,
+          "turnover_billion": 50.2,
           "ft_net_billion": 0.0
         },
         {
-          "id": "3481",
-          "name": "群創",
+          "id": "6442",
+          "name": "光聖",
           "ret_pct": 0.0,
-          "turnover_billion": 48.2,
+          "turnover_billion": 40.7,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2464",
-          "name": "盟立",
-          "ret_pct": 0.0,
-          "turnover_billion": 39.3,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "01_adv_process_fab",
-      "name": "先進製程與廠務",
-      "group": "半導體",
-      "share_pct": 7.9,
-      "turnover_billion": 695.2,
-      "pp_1d": 0.12,
-      "pp_5d": -4.09,
-      "ret_pct": 1.18,
-      "top_stocks": [
-        {
-          "id": "2330",
-          "name": "台積電",
-          "ret_pct": 0.0,
-          "turnover_billion": 646.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1560",
-          "name": "中砂",
-          "ret_pct": 0.0,
-          "turnover_billion": 18.9,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2404",
-          "name": "漢唐",
-          "ret_pct": 0.0,
-          "turnover_billion": 12.9,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "8028",
-          "name": "昇陽半導體",
-          "ret_pct": 0.0,
-          "turnover_billion": 5.9,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "07_highspeed_ic",
-      "name": "高速傳輸與消費IC",
-      "group": "IC設計",
-      "share_pct": 6.13,
-      "turnover_billion": 539.8,
-      "pp_1d": 0.11,
-      "pp_5d": -0.51,
-      "ret_pct": 0.64,
-      "top_stocks": [
-        {
-          "id": "2454",
-          "name": "聯發科",
-          "ret_pct": 0.0,
-          "turnover_billion": 484.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2379",
-          "name": "瑞昱",
-          "ret_pct": 0.0,
-          "turnover_billion": 21.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3034",
-          "name": "聯詠",
-          "ret_pct": 0.0,
-          "turnover_billion": 14.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6415",
-          "name": "矽力*-KY",
-          "ret_pct": 0.0,
-          "turnover_billion": 11.9,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "10_dram_flash",
-      "name": "記憶體製造 (DRAM/Flash)",
-      "group": "記憶體",
-      "share_pct": 4.15,
-      "turnover_billion": 365.1,
-      "pp_1d": 0.09,
-      "pp_5d": 0.42,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2408",
-          "name": "南亞科",
-          "ret_pct": 0.0,
-          "turnover_billion": 188.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2344",
-          "name": "華邦電",
-          "ret_pct": 0.0,
-          "turnover_billion": 115.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2337",
-          "name": "旺宏",
-          "ret_pct": 0.0,
-          "turnover_billion": 38.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3006",
-          "name": "晶豪科",
-          "ret_pct": 0.0,
+          "id": "4979",
+          "name": "華星光",
+          "ret_pct": 9.87,
           "turnover_billion": 23.1,
           "ft_net_billion": 0.0
         }
       ]
     },
     {
-      "id": "40_financial_holding",
-      "name": "金控與大型銀行",
-      "group": "金融",
-      "share_pct": 4.01,
-      "turnover_billion": 352.4,
-      "pp_1d": 0.09,
-      "pp_5d": -0.77,
-      "ret_pct": 0.0,
+      "id": "17_cpo_silicon_photonics",
+      "name": "矽光子與CPO",
+      "group": "光通訊",
+      "share_pct": 3.28,
+      "turnover_billion": 288.4,
+      "pp_1d": -0.46,
+      "pp_5d": 0.61,
+      "ret_pct": 4.7,
       "top_stocks": [
         {
-          "id": "2882",
-          "name": "國泰金",
-          "ret_pct": 0.0,
-          "turnover_billion": 74.2,
+          "id": "3081",
+          "name": "聯亞",
+          "ret_pct": 9.91,
+          "turnover_billion": 77.5,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2890",
-          "name": "永豐金",
+          "id": "2455",
+          "name": "全新",
           "ret_pct": 0.0,
-          "turnover_billion": 43.0,
+          "turnover_billion": 50.2,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2891",
-          "name": "中信金",
+          "id": "6442",
+          "name": "光聖",
           "ret_pct": 0.0,
-          "turnover_billion": 40.8,
+          "turnover_billion": 40.7,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2892",
-          "name": "第一金",
-          "ret_pct": 0.0,
-          "turnover_billion": 40.3,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "21_ai_server_odm",
-      "name": "AI伺服器組裝",
-      "group": "AI硬體",
-      "share_pct": 3.05,
-      "turnover_billion": 268.1,
-      "pp_1d": 0.07,
-      "pp_5d": -0.94,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "6669",
-          "name": "緯穎",
-          "ret_pct": 0.0,
-          "turnover_billion": 85.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2317",
-          "name": "鴻海",
-          "ret_pct": 0.0,
-          "turnover_billion": 72.1,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3231",
-          "name": "緯創",
-          "ret_pct": 0.0,
-          "turnover_billion": 37.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2382",
-          "name": "廣達",
-          "ret_pct": 0.0,
-          "turnover_billion": 26.1,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "33_connector_cable",
-      "name": "高速連接器與線束",
-      "group": "電子元件",
-      "share_pct": 1.72,
-      "turnover_billion": 151.4,
-      "pp_1d": 0.06,
-      "pp_5d": 0.16,
-      "ret_pct": -0.2,
-      "top_stocks": [
-        {
-          "id": "3665",
-          "name": "貿聯-KY",
-          "ret_pct": 0.0,
-          "turnover_billion": 99.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3533",
-          "name": "嘉澤",
-          "ret_pct": 0.0,
-          "turnover_billion": 38.9,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5457",
-          "name": "宣德",
-          "ret_pct": -1.22,
-          "turnover_billion": 6.9,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3023",
-          "name": "信邦",
-          "ret_pct": 0.0,
-          "turnover_billion": 3.0,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "45_petrochem_plastics",
-      "name": "塑化與台塑四寶",
-      "group": "傳產原物料",
-      "share_pct": 2.77,
-      "turnover_billion": 243.5,
-      "pp_1d": 0.06,
-      "pp_5d": -0.38,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "1303",
-          "name": "南亞",
-          "ret_pct": 0.0,
-          "turnover_billion": 210.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1301",
-          "name": "台塑",
-          "ret_pct": 0.0,
-          "turnover_billion": 11.1,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6505",
-          "name": "台塑化",
-          "ret_pct": 0.0,
-          "turnover_billion": 10.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1326",
-          "name": "台化",
-          "ret_pct": 0.0,
-          "turnover_billion": 10.4,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "24_ai_power_supply",
-      "name": "AI電源供應器",
-      "group": "AI電力",
-      "share_pct": 2.36,
-      "turnover_billion": 208.1,
-      "pp_1d": 0.05,
-      "pp_5d": -0.75,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2308",
-          "name": "台達電",
-          "ret_pct": 0.0,
-          "turnover_billion": 168.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2301",
-          "name": "光寶科",
-          "ret_pct": 0.0,
-          "turnover_billion": 37.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6282",
-          "name": "康舒",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6412",
-          "name": "群電",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.3,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "20_networking_switch",
-      "name": "網通設備與高速交換器",
-      "group": "網通衛星",
-      "share_pct": 1.79,
-      "turnover_billion": 157.4,
-      "pp_1d": 0.04,
-      "pp_5d": -0.4,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2345",
-          "name": "智邦",
-          "ret_pct": 0.0,
-          "turnover_billion": 84.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6285",
-          "name": "啟碁",
-          "ret_pct": 0.0,
-          "turnover_billion": 69.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5388",
-          "name": "中磊",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3596",
-          "name": "智易",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.2,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "25_bbu_battery",
-      "name": "BBU備援電池模組",
-      "group": "AI電力",
-      "share_pct": 2.51,
-      "turnover_billion": 220.8,
-      "pp_1d": 0.04,
-      "pp_5d": -0.76,
-      "ret_pct": 2.99,
-      "top_stocks": [
-        {
-          "id": "2308",
-          "name": "台達電",
-          "ret_pct": 0.0,
-          "turnover_billion": 168.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2301",
-          "name": "光寶科",
-          "ret_pct": 0.0,
-          "turnover_billion": 37.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "4931",
-          "name": "新盛力",
-          "ret_pct": 9.73,
-          "turnover_billion": 5.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3211",
-          "name": "順達",
-          "ret_pct": 5.81,
-          "turnover_billion": 4.0,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "30_optical_lens",
-      "name": "光學鏡頭與車載鏡頭",
-      "group": "光電零組件",
-      "share_pct": 1.93,
-      "turnover_billion": 170.0,
-      "pp_1d": 0.04,
-      "pp_5d": 0.03,
-      "ret_pct": 0.3,
-      "top_stocks": [
-        {
-          "id": "3008",
-          "name": "大立光",
-          "ret_pct": 0.0,
-          "turnover_billion": 88.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3406",
-          "name": "玉晶光",
-          "ret_pct": 0.0,
-          "turnover_billion": 51.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3441",
-          "name": "聯一光",
-          "ret_pct": 1.78,
-          "turnover_billion": 18.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3019",
-          "name": "亞光",
-          "ret_pct": 0.0,
-          "turnover_billion": 7.9,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "37_container_shipping",
-      "name": "貨櫃航運",
-      "group": "航運航空",
-      "share_pct": 1.29,
-      "turnover_billion": 113.5,
-      "pp_1d": 0.03,
-      "pp_5d": -0.14,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2603",
-          "name": "長榮",
-          "ret_pct": 0.0,
-          "turnover_billion": 91.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2615",
-          "name": "萬海",
-          "ret_pct": 0.0,
-          "turnover_billion": 15.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2609",
-          "name": "陽明",
-          "ret_pct": 0.0,
-          "turnover_billion": 7.3,
+          "id": "3374",
+          "name": "精材",
+          "ret_pct": 5.25,
+          "turnover_billion": 39.9,
           "ft_net_billion": 0.0
         }
       ]
@@ -788,41 +355,161 @@
       ]
     },
     {
-      "id": "28_ai_pc_brand",
-      "name": "AI PC與品牌主機板",
-      "group": "終端裝置",
-      "share_pct": 1.07,
-      "turnover_billion": 94.2,
-      "pp_1d": 0.02,
-      "pp_5d": -0.26,
+      "id": "10_dram_flash",
+      "name": "記憶體製造 (DRAM/Flash)",
+      "group": "記憶體",
+      "share_pct": 4.15,
+      "turnover_billion": 365.1,
+      "pp_1d": 0.09,
+      "pp_5d": 0.42,
       "ret_pct": 0.0,
       "top_stocks": [
         {
-          "id": "3231",
-          "name": "緯創",
+          "id": "2408",
+          "name": "南亞科",
           "ret_pct": 0.0,
-          "turnover_billion": 37.6,
+          "turnover_billion": 188.2,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2357",
-          "name": "華碩",
+          "id": "2344",
+          "name": "華邦電",
           "ret_pct": 0.0,
-          "turnover_billion": 27.5,
+          "turnover_billion": 115.8,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2376",
-          "name": "技嘉",
+          "id": "2337",
+          "name": "旺宏",
           "ret_pct": 0.0,
-          "turnover_billion": 20.0,
+          "turnover_billion": 38.0,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2377",
-          "name": "微星",
+          "id": "3006",
+          "name": "晶豪科",
           "ret_pct": 0.0,
-          "turnover_billion": 6.4,
+          "turnover_billion": 23.1,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "16_glass_substrate",
+      "name": "玻璃基板與TGV",
+      "group": "次世代封裝",
+      "share_pct": 3.5,
+      "turnover_billion": 307.6,
+      "pp_1d": 0.05,
+      "pp_5d": 0.33,
+      "ret_pct": 1.24,
+      "top_stocks": [
+        {
+          "id": "1802",
+          "name": "台玻",
+          "ret_pct": 0.0,
+          "turnover_billion": 176.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3481",
+          "name": "群創",
+          "ret_pct": 0.0,
+          "turnover_billion": 48.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2464",
+          "name": "盟立",
+          "ret_pct": 0.0,
+          "turnover_billion": 39.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2409",
+          "name": "友達",
+          "ret_pct": 0.0,
+          "turnover_billion": 34.9,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "32_passive_quartz",
+      "name": "被動元件與石英元件",
+      "group": "電子元件",
+      "share_pct": 3.08,
+      "turnover_billion": 271.2,
+      "pp_1d": -0.12,
+      "pp_5d": 0.24,
+      "ret_pct": 3.1,
+      "top_stocks": [
+        {
+          "id": "2327",
+          "name": "國巨",
+          "ret_pct": 0.0,
+          "turnover_billion": 162.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2492",
+          "name": "華新科",
+          "ret_pct": 0.0,
+          "turnover_billion": 72.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6173",
+          "name": "信昌電",
+          "ret_pct": 9.94,
+          "turnover_billion": 12.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3042",
+          "name": "晶技",
+          "ret_pct": 0.0,
+          "turnover_billion": 8.9,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "23_liquid_cooling",
+      "name": "散熱模組與水冷零組件",
+      "group": "AI硬體",
+      "share_pct": 3.37,
+      "turnover_billion": 296.2,
+      "pp_1d": 0.38,
+      "pp_5d": 0.22,
+      "ret_pct": 1.74,
+      "top_stocks": [
+        {
+          "id": "3017",
+          "name": "奇鋐",
+          "ret_pct": 0.0,
+          "turnover_billion": 104.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3653",
+          "name": "健策",
+          "ret_pct": 0.0,
+          "turnover_billion": 99.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3324",
+          "name": "雙鴻",
+          "ret_pct": 9.96,
+          "turnover_billion": 76.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "8996",
+          "name": "高力",
+          "ret_pct": 0.0,
+          "turnover_billion": 13.8,
           "ft_net_billion": 0.0
         }
       ]
@@ -868,241 +555,41 @@
       ]
     },
     {
-      "id": "34_heavy_electric",
-      "name": "重電與強韌電網",
-      "group": "電力能源",
-      "share_pct": 0.24,
-      "turnover_billion": 20.8,
-      "pp_1d": 0.01,
-      "pp_5d": 0.02,
-      "ret_pct": 0.0,
+      "id": "33_connector_cable",
+      "name": "高速連接器與線束",
+      "group": "電子元件",
+      "share_pct": 1.72,
+      "turnover_billion": 151.4,
+      "pp_1d": 0.06,
+      "pp_5d": 0.16,
+      "ret_pct": -0.2,
       "top_stocks": [
         {
-          "id": "1519",
-          "name": "華城",
+          "id": "3665",
+          "name": "貿聯-KY",
           "ret_pct": 0.0,
-          "turnover_billion": 11.4,
+          "turnover_billion": 99.8,
           "ft_net_billion": 0.0
         },
         {
-          "id": "1504",
-          "name": "東元",
+          "id": "3533",
+          "name": "嘉澤",
           "ret_pct": 0.0,
-          "turnover_billion": 5.0,
+          "turnover_billion": 38.9,
           "ft_net_billion": 0.0
         },
         {
-          "id": "1513",
-          "name": "中興電",
-          "ret_pct": 0.0,
-          "turnover_billion": 2.8,
+          "id": "5457",
+          "name": "宣德",
+          "ret_pct": -1.22,
+          "turnover_billion": 6.9,
           "ft_net_billion": 0.0
         },
         {
-          "id": "1503",
-          "name": "士電",
+          "id": "3023",
+          "name": "信邦",
           "ret_pct": 0.0,
-          "turnover_billion": 1.1,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "39_aviation_tourism",
-      "name": "航空與觀光餐飲",
-      "group": "航運航空",
-      "share_pct": 0.31,
-      "turnover_billion": 27.4,
-      "pp_1d": 0.01,
-      "pp_5d": -0.12,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2618",
-          "name": "長榮航",
-          "ret_pct": 0.0,
-          "turnover_billion": 15.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2610",
-          "name": "華航",
-          "ret_pct": 0.0,
-          "turnover_billion": 10.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2646",
-          "name": "星宇航空",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2727",
-          "name": "王品",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.6,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "42_biotech_newdrug",
-      "name": "生技新藥與CDMO",
-      "group": "生技醫療",
-      "share_pct": 0.35,
-      "turnover_billion": 31.1,
-      "pp_1d": 0.01,
-      "pp_5d": -0.04,
-      "ret_pct": 1.6,
-      "top_stocks": [
-        {
-          "id": "6446",
-          "name": "藥華藥",
-          "ret_pct": 0.0,
-          "turnover_billion": 25.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6472",
-          "name": "保瑞",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1795",
-          "name": "美時",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "4743",
-          "name": "合一",
-          "ret_pct": 5.33,
-          "turnover_billion": 0.8,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "08_pmic_mosfet",
-      "name": "電源管理IC與MOSFET",
-      "group": "IC設計",
-      "share_pct": 0.26,
-      "turnover_billion": 23.0,
-      "pp_1d": -0.0,
-      "pp_5d": -0.03,
-      "ret_pct": 1.27,
-      "top_stocks": [
-        {
-          "id": "6415",
-          "name": "矽力*-KY",
-          "ret_pct": 0.0,
-          "turnover_billion": 11.9,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2481",
-          "name": "強茂",
-          "ret_pct": 0.0,
-          "turnover_billion": 6.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "8261",
-          "name": "富鼎",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5425",
-          "name": "台半",
-          "ret_pct": 4.52,
-          "turnover_billion": 1.3,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "29_ipc_edge_ai",
-      "name": "工業電腦與邊緣AI",
-      "group": "終端裝置",
-      "share_pct": 0.17,
-      "turnover_billion": 14.6,
-      "pp_1d": 0.0,
-      "pp_5d": -0.06,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2395",
-          "name": "研華",
-          "ret_pct": 0.0,
-          "turnover_billion": 10.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6414",
-          "name": "樺漢",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6166",
-          "name": "凌華",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3022",
-          "name": "威強電",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.4,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "35_wire_cable",
-      "name": "電線電纜",
-      "group": "電力能源",
-      "share_pct": 0.06,
-      "turnover_billion": 5.5,
-      "pp_1d": 0.0,
-      "pp_5d": -0.01,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "1605",
-          "name": "華新",
-          "ret_pct": 0.0,
-          "turnover_billion": 4.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1609",
-          "name": "大亞",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1608",
-          "name": "華榮",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1618",
-          "name": "合機",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.1,
+          "turnover_billion": 3.0,
           "ft_net_billion": 0.0
         }
       ]
@@ -1148,6 +635,166 @@
       ]
     },
     {
+      "id": "44_steel_metal",
+      "name": "鋼鐵與不鏽鋼",
+      "group": "傳產原物料",
+      "share_pct": 0.22,
+      "turnover_billion": 19.5,
+      "pp_1d": 0.0,
+      "pp_5d": 0.04,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2027",
+          "name": "大成鋼",
+          "ret_pct": 0.0,
+          "turnover_billion": 12.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2002",
+          "name": "中鋼",
+          "ret_pct": 0.0,
+          "turnover_billion": 6.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2006",
+          "name": "東和鋼鐵",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2031",
+          "name": "新光鋼",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "30_optical_lens",
+      "name": "光學鏡頭與車載鏡頭",
+      "group": "光電零組件",
+      "share_pct": 1.93,
+      "turnover_billion": 170.0,
+      "pp_1d": 0.04,
+      "pp_5d": 0.03,
+      "ret_pct": 0.3,
+      "top_stocks": [
+        {
+          "id": "3008",
+          "name": "大立光",
+          "ret_pct": 0.0,
+          "turnover_billion": 88.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3406",
+          "name": "玉晶光",
+          "ret_pct": 0.0,
+          "turnover_billion": 51.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3441",
+          "name": "聯一光",
+          "ret_pct": 1.78,
+          "turnover_billion": 18.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3019",
+          "name": "亞光",
+          "ret_pct": 0.0,
+          "turnover_billion": 7.9,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "34_heavy_electric",
+      "name": "重電與強韌電網",
+      "group": "電力能源",
+      "share_pct": 0.24,
+      "turnover_billion": 20.8,
+      "pp_1d": 0.01,
+      "pp_5d": 0.02,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "1519",
+          "name": "華城",
+          "ret_pct": 0.0,
+          "turnover_billion": 11.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1504",
+          "name": "東元",
+          "ret_pct": 0.0,
+          "turnover_billion": 5.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1513",
+          "name": "中興電",
+          "ret_pct": 0.0,
+          "turnover_billion": 2.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1503",
+          "name": "士電",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.1,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "25_bbu_battery",
+      "name": "BBU備援電池模組",
+      "group": "AI電力",
+      "share_pct": 0.17,
+      "turnover_billion": 15.1,
+      "pp_1d": -0.02,
+      "pp_5d": -0.0,
+      "ret_pct": 4.18,
+      "top_stocks": [
+        {
+          "id": "4931",
+          "name": "新盛力",
+          "ret_pct": 9.73,
+          "turnover_billion": 5.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3211",
+          "name": "順達",
+          "ret_pct": 5.81,
+          "turnover_billion": 4.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6781",
+          "name": "AES-KY",
+          "ret_pct": 0.0,
+          "turnover_billion": 3.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "5309",
+          "name": "系統電",
+          "ret_pct": 3.26,
+          "turnover_billion": 1.5,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
       "id": "38_bulk_shipping",
       "name": "散裝航運",
       "group": "航運航空",
@@ -1188,41 +835,81 @@
       ]
     },
     {
-      "id": "41_securities_life",
-      "name": "證券與獨立銀行壽險",
-      "group": "金融",
-      "share_pct": 0.18,
-      "turnover_billion": 15.7,
-      "pp_1d": 0.0,
-      "pp_5d": -0.09,
-      "ret_pct": 0.0,
+      "id": "12_specialty_chem",
+      "name": "半導體特用化學",
+      "group": "材料",
+      "share_pct": 0.1,
+      "turnover_billion": 8.7,
+      "pp_1d": -0.05,
+      "pp_5d": -0.01,
+      "ret_pct": 0.93,
       "top_stocks": [
         {
-          "id": "5876",
-          "name": "上海商銀",
-          "ret_pct": 0.0,
-          "turnover_billion": 4.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2801",
-          "name": "彰銀",
-          "ret_pct": 0.0,
+          "id": "4749",
+          "name": "新應材",
+          "ret_pct": 3.08,
           "turnover_billion": 4.0,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2834",
-          "name": "臺企銀",
+          "id": "1717",
+          "name": "長興",
           "ret_pct": 0.0,
-          "turnover_billion": 2.7,
+          "turnover_billion": 1.8,
           "ft_net_billion": 0.0
         },
         {
-          "id": "6005",
-          "name": "群益證",
+          "id": "5234",
+          "name": "達興材料",
           "ret_pct": 0.0,
-          "turnover_billion": 1.5,
+          "turnover_billion": 1.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "4772",
+          "name": "台特化",
+          "ret_pct": 1.55,
+          "turnover_billion": 0.8,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "35_wire_cable",
+      "name": "電線電纜",
+      "group": "電力能源",
+      "share_pct": 0.06,
+      "turnover_billion": 5.5,
+      "pp_1d": 0.0,
+      "pp_5d": -0.01,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "1605",
+          "name": "華新",
+          "ret_pct": 0.0,
+          "turnover_billion": 4.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1609",
+          "name": "大亞",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1608",
+          "name": "華榮",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1618",
+          "name": "合機",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.1,
           "ft_net_billion": 0.0
         }
       ]
@@ -1263,46 +950,6 @@
           "name": "麗豐-KY",
           "ret_pct": 0.0,
           "turnover_billion": 0.1,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "44_steel_metal",
-      "name": "鋼鐵與不鏽鋼",
-      "group": "傳產原物料",
-      "share_pct": 0.22,
-      "turnover_billion": 19.5,
-      "pp_1d": 0.0,
-      "pp_5d": 0.04,
-      "ret_pct": 0.0,
-      "top_stocks": [
-        {
-          "id": "2027",
-          "name": "大成鋼",
-          "ret_pct": 0.0,
-          "turnover_billion": 12.1,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2002",
-          "name": "中鋼",
-          "ret_pct": 0.0,
-          "turnover_billion": 6.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2006",
-          "name": "東和鋼鐵",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2031",
-          "name": "新光鋼",
-          "ret_pct": 0.0,
-          "turnover_billion": 0.3,
           "ft_net_billion": 0.0
         }
       ]
@@ -1428,41 +1075,201 @@
       ]
     },
     {
-      "id": "49_software_telecom",
-      "name": "資安軟體與電信服務",
-      "group": "軟體防禦",
-      "share_pct": 0.86,
-      "turnover_billion": 76.0,
-      "pp_1d": -0.02,
-      "pp_5d": -0.5,
-      "ret_pct": 2.59,
+      "id": "08_pmic_mosfet",
+      "name": "電源管理IC與MOSFET",
+      "group": "IC設計",
+      "share_pct": 0.26,
+      "turnover_billion": 23.0,
+      "pp_1d": -0.0,
+      "pp_5d": -0.03,
+      "ret_pct": 1.27,
       "top_stocks": [
         {
-          "id": "2412",
-          "name": "中華電",
+          "id": "6415",
+          "name": "矽力*-KY",
           "ret_pct": 0.0,
-          "turnover_billion": 39.8,
+          "turnover_billion": 11.9,
           "ft_net_billion": 0.0
         },
         {
-          "id": "3045",
-          "name": "台灣大",
+          "id": "2481",
+          "name": "強茂",
           "ret_pct": 0.0,
-          "turnover_billion": 13.5,
+          "turnover_billion": 6.0,
           "ft_net_billion": 0.0
         },
         {
-          "id": "4904",
-          "name": "遠傳",
+          "id": "8261",
+          "name": "富鼎",
           "ret_pct": 0.0,
-          "turnover_billion": 7.6,
+          "turnover_billion": 1.4,
           "ft_net_billion": 0.0
         },
         {
-          "id": "3029",
-          "name": "零壹",
+          "id": "5425",
+          "name": "台半",
+          "ret_pct": 4.52,
+          "turnover_billion": 1.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "42_biotech_newdrug",
+      "name": "生技新藥與CDMO",
+      "group": "生技醫療",
+      "share_pct": 0.35,
+      "turnover_billion": 31.1,
+      "pp_1d": 0.01,
+      "pp_5d": -0.04,
+      "ret_pct": 1.6,
+      "top_stocks": [
+        {
+          "id": "6446",
+          "name": "藥華藥",
           "ret_pct": 0.0,
-          "turnover_billion": 7.5,
+          "turnover_billion": 25.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6472",
+          "name": "保瑞",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1795",
+          "name": "美時",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "4743",
+          "name": "合一",
+          "ret_pct": 5.33,
+          "turnover_billion": 0.8,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "29_ipc_edge_ai",
+      "name": "工業電腦與邊緣AI",
+      "group": "終端裝置",
+      "share_pct": 0.17,
+      "turnover_billion": 14.6,
+      "pp_1d": 0.0,
+      "pp_5d": -0.06,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2395",
+          "name": "研華",
+          "ret_pct": 0.0,
+          "turnover_billion": 10.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6414",
+          "name": "樺漢",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6166",
+          "name": "凌華",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3022",
+          "name": "威強電",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.4,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "41_securities_life",
+      "name": "證券與獨立銀行壽險",
+      "group": "金融",
+      "share_pct": 0.18,
+      "turnover_billion": 15.7,
+      "pp_1d": 0.0,
+      "pp_5d": -0.09,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "5876",
+          "name": "上海商銀",
+          "ret_pct": 0.0,
+          "turnover_billion": 4.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2801",
+          "name": "彰銀",
+          "ret_pct": 0.0,
+          "turnover_billion": 4.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2834",
+          "name": "臺企銀",
+          "ret_pct": 0.0,
+          "turnover_billion": 2.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6005",
+          "name": "群益證",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.5,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "28_ai_pc_brand",
+      "name": "AI PC與品牌主機板",
+      "group": "終端裝置",
+      "share_pct": 0.64,
+      "turnover_billion": 56.6,
+      "pp_1d": 0.01,
+      "pp_5d": -0.1,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2357",
+          "name": "華碩",
+          "ret_pct": 0.0,
+          "turnover_billion": 27.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2376",
+          "name": "技嘉",
+          "ret_pct": 0.0,
+          "turnover_billion": 20.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2377",
+          "name": "微星",
+          "ret_pct": 0.0,
+          "turnover_billion": 6.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2353",
+          "name": "宏碁",
+          "ret_pct": 0.0,
+          "turnover_billion": 2.8,
           "ft_net_billion": 0.0
         }
       ]
@@ -1508,86 +1315,6 @@
       ]
     },
     {
-      "id": "12_specialty_chem",
-      "name": "半導體特用化學",
-      "group": "材料",
-      "share_pct": 0.1,
-      "turnover_billion": 8.7,
-      "pp_1d": -0.05,
-      "pp_5d": -0.01,
-      "ret_pct": 0.93,
-      "top_stocks": [
-        {
-          "id": "4749",
-          "name": "新應材",
-          "ret_pct": 3.08,
-          "turnover_billion": 4.0,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "1717",
-          "name": "長興",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5234",
-          "name": "達興材料",
-          "ret_pct": 0.0,
-          "turnover_billion": 1.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "4772",
-          "name": "台特化",
-          "ret_pct": 1.55,
-          "turnover_billion": 0.8,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "09_third_gen_semi",
-      "name": "化合物與第三代半導體",
-      "group": "半導體",
-      "share_pct": 4.9,
-      "turnover_billion": 430.9,
-      "pp_1d": -0.1,
-      "pp_5d": 1.54,
-      "ret_pct": 3.09,
-      "top_stocks": [
-        {
-          "id": "3105",
-          "name": "穩懋",
-          "ret_pct": 8.51,
-          "turnover_billion": 315.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2455",
-          "name": "全新",
-          "ret_pct": 0.0,
-          "turnover_billion": 50.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6488",
-          "name": "環球晶",
-          "ret_pct": 6.55,
-          "turnover_billion": 48.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3016",
-          "name": "嘉晶",
-          "ret_pct": 0.0,
-          "turnover_billion": 6.6,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
       "id": "31_panel_microled",
       "name": "面板與MicroLED",
       "group": "光電零組件",
@@ -1628,154 +1355,100 @@
       ]
     },
     {
-      "id": "32_passive_quartz",
-      "name": "被動元件與石英元件",
-      "group": "電子元件",
-      "share_pct": 3.08,
-      "turnover_billion": 271.2,
-      "pp_1d": -0.12,
-      "pp_5d": 0.24,
-      "ret_pct": 3.1,
+      "id": "39_aviation_tourism",
+      "name": "航空與觀光餐飲",
+      "group": "航運航空",
+      "share_pct": 0.31,
+      "turnover_billion": 27.4,
+      "pp_1d": 0.01,
+      "pp_5d": -0.12,
+      "ret_pct": 0.0,
       "top_stocks": [
         {
-          "id": "2327",
-          "name": "國巨",
+          "id": "2618",
+          "name": "長榮航",
           "ret_pct": 0.0,
-          "turnover_billion": 162.4,
+          "turnover_billion": 15.6,
           "ft_net_billion": 0.0
         },
         {
-          "id": "2492",
-          "name": "華新科",
+          "id": "2610",
+          "name": "華航",
           "ret_pct": 0.0,
-          "turnover_billion": 72.2,
+          "turnover_billion": 10.3,
           "ft_net_billion": 0.0
         },
         {
-          "id": "6173",
-          "name": "信昌電",
-          "ret_pct": 9.94,
-          "turnover_billion": 12.3,
+          "id": "2646",
+          "name": "星宇航空",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.6,
           "ft_net_billion": 0.0
         },
         {
-          "id": "3042",
-          "name": "晶技",
+          "id": "2727",
+          "name": "王品",
           "ret_pct": 0.0,
-          "turnover_billion": 8.9,
+          "turnover_billion": 0.6,
           "ft_net_billion": 0.0
         }
       ]
     },
     {
-      "id": "04_mature_foundry",
-      "name": "晶圓代工與成熟製程",
+      "id": "37_container_shipping",
+      "name": "貨櫃航運",
+      "group": "航運航空",
+      "share_pct": 1.29,
+      "turnover_billion": 113.5,
+      "pp_1d": 0.03,
+      "pp_5d": -0.14,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2603",
+          "name": "長榮",
+          "ret_pct": 0.0,
+          "turnover_billion": 91.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2615",
+          "name": "萬海",
+          "ret_pct": 0.0,
+          "turnover_billion": 15.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2609",
+          "name": "陽明",
+          "ret_pct": 0.0,
+          "turnover_billion": 7.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "03_testing_interface",
+      "name": "半導體測試介面",
       "group": "半導體",
-      "share_pct": 2.23,
-      "turnover_billion": 195.8,
-      "pp_1d": -0.13,
-      "pp_5d": -0.67,
-      "ret_pct": 1.47,
+      "share_pct": 1.66,
+      "turnover_billion": 145.8,
+      "pp_1d": -0.56,
+      "pp_5d": -0.21,
+      "ret_pct": 5.94,
       "top_stocks": [
         {
-          "id": "2303",
-          "name": "聯電",
+          "id": "6223",
+          "name": "旺矽",
+          "ret_pct": 10.0,
+          "turnover_billion": 48.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6515",
+          "name": "穎崴",
           "ret_pct": 0.0,
-          "turnover_billion": 120.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6770",
-          "name": "力積電",
-          "ret_pct": 0.0,
-          "turnover_billion": 39.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6147",
-          "name": "頎邦",
-          "ret_pct": 3.45,
-          "turnover_billion": 22.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5347",
-          "name": "世界",
-          "ret_pct": 2.42,
-          "turnover_billion": 13.3,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "18_optical_transceiver",
-      "name": "光通訊與光收發模組",
-      "group": "光通訊",
-      "share_pct": 2.71,
-      "turnover_billion": 238.1,
-      "pp_1d": -0.2,
-      "pp_5d": 0.92,
-      "ret_pct": 5.68,
-      "top_stocks": [
-        {
-          "id": "3081",
-          "name": "聯亞",
-          "ret_pct": 9.91,
-          "turnover_billion": 77.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2455",
-          "name": "全新",
-          "ret_pct": 0.0,
-          "turnover_billion": 50.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6442",
-          "name": "光聖",
-          "ret_pct": 0.0,
-          "turnover_billion": 40.7,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "4979",
-          "name": "華星光",
-          "ret_pct": 9.87,
-          "turnover_billion": 23.1,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "02_adv_packaging",
-      "name": "先進封裝 (CoWoS/FOPLP)",
-      "group": "半導體",
-      "share_pct": 10.19,
-      "turnover_billion": 896.8,
-      "pp_1d": -0.27,
-      "pp_5d": -5.1,
-      "ret_pct": 1.64,
-      "top_stocks": [
-        {
-          "id": "2330",
-          "name": "台積電",
-          "ret_pct": 0.0,
-          "turnover_billion": 646.8,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3711",
-          "name": "日月光投控",
-          "ret_pct": 0.0,
-          "turnover_billion": 116.4,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2449",
-          "name": "京元電子",
-          "ret_pct": 0.0,
-          "turnover_billion": 40.2,
+          "turnover_billion": 40.3,
           "ft_net_billion": 0.0
         },
         {
@@ -1784,85 +1457,12 @@
           "ret_pct": 5.25,
           "turnover_billion": 39.9,
           "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "17_cpo_silicon_photonics",
-      "name": "矽光子與CPO",
-      "group": "光通訊",
-      "share_pct": 4.24,
-      "turnover_billion": 372.8,
-      "pp_1d": -0.44,
-      "pp_5d": 0.27,
-      "ret_pct": 4.23,
-      "top_stocks": [
-        {
-          "id": "2345",
-          "name": "智邦",
-          "ret_pct": 0.0,
-          "turnover_billion": 84.4,
-          "ft_net_billion": 0.0
         },
         {
-          "id": "3081",
-          "name": "聯亞",
-          "ret_pct": 9.91,
-          "turnover_billion": 77.5,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "2455",
-          "name": "全新",
-          "ret_pct": 0.0,
-          "turnover_billion": 50.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "6442",
-          "name": "光聖",
-          "ret_pct": 0.0,
-          "turnover_billion": 40.7,
-          "ft_net_billion": 0.0
-        }
-      ]
-    },
-    {
-      "id": "11_memory_module",
-      "name": "記憶體模組與控制IC",
-      "group": "記憶體",
-      "share_pct": 0.71,
-      "turnover_billion": 62.7,
-      "pp_1d": -0.47,
-      "pp_5d": -1.13,
-      "ret_pct": 1.96,
-      "top_stocks": [
-        {
-          "id": "8299",
-          "name": "群聯",
-          "ret_pct": 3.67,
-          "turnover_billion": 39.6,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "5289",
-          "name": "宜鼎",
-          "ret_pct": 1.37,
-          "turnover_billion": 8.3,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "3260",
-          "name": "威剛",
-          "ret_pct": 3.11,
-          "turnover_billion": 8.2,
-          "ft_net_billion": 0.0
-        },
-        {
-          "id": "4967",
-          "name": "十銓",
-          "ret_pct": 0.0,
-          "turnover_billion": 4.2,
+          "id": "6510",
+          "name": "精測",
+          "ret_pct": 4.44,
+          "turnover_billion": 12.8,
           "ft_net_billion": 0.0
         }
       ]
@@ -1908,27 +1508,387 @@
       ]
     },
     {
-      "id": "03_testing_interface",
-      "name": "半導體測試介面",
-      "group": "半導體",
-      "share_pct": 1.66,
-      "turnover_billion": 145.8,
-      "pp_1d": -0.56,
-      "pp_5d": -0.21,
-      "ret_pct": 5.94,
+      "id": "45_petrochem_plastics",
+      "name": "塑化與台塑四寶",
+      "group": "傳產原物料",
+      "share_pct": 2.77,
+      "turnover_billion": 243.5,
+      "pp_1d": 0.06,
+      "pp_5d": -0.38,
+      "ret_pct": 0.0,
       "top_stocks": [
         {
-          "id": "6223",
-          "name": "旺矽",
-          "ret_pct": 10.0,
-          "turnover_billion": 48.2,
+          "id": "1303",
+          "name": "南亞",
+          "ret_pct": 0.0,
+          "turnover_billion": 210.2,
           "ft_net_billion": 0.0
         },
         {
-          "id": "6515",
-          "name": "穎崴",
+          "id": "1301",
+          "name": "台塑",
+          "ret_pct": 0.0,
+          "turnover_billion": 11.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6505",
+          "name": "台塑化",
+          "ret_pct": 0.0,
+          "turnover_billion": 10.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1326",
+          "name": "台化",
+          "ret_pct": 0.0,
+          "turnover_billion": 10.4,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "20_networking_switch",
+      "name": "網通設備與高速交換器",
+      "group": "網通衛星",
+      "share_pct": 1.79,
+      "turnover_billion": 157.4,
+      "pp_1d": 0.04,
+      "pp_5d": -0.4,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2345",
+          "name": "智邦",
+          "ret_pct": 0.0,
+          "turnover_billion": 84.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6285",
+          "name": "啟碁",
+          "ret_pct": 0.0,
+          "turnover_billion": 69.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "5388",
+          "name": "中磊",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3596",
+          "name": "智易",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.2,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "49_software_telecom",
+      "name": "資安軟體與電信服務",
+      "group": "軟體防禦",
+      "share_pct": 0.86,
+      "turnover_billion": 76.0,
+      "pp_1d": -0.02,
+      "pp_5d": -0.5,
+      "ret_pct": 2.59,
+      "top_stocks": [
+        {
+          "id": "2412",
+          "name": "中華電",
+          "ret_pct": 0.0,
+          "turnover_billion": 39.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3045",
+          "name": "台灣大",
+          "ret_pct": 0.0,
+          "turnover_billion": 13.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "4904",
+          "name": "遠傳",
+          "ret_pct": 0.0,
+          "turnover_billion": 7.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3029",
+          "name": "零壹",
+          "ret_pct": 0.0,
+          "turnover_billion": 7.5,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "07_highspeed_ic",
+      "name": "高速傳輸與消費IC",
+      "group": "IC設計",
+      "share_pct": 6.13,
+      "turnover_billion": 539.8,
+      "pp_1d": 0.11,
+      "pp_5d": -0.51,
+      "ret_pct": 0.64,
+      "top_stocks": [
+        {
+          "id": "2454",
+          "name": "聯發科",
+          "ret_pct": 0.0,
+          "turnover_billion": 484.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2379",
+          "name": "瑞昱",
+          "ret_pct": 0.0,
+          "turnover_billion": 21.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3034",
+          "name": "聯詠",
+          "ret_pct": 0.0,
+          "turnover_billion": 14.7,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6415",
+          "name": "矽力*-KY",
+          "ret_pct": 0.0,
+          "turnover_billion": 11.9,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "04_mature_foundry",
+      "name": "晶圓代工與成熟製程",
+      "group": "半導體",
+      "share_pct": 2.23,
+      "turnover_billion": 195.8,
+      "pp_1d": -0.13,
+      "pp_5d": -0.67,
+      "ret_pct": 1.47,
+      "top_stocks": [
+        {
+          "id": "2303",
+          "name": "聯電",
+          "ret_pct": 0.0,
+          "turnover_billion": 120.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6770",
+          "name": "力積電",
+          "ret_pct": 0.0,
+          "turnover_billion": 39.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6147",
+          "name": "頎邦",
+          "ret_pct": 3.45,
+          "turnover_billion": 22.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "5347",
+          "name": "世界",
+          "ret_pct": 2.42,
+          "turnover_billion": 13.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "24_ai_power_supply",
+      "name": "AI電源供應器",
+      "group": "AI電力",
+      "share_pct": 2.36,
+      "turnover_billion": 208.1,
+      "pp_1d": 0.05,
+      "pp_5d": -0.75,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2308",
+          "name": "台達電",
+          "ret_pct": 0.0,
+          "turnover_billion": 168.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2301",
+          "name": "光寶科",
+          "ret_pct": 0.0,
+          "turnover_billion": 37.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6282",
+          "name": "康舒",
+          "ret_pct": 0.0,
+          "turnover_billion": 1.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "6412",
+          "name": "群電",
+          "ret_pct": 0.0,
+          "turnover_billion": 0.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "40_financial_holding",
+      "name": "金控與大型銀行",
+      "group": "金融",
+      "share_pct": 4.01,
+      "turnover_billion": 352.4,
+      "pp_1d": 0.09,
+      "pp_5d": -0.77,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "2882",
+          "name": "國泰金",
+          "ret_pct": 0.0,
+          "turnover_billion": 74.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2890",
+          "name": "永豐金",
+          "ret_pct": 0.0,
+          "turnover_billion": 43.0,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2891",
+          "name": "中信金",
+          "ret_pct": 0.0,
+          "turnover_billion": 40.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2892",
+          "name": "第一金",
           "ret_pct": 0.0,
           "turnover_billion": 40.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "21_ai_server_odm",
+      "name": "AI伺服器組裝",
+      "group": "AI硬體",
+      "share_pct": 3.05,
+      "turnover_billion": 268.1,
+      "pp_1d": 0.07,
+      "pp_5d": -0.94,
+      "ret_pct": 0.0,
+      "top_stocks": [
+        {
+          "id": "6669",
+          "name": "緯穎",
+          "ret_pct": 0.0,
+          "turnover_billion": 85.5,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2317",
+          "name": "鴻海",
+          "ret_pct": 0.0,
+          "turnover_billion": 72.1,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3231",
+          "name": "緯創",
+          "ret_pct": 0.0,
+          "turnover_billion": 37.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2382",
+          "name": "廣達",
+          "ret_pct": 0.0,
+          "turnover_billion": 26.1,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "11_memory_module",
+      "name": "記憶體模組與控制IC",
+      "group": "記憶體",
+      "share_pct": 0.71,
+      "turnover_billion": 62.7,
+      "pp_1d": -0.47,
+      "pp_5d": -1.13,
+      "ret_pct": 1.96,
+      "top_stocks": [
+        {
+          "id": "8299",
+          "name": "群聯",
+          "ret_pct": 3.67,
+          "turnover_billion": 39.6,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "5289",
+          "name": "宜鼎",
+          "ret_pct": 1.37,
+          "turnover_billion": 8.3,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "3260",
+          "name": "威剛",
+          "ret_pct": 3.11,
+          "turnover_billion": 8.2,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "4967",
+          "name": "十銓",
+          "ret_pct": 0.0,
+          "turnover_billion": 4.2,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "02_adv_packaging",
+      "name": "先進封裝 (CoWoS/FOPLP)",
+      "group": "半導體",
+      "share_pct": 2.84,
+      "turnover_billion": 250.0,
+      "pp_1d": -0.43,
+      "pp_5d": -1.17,
+      "ret_pct": 1.79,
+      "top_stocks": [
+        {
+          "id": "3711",
+          "name": "日月光投控",
+          "ret_pct": 0.0,
+          "turnover_billion": 116.4,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2449",
+          "name": "京元電子",
+          "ret_pct": 0.0,
+          "turnover_billion": 40.2,
           "ft_net_billion": 0.0
         },
         {
@@ -1939,10 +1899,50 @@
           "ft_net_billion": 0.0
         },
         {
-          "id": "6510",
-          "name": "精測",
-          "ret_pct": 4.44,
-          "turnover_billion": 12.8,
+          "id": "6187",
+          "name": "萬潤",
+          "ret_pct": 5.28,
+          "turnover_billion": 17.3,
+          "ft_net_billion": 0.0
+        }
+      ]
+    },
+    {
+      "id": "01_adv_process_fab",
+      "name": "先進製程與廠務",
+      "group": "半導體",
+      "share_pct": 7.9,
+      "turnover_billion": 695.2,
+      "pp_1d": 0.12,
+      "pp_5d": -4.09,
+      "ret_pct": 1.18,
+      "top_stocks": [
+        {
+          "id": "2330",
+          "name": "台積電",
+          "ret_pct": 0.0,
+          "turnover_billion": 646.8,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "1560",
+          "name": "中砂",
+          "ret_pct": 0.0,
+          "turnover_billion": 18.9,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "2404",
+          "name": "漢唐",
+          "ret_pct": 0.0,
+          "turnover_billion": 12.9,
+          "ft_net_billion": 0.0
+        },
+        {
+          "id": "8028",
+          "name": "昇陽半導體",
+          "ret_pct": 0.0,
+          "turnover_billion": 5.9,
           "ft_net_billion": 0.0
         }
       ]
