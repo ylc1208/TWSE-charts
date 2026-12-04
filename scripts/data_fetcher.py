@@ -1,69 +1,95 @@
 import json
-import logging
 import os
-import sys
-import time
+import re
+from datetime import datetime, timedelta
 import numpy as np
 import pandas as pd
 import requests
 import yfinance as yf
+import urllib3
 
-# 確保能匯入同目錄或根目錄的 stocks.py
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from stocks import BUILTIN_NAMES
-
-logging.getLogger("yfinance").setLevel(logging.CRITICAL)
+urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
-def load_concepts(path="concepts_49.json"):
+def load_concepts(path="data/concepts_49.json"):
     with open(path, "r", encoding="utf-8") as f:
-        concepts = json.load(f)
-    all_codes = sorted(list({code for sec in concepts.values() for code in sec["stocks"]}))
-    return concepts, all_codes
+        raw = json.load(f)
+
+    concepts = {}
+    all_codes = set()
+    for item in raw:
+        sec_id = item["id"]
+        stocks = [str(s).strip() for s in item.get("stocks", [])]
+        concepts[sec_id] = {
+            "id": sec_id,
+            "name": item["name"],
+            "group": item.get("group", "未分類"),
+            "stocks": stocks
+        }
+        all_codes.update(stocks)
+    return concepts, sorted(all_codes)
 
 
 def parse_num(val):
+    if val is None:
+        return 0.0
+    s = str(val).replace(",", "").replace("+", "").replace(" ", "").strip()
+    if s in ("", "-", "--", "---", "N/A", "NaN", "None", "X0.00"):
+        return 0.0
     try:
-        return float(str(val).replace(",", "").strip())
-    except (ValueError, TypeError):
+        return float(s)
+    except ValueError:
         return 0.0
 
 
+def parse_roc_date(roc_str):
+    roc_str = str(roc_str).strip()
+    if re.match(r"^\d{8}$", roc_str):
+        return f"{roc_str[:4]}-{roc_str[4:6]}-{roc_str[6:8]}"
+    m = re.match(r"^(\d{2,3})[/\-](\d{1,2})[/\-](\d{1,2})$", roc_str)
+    if m:
+        year = int(m.group(1)) + 1911
+        return f"{year:04d}-{int(m.group(2)):02d}-{int(m.group(3)):02d}"
+    return None
+
+
 def fetch_official_today_snapshot():
-    """抓取證交所與櫃買中心最新交易日的收盤價、成交值（億元）與三大法人買賣超股數"""
-    headers = {"User-Agent": "Mozilla/5.0"}
-    today_date = None
-    bench_today = None
+    """
+    直接向證交所 (TWSE) 與櫃買中心 (TPEx) OpenAPI 取得最新交易日收盤價、成交金額、官方漲跌幅、三大法人買賣超。
+    """
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/128.0.0.0 Safari/537.36"
+    }
+    official_date = None
     stocks_today = {}
 
-    # 1. 加權指數 (TWSE FMTQIK)
+    # 1. 大盤加權指數最新日期 (TWSE FMTQIK)
     try:
         r_idx = requests.get("https://www.twse.com.tw/exchangeReport/FMTQIK?response=json", headers=headers, timeout=15)
-        data_idx = r_idx.json().get("data", [])
-        if data_idx:
-            last_row = data_idx[-1]
-            parts = last_row[0].strip().split("/")
-            year = int(parts[0]) + 1911
-            today_date = f"{year}-{parts[1].zfill(2)}-{parts[2].zfill(2)}"
-            bench_today = parse_num(last_row[4])
+        data_idx = r_idx.json()
+        if data_idx.get("stat") == "OK" and data_idx.get("data"):
+            official_date = parse_roc_date(data_idx["data"][-1][0])
     except Exception as e:
-        print("TWSE 加權指數官方 API 抓取異常:", e)
+        print("TWSE FMTQIK 日期查詢異常:", e)
 
     # 2. 上市個股行情 (TWSE STOCK_DAY_ALL)
     try:
         r_twse = requests.get("https://www.twse.com.tw/exchangeReport/STOCK_DAY_ALL?response=open_data", headers=headers, timeout=20)
         for line in r_twse.text.splitlines()[1:]:
             parts = [p.strip('"') for p in line.split('","')]
-            if len(parts) >= 8:
+            if len(parts) >= 9:
                 code = parts[0].strip()
                 name = parts[1].strip()
                 turnover_b = parse_num(parts[3]) / 1e8
                 close_p = parse_num(parts[7])
+                diff_p = parse_num(parts[8])
+                prev_close = close_p - diff_p
+                ret_pct = ((diff_p / prev_close) * 100) if prev_close > 0 else 0.0
                 if close_p > 0:
                     stocks_today[code] = {
                         "close": close_p,
                         "turnover": turnover_b,
+                        "ret_pct": round(ret_pct, 2),
                         "name": name,
                         "market": "TW",
                         "inst_net_shares": 0.0,
@@ -79,11 +105,15 @@ def fetch_official_today_snapshot():
             code = str(item.get("SecuritiesCompanyCode", "")).strip()
             name = str(item.get("CompanyName", "")).strip()
             close_p = parse_num(item.get("Close"))
+            diff_p = parse_num(item.get("Change"))
+            prev_close = close_p - diff_p
+            ret_pct = ((diff_p / prev_close) * 100) if prev_close > 0 else 0.0
             turnover_b = parse_num(item.get("TransactionAmount")) / 1e8
             if close_p > 0 and code:
                 stocks_today[code] = {
                     "close": close_p,
                     "turnover": turnover_b,
+                    "ret_pct": round(ret_pct, 2),
                     "name": name,
                     "market": "TWO",
                     "inst_net_shares": 0.0,
@@ -92,159 +122,128 @@ def fetch_official_today_snapshot():
     except Exception as e:
         print("TPEx 上櫃 OpenAPI 抓取異常:", e)
 
-    # 4. 上市三大法人買賣超日報 (TWSE T86)
-    if today_date:
-        ymd = today_date.replace("-", "")
+    # 4. 上市三大法人買賣超 (TWSE T86)
+    if official_date:
+        ymd = official_date.replace("-", "")
         try:
             r_t86 = requests.get(
                 f"https://www.twse.com.tw/rwd/zh/fund/T86?date={ymd}&selectType=ALLBUT0999&response=json",
-                headers=headers,
-                timeout=20
+                headers=headers, timeout=20
             )
-            for row in r_t86.json().get("data", []):
-                if len(row) >= 19:
-                    code = row[0].strip()
+            j_t86 = r_t86.json()
+            if j_t86.get("stat") == "OK" and j_t86.get("data"):
+                for row in j_t86["data"]:
+                    code = str(row[0]).strip()
                     if code in stocks_today:
-                        foreign_net = parse_num(row[4]) + parse_num(row[7])
+                        foreign_net = parse_num(row[4])
                         trust_net = parse_num(row[10])
+                        total_inst = parse_num(row[-1])
                         stocks_today[code]["ft_net_shares"] = foreign_net + trust_net
-                        stocks_today[code]["inst_net_shares"] = parse_num(row[18])
+                        stocks_today[code]["inst_net_shares"] = total_inst
         except Exception as e:
             print("TWSE T86 三大法人 API 抓取異常:", e)
 
-    # 5. 上櫃三大法人買賣超日報 (TPEx OpenAPI)
-    try:
-        r_tpex_inst = requests.get("https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading", headers=headers, timeout=20)
-        for item in r_tpex_inst.json():
-            code = str(item.get("SecuritiesCompanyCode", "")).strip()
-            if code in stocks_today:
-                foreign_net = parse_num(item.get("ForeignInvestorsIncludeMainlandAreaInvestorsNetBuySellShares"))
-                trust_net = parse_num(item.get("SecuritiesInvestmentTrustCompaniesNetBuySellShares"))
-                stocks_today[code]["ft_net_shares"] = foreign_net + trust_net
-                stocks_today[code]["inst_net_shares"] = parse_num(item.get("TotalNetBuySellShares"))
-    except Exception as e:
-        print("TPEx 三大法人 OpenAPI 抓取異常:", e)
+        # 5. 上櫃三大法人買賣超 (TPEx OpenAPI)
+        try:
+            r_tpex_inst = requests.get(
+                "https://www.tpex.org.tw/openapi/v1/tpex_3insti_daily_trading",
+                headers=headers, timeout=20
+            )
+            for item in r_tpex_inst.json():
+                code = str(item.get("SecuritiesCompanyCode", "")).strip()
+                if code in stocks_today:
+                    foreign_net = parse_num(item.get("ForeignInvestorsIncludeMainlandAreaInvestorsNetBuySellShares"))
+                    trust_net = parse_num(item.get("SecuritiesInvestmentTrustCompaniesNetBuySellShares"))
+                    total_inst = parse_num(item.get("TotalNetBuySellShares"))
+                    stocks_today[code]["ft_net_shares"] = foreign_net + trust_net
+                    stocks_today[code]["inst_net_shares"] = total_inst
+        except Exception as e:
+            print("TPEx 三大法人 OpenAPI 抓取異常:", e)
 
-    print(f"官方盤後快照日期: {today_date} | 加權指數: {bench_today} | 取得個股數: {len(stocks_today)}")
-    return today_date, bench_today, stocks_today
-
-
-def fetch_yahoo_chart_direct(symbol, range_str="1y"):
-    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{symbol}"
-    params = {"range": range_str, "interval": "1d"}
-    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"}
-    try:
-        r = requests.get(url, params=params, headers=headers, timeout=12)
-        if r.status_code != 200:
-            return None
-        res = r.json().get("chart", {}).get("result", [])
-        if not res:
-            return None
-        timestamps = res[0].get("timestamp", [])
-        quote = res[0].get("indicators", {}).get("quote", [{}])[0]
-        closes = quote.get("close", [])
-        vols = quote.get("volume", [])
-        if len(timestamps) < 60:
-            return None
-        dates = pd.to_datetime(timestamps, unit="s", utc=True).tz_convert("Asia/Taipei").tz_localize(None).normalize()
-        df = pd.DataFrame({"close": closes, "vol": vols}, index=dates).dropna(subset=["close"])
-        df = df[~df.index.duplicated(keep="last")].sort_index()
-        df["vol"] = df["vol"].fillna(0)
-        df["turnover"] = (df["close"] * df["vol"]) / 1e8
-        return df[["close", "turnover"]]
-    except Exception:
-        return None
+    return official_date, stocks_today
 
 
-def fetch_market_data(codes, period="1y"):
-    print(f"開始抓取大盤與 {len(codes)} 檔台股價量及籌碼行情...")
-    off_date_str, off_bench, off_stocks = fetch_official_today_snapshot()
-    off_ts = pd.to_datetime(off_date_str).normalize() if off_date_str else None
+def fetch_market_data(codes, lookback_days=220):
+    """
+    混合架構：
+    - 歷史 220 天區間由 yfinance 批次下載建立基線
+    - 最新交易日以 TWSE / TPEx 官方 API 數據覆寫補齊（含官方漲跌幅、三大法人買賣超）
+    """
+    official_date, official_today = fetch_official_today_snapshot()
+    print(f"TWSE/TPEx 官方最新交易日: {official_date}，取得 {len(official_today)} 檔官方行情")
 
-    bench_close = pd.Series(dtype=float)
-    try:
-        bench_df = yf.download("^TWII", period=period, progress=False, auto_adjust=True)
-        if not bench_df.empty:
-            if isinstance(bench_df.columns, pd.MultiIndex):
-                bench_df.columns = bench_df.columns.get_level_values(0)
-            s = bench_df["Close"].dropna()
-            if len(s) >= 60:
-                s.index = pd.to_datetime(s.index).tz_localize(None).normalize()
-                bench_close = s[~s.index.duplicated(keep="last")].sort_index()
-    except Exception:
-        pass
+    end_dt = datetime.now() + timedelta(days=1)
+    start_dt = end_dt - timedelta(days=lookback_days)
 
-    if len(bench_close) < 60:
-        direct_bench = fetch_yahoo_chart_direct("%5ETWII", period)
-        if direct_bench is not None:
-            bench_close = direct_bench["close"]
+    bench_df = yf.download("^TWII", start=start_dt, end=end_dt, auto_adjust=True, progress=False)
+    if isinstance(bench_df.columns, pd.MultiIndex):
+        bench_close = bench_df["Close"].iloc[:, 0].dropna()
+    else:
+        bench_close = bench_df["Close"].dropna()
+    bench_close.index = pd.to_datetime(bench_close.index).tz_localize(None).normalize()
+    bench_close = bench_close[~bench_close.index.duplicated(keep="last")]
 
-    if len(bench_close) < 60:
-        raise RuntimeError(f"大盤加權指數歷史資料不足（僅 {len(bench_close)} 筆）！")
+    if official_date:
+        off_ts = pd.to_datetime(official_date)
+        if off_ts not in bench_close.index:
+            bench_close.loc[off_ts] = float(bench_close.iloc[-1])
+            bench_close = bench_close.sort_index()
 
-    if off_ts is not None and off_bench is not None and off_ts >= bench_close.index.max():
-        bench_close.loc[off_ts] = off_bench
-        bench_close = bench_close.sort_index()
+    tickers_tw = [f"{c}.TW" for c in codes]
+    tickers_two = [f"{c}.TWO" for c in codes]
 
-    tw_list = [f"{c}.TW" for c in codes if off_stocks.get(c, {}).get("market") != "TWO"]
-    two_list = [f"{c}.TWO" for c in codes if off_stocks.get(c, {}).get("market") != "TW"]
-
-    raw_tw = yf.download(tw_list, period=period, group_by="ticker", progress=False, threads=True) if tw_list else pd.DataFrame()
-    raw_two = yf.download(two_list, period=period, group_by="ticker", progress=False, threads=True) if two_list else pd.DataFrame()
-
-    name_map = dict(BUILTIN_NAMES)
-    for code, info in off_stocks.items():
-        if info.get("name"):
-            name_map[code] = info["name"]
+    raw_tw = yf.download(tickers_tw, start=start_dt, end=end_dt, auto_adjust=True, group_by="ticker", threads=True, progress=False)
+    raw_two = yf.download(tickers_two, start=start_dt, end=end_dt, auto_adjust=True, group_by="ticker", threads=True, progress=False)
 
     stock_data = {}
+    name_map = {}
     inst_meta = {}
-    direct_count = 0
 
     for code in codes:
-        s_df = None
+        df_sub = None
         for suffix, raw_pool in [(".TW", raw_tw), (".TWO", raw_two)]:
-            if raw_pool.empty:
+            tk = f"{code}{suffix}"
+            try:
+                if isinstance(raw_pool.columns, pd.MultiIndex) and tk in raw_pool.columns.get_level_values(0):
+                    cand = raw_pool[tk].dropna(subset=["Close"])
+                    if len(cand) >= 15:
+                        df_sub = cand.copy()
+                        break
+            except Exception:
                 continue
-            ticker = f"{code}{suffix}"
-            if isinstance(raw_pool.columns, pd.MultiIndex) and ticker in raw_pool.columns.get_level_values(0):
-                sub = raw_pool[ticker].dropna(subset=["Close"]).copy()
-                if len(sub) >= 60 and sub["Close"].nunique() > 10:
-                    sub.index = pd.to_datetime(sub.index).tz_localize(None).normalize()
-                    sub = sub[~sub.index.duplicated(keep="last")].sort_index()
-                    vol = sub["Volume"].fillna(0)
-                    turnover_b = (sub["Close"] * vol) / 1e8
-                    s_df = pd.DataFrame({"close": sub["Close"], "turnover": turnover_b})
-                    break
 
-        if s_df is None:
-            mkt = off_stocks.get(code, {}).get("market")
-            try_suffixes = [".TWO", ".TW"] if mkt == "TWO" else [".TW", ".TWO"]
-            for sfx in try_suffixes:
-                s_df = fetch_yahoo_chart_direct(f"{code}{sfx}", period)
-                if s_df is not None and len(s_df) >= 60 and s_df["close"].nunique() > 10:
-                    direct_count += 1
-                    break
-                s_df = None
-            time.sleep(0.05)
+        if df_sub is not None:
+            df_sub.index = pd.to_datetime(df_sub.index).tz_localize(None).normalize()
+            df_sub = df_sub[~df_sub.index.duplicated(keep="last")]
+            s_df = pd.DataFrame(index=bench_close.index)
+            s_df["close"] = df_sub["Close"].reindex(bench_close.index).ffill()
+            vol = df_sub["Volume"].reindex(bench_close.index).fillna(0)
+            s_df["turnover"] = (s_df["close"] * vol) / 1e8
 
-        if s_df is not None and len(s_df) >= 60:
-            if off_ts is not None and code in off_stocks and off_ts >= s_df.index.max():
-                s_df.loc[off_ts] = [off_stocks[code]["close"], off_stocks[code]["turnover"]]
-                s_df = s_df.sort_index()
-
-            combined_idx = bench_close.index.union(s_df.index).sort_values()
-            aligned = s_df.reindex(combined_idx).ffill().reindex(bench_close.index)
-            if aligned["close"].dropna().nunique() > 10:
-                stock_data[code] = aligned
-                snap = off_stocks.get(code, {})
-                close_latest = float(aligned["close"].iloc[-1])
-                inst_b = (snap.get("inst_net_shares", 0.0) * close_latest) / 1e8
-                ft_b = (snap.get("ft_net_shares", 0.0) * close_latest) / 1e8
+            if code in official_today and official_date:
+                off_ts = pd.to_datetime(official_date)
+                snap = official_today[code]
+                s_df.loc[off_ts, "close"] = snap["close"]
+                s_df.loc[off_ts, "turnover"] = snap["turnover"]
+                name_map[code] = snap["name"]
+                inst_b = (snap["inst_net_shares"] * snap["close"]) / 1e8
+                ft_b = (snap["ft_net_shares"] * snap["close"]) / 1e8
                 inst_meta[code] = {
+                    "ret_pct": snap.get("ret_pct", 0.0),
                     "inst_net_billion": round(inst_b, 2),
                     "foreign_trust_net_billion": round(ft_b, 2)
                 }
+            else:
+                name_map[code] = code
+                closes = s_df["close"].dropna()
+                fallback_ret = ((float(closes.iloc[-1]) / float(closes.iloc[-2])) - 1.0) * 100 if len(closes) >= 2 else 0.0
+                inst_meta[code] = {
+                    "ret_pct": round(fallback_ret, 2),
+                    "inst_net_billion": 0.0,
+                    "foreign_trust_net_billion": 0.0
+                }
 
-    print(f"有效個股共 {len(stock_data)} 檔（v8 Chart 補齊 {direct_count} 檔）")
+            if s_df["close"].dropna().shape[0] >= 15:
+                stock_data[code] = s_df
+
     return bench_close, stock_data, name_map, inst_meta
