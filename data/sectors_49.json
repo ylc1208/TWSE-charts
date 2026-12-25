@@ -26,8 +26,8 @@
       "id": "01_adv_process_fab",
       "name": "先進製程與廠務",
       "group": "半導體",
-      "turnover_billion": 329.6,
-      "vol_ratio": 0.64,
+      "turnover_billion": 310.3,
+      "vol_ratio": 0.63,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -116,8 +116,8 @@
         {
           "id": "2330",
           "name": "2330 台積電",
-          "turnover_billion": 306.3,
-          "vol_ratio": 0.64,
+          "turnover_billion": 287.4,
+          "vol_ratio": 0.63,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -296,7 +296,7 @@
         {
           "id": "2404",
           "name": "2404 漢唐",
-          "turnover_billion": 5.2,
+          "turnover_billion": 5.0,
           "vol_ratio": 0.75,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -386,8 +386,8 @@
         {
           "id": "6196",
           "name": "6196 帆宣",
-          "turnover_billion": 2.2,
-          "vol_ratio": 0.7,
+          "turnover_billion": 2.1,
+          "vol_ratio": 0.69,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -657,7 +657,7 @@
           "id": "3413",
           "name": "3413 京鼎",
           "turnover_billion": 0.8,
-          "vol_ratio": 0.89,
+          "vol_ratio": 0.88,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -746,7 +746,7 @@
         {
           "id": "1560",
           "name": "1560 中砂",
-          "turnover_billion": 6.7,
+          "turnover_billion": 6.6,
           "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -836,7 +836,7 @@
         {
           "id": "8028",
           "name": "8028 昇陽半導體",
-          "turnover_billion": 2.7,
+          "turnover_billion": 2.6,
           "vol_ratio": 0.61,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -929,8 +929,8 @@
       "id": "02_adv_packaging",
       "name": "先進封裝 (CoWoS/FOPLP)",
       "group": "半導體",
-      "turnover_billion": 445.6,
-      "vol_ratio": 0.64,
+      "turnover_billion": 425.2,
+      "vol_ratio": 0.63,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -1019,8 +1019,8 @@
         {
           "id": "2330",
           "name": "2330 台積電",
-          "turnover_billion": 306.3,
-          "vol_ratio": 0.64,
+          "turnover_billion": 287.4,
+          "vol_ratio": 0.63,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -1109,7 +1109,7 @@
         {
           "id": "3711",
           "name": "3711 日月光投控",
-          "turnover_billion": 73.9,
+          "turnover_billion": 72.8,
           "vol_ratio": 0.72,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -1289,7 +1289,7 @@
         {
           "id": "3583",
           "name": "3583 辛耘",
-          "turnover_billion": 1.4,
+          "turnover_billion": 1.3,
           "vol_ratio": 0.61,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -1469,7 +1469,7 @@
         {
           "id": "2449",
           "name": "2449 京元電子",
-          "turnover_billion": 25.7,
+          "turnover_billion": 25.5,
           "vol_ratio": 0.58,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -1739,7 +1739,7 @@
         {
           "id": "6239",
           "name": "6239 力成",
-          "turnover_billion": 4.7,
+          "turnover_billion": 4.6,
           "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -1829,7 +1829,7 @@
         {
           "id": "2467",
           "name": "2467 志聖",
-          "turnover_billion": 1.2,
+          "turnover_billion": 1.1,
           "vol_ratio": 0.53,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -1920,7 +1920,7 @@
           "id": "3413",
           "name": "3413 京鼎",
           "turnover_billion": 0.8,
-          "vol_ratio": 0.89,
+          "vol_ratio": 0.88,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -2009,8 +2009,8 @@
         {
           "id": "6196",
           "name": "6196 帆宣",
-          "turnover_billion": 2.2,
-          "vol_ratio": 0.7,
+          "turnover_billion": 2.1,
+          "vol_ratio": 0.69,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -2102,7 +2102,7 @@
       "id": "03_testing_interface",
       "name": "半導體測試介面",
       "group": "半導體",
-      "turnover_billion": 88.3,
+      "turnover_billion": 87.6,
       "vol_ratio": 0.8,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -2192,8 +2192,8 @@
         {
           "id": "6515",
           "name": "6515 穎崴",
-          "turnover_billion": 13.9,
-          "vol_ratio": 0.74,
+          "turnover_billion": 13.1,
+          "vol_ratio": 0.73,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -2645,7 +2645,7 @@
       "id": "04_mature_foundry",
       "name": "晶圓代工與成熟製程",
       "group": "半導體",
-      "turnover_billion": 88.2,
+      "turnover_billion": 87.8,
       "vol_ratio": 0.79,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -2728,15 +2728,15 @@
         ],
         [
           99.37,
-          98.83
+          98.82
         ]
       ],
       "stocks": [
         {
           "id": "2303",
           "name": "2303 聯電",
-          "turnover_billion": 47.9,
-          "vol_ratio": 0.76,
+          "turnover_billion": 47.6,
+          "vol_ratio": 0.75,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -2915,7 +2915,7 @@
         {
           "id": "6770",
           "name": "6770 力積電",
-          "turnover_billion": 20.6,
+          "turnover_billion": 20.5,
           "vol_ratio": 0.9,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -3098,7 +3098,7 @@
       "id": "05_silicon_wafer",
       "name": "矽晶圓與再生晶圓",
       "group": "半導體",
-      "turnover_billion": 35.6,
+      "turnover_billion": 35.4,
       "vol_ratio": 0.77,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -3181,7 +3181,7 @@
         ],
         [
           98.58,
-          97.35
+          97.34
         ]
       ],
       "stocks": [
@@ -3548,7 +3548,7 @@
         {
           "id": "8028",
           "name": "8028 昇陽半導體",
-          "turnover_billion": 2.7,
+          "turnover_billion": 2.6,
           "vol_ratio": 0.61,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -3638,7 +3638,7 @@
         {
           "id": "1560",
           "name": "1560 中砂",
-          "turnover_billion": 6.7,
+          "turnover_billion": 6.6,
           "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -3731,8 +3731,8 @@
       "id": "06_asic_ip",
       "name": "IC設計服務 (ASIC/IP)",
       "group": "IC設計",
-      "turnover_billion": 529.1,
-      "vol_ratio": 0.88,
+      "turnover_billion": 506.8,
+      "vol_ratio": 0.87,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -3821,8 +3821,8 @@
         {
           "id": "3661",
           "name": "3661 世芯-KY",
-          "turnover_billion": 149.7,
-          "vol_ratio": 0.83,
+          "turnover_billion": 143.7,
+          "vol_ratio": 0.81,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -3911,8 +3911,8 @@
         {
           "id": "3443",
           "name": "3443 創意",
-          "turnover_billion": 108.9,
-          "vol_ratio": 0.79,
+          "turnover_billion": 104.1,
+          "vol_ratio": 0.78,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -4084,7 +4084,7 @@
             ],
             [
               105.31,
-              97.46
+              97.45
             ]
           ]
         },
@@ -4181,7 +4181,7 @@
         {
           "id": "6531",
           "name": "6531 愛普*",
-          "turnover_billion": 5.7,
+          "turnover_billion": 5.6,
           "vol_ratio": 0.6,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -4271,7 +4271,7 @@
         {
           "id": "3035",
           "name": "3035 智原",
-          "turnover_billion": 8.0,
+          "turnover_billion": 7.9,
           "vol_ratio": 0.77,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -4361,8 +4361,8 @@
         {
           "id": "2454",
           "name": "2454 聯發科",
-          "turnover_billion": 179.9,
-          "vol_ratio": 0.75,
+          "turnover_billion": 168.6,
+          "vol_ratio": 0.74,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -4454,8 +4454,8 @@
       "id": "07_highspeed_ic",
       "name": "高速傳輸與消費IC",
       "group": "IC設計",
-      "turnover_billion": 276.0,
-      "vol_ratio": 0.98,
+      "turnover_billion": 263.0,
+      "vol_ratio": 0.97,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -4537,15 +4537,15 @@
         ],
         [
           101.9,
-          102.21
+          102.2
         ]
       ],
       "stocks": [
         {
           "id": "2454",
           "name": "2454 聯發科",
-          "turnover_billion": 179.9,
-          "vol_ratio": 0.75,
+          "turnover_billion": 168.6,
+          "vol_ratio": 0.74,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -4634,7 +4634,7 @@
         {
           "id": "3034",
           "name": "3034 聯詠",
-          "turnover_billion": 7.5,
+          "turnover_billion": 7.4,
           "vol_ratio": 0.73,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -4724,7 +4724,7 @@
         {
           "id": "2379",
           "name": "2379 瑞昱",
-          "turnover_billion": 60.8,
+          "turnover_billion": 60.0,
           "vol_ratio": 2.48,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -4814,7 +4814,7 @@
         {
           "id": "5269",
           "name": "5269 祥碩",
-          "turnover_billion": 18.7,
+          "turnover_billion": 17.9,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -5085,7 +5085,7 @@
           "id": "6415",
           "name": "6415 矽力*-KY",
           "turnover_billion": 5.1,
-          "vol_ratio": 0.61,
+          "vol_ratio": 0.6,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -5267,7 +5267,7 @@
       "id": "08_pmic_mosfet",
       "name": "電源管理IC與MOSFET",
       "group": "IC設計",
-      "turnover_billion": 10.1,
+      "turnover_billion": 10.0,
       "vol_ratio": 0.77,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -5358,7 +5358,7 @@
           "id": "6415",
           "name": "6415 矽力*-KY",
           "turnover_billion": 5.1,
-          "vol_ratio": 0.61,
+          "vol_ratio": 0.6,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -5538,7 +5538,7 @@
           "id": "8081",
           "name": "8081 致新",
           "turnover_billion": 0.2,
-          "vol_ratio": 0.74,
+          "vol_ratio": 0.73,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -6080,7 +6080,7 @@
       "id": "09_third_gen_semi",
       "name": "化合物與第三代半導體",
       "group": "半導體",
-      "turnover_billion": 246.8,
+      "turnover_billion": 246.6,
       "vol_ratio": 1.18,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -6620,7 +6620,7 @@
         {
           "id": "2455",
           "name": "2455 全新",
-          "turnover_billion": 21.0,
+          "turnover_billion": 20.8,
           "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -6893,8 +6893,8 @@
       "id": "10_dram_flash",
       "name": "記憶體製造 (DRAM/Flash)",
       "group": "記憶體",
-      "turnover_billion": 201.1,
-      "vol_ratio": 0.83,
+      "turnover_billion": 199.3,
+      "vol_ratio": 0.82,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -6983,7 +6983,7 @@
         {
           "id": "2408",
           "name": "2408 南亞科",
-          "turnover_billion": 132.0,
+          "turnover_billion": 130.7,
           "vol_ratio": 0.94,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -7073,7 +7073,7 @@
         {
           "id": "2344",
           "name": "2344 華邦電",
-          "turnover_billion": 49.9,
+          "turnover_billion": 49.5,
           "vol_ratio": 0.74,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -7163,7 +7163,7 @@
         {
           "id": "2337",
           "name": "2337 旺宏",
-          "turnover_billion": 11.6,
+          "turnover_billion": 11.5,
           "vol_ratio": 0.55,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -7346,7 +7346,7 @@
       "id": "11_memory_module",
       "name": "記憶體模組與控制IC",
       "group": "記憶體",
-      "turnover_billion": 91.9,
+      "turnover_billion": 91.8,
       "vol_ratio": 1.14,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -8612,7 +8612,7 @@
       "id": "13_highspeed_pcb",
       "name": "高速PCB與多層板",
       "group": "PCB供應鏈",
-      "turnover_billion": 441.0,
+      "turnover_billion": 436.3,
       "vol_ratio": 0.8,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -8702,8 +8702,8 @@
         {
           "id": "2368",
           "name": "2368 金像電",
-          "turnover_billion": 55.8,
-          "vol_ratio": 0.66,
+          "turnover_billion": 54.8,
+          "vol_ratio": 0.65,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -8792,7 +8792,7 @@
         {
           "id": "3044",
           "name": "3044 健鼎",
-          "turnover_billion": 8.5,
+          "turnover_billion": 8.3,
           "vol_ratio": 0.52,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -8882,7 +8882,7 @@
         {
           "id": "2313",
           "name": "2313 華通",
-          "turnover_billion": 99.5,
+          "turnover_billion": 99.1,
           "vol_ratio": 0.95,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -8972,7 +8972,7 @@
         {
           "id": "4958",
           "name": "4958 臻鼎-KY",
-          "turnover_billion": 48.4,
+          "turnover_billion": 47.9,
           "vol_ratio": 0.7,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -9242,7 +9242,7 @@
         {
           "id": "3715",
           "name": "3715 定穎投控",
-          "turnover_billion": 50.2,
+          "turnover_billion": 50.1,
           "vol_ratio": 0.83,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -9332,7 +9332,7 @@
         {
           "id": "3037",
           "name": "3037 欣興",
-          "turnover_billion": 177.7,
+          "turnover_billion": 175.4,
           "vol_ratio": 0.87,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -9425,7 +9425,7 @@
       "id": "14_ccl_copper",
       "name": "CCL銅箔基板與玻纖布",
       "group": "PCB供應鏈",
-      "turnover_billion": 532.3,
+      "turnover_billion": 526.9,
       "vol_ratio": 0.67,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -9508,14 +9508,14 @@
         ],
         [
           95.6,
-          94.64
+          94.63
         ]
       ],
       "stocks": [
         {
           "id": "2383",
           "name": "2383 台光電",
-          "turnover_billion": 109.5,
+          "turnover_billion": 105.8,
           "vol_ratio": 0.71,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -9695,7 +9695,7 @@
         {
           "id": "6213",
           "name": "6213 聯茂",
-          "turnover_billion": 77.1,
+          "turnover_billion": 76.5,
           "vol_ratio": 0.84,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -9958,14 +9958,14 @@
             ],
             [
               96.36,
-              97.52
+              97.51
             ]
           ]
         },
         {
           "id": "1802",
           "name": "1802 台玻",
-          "turnover_billion": 44.4,
+          "turnover_billion": 44.3,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10055,7 +10055,7 @@
         {
           "id": "8039",
           "name": "8039 台虹",
-          "turnover_billion": 5.1,
+          "turnover_billion": 5.0,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10145,7 +10145,7 @@
         {
           "id": "1303",
           "name": "1303 南亞",
-          "turnover_billion": 174.8,
+          "turnover_billion": 173.7,
           "vol_ratio": 0.87,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10238,7 +10238,7 @@
       "id": "15_abf_substrate",
       "name": "ABF與BT載板",
       "group": "PCB供應鏈",
-      "turnover_billion": 378.7,
+      "turnover_billion": 374.6,
       "vol_ratio": 0.75,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -10328,7 +10328,7 @@
         {
           "id": "3037",
           "name": "3037 欣興",
-          "turnover_billion": 177.7,
+          "turnover_billion": 175.4,
           "vol_ratio": 0.87,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10418,8 +10418,8 @@
         {
           "id": "8046",
           "name": "8046 南電",
-          "turnover_billion": 103.7,
-          "vol_ratio": 0.59,
+          "turnover_billion": 102.7,
+          "vol_ratio": 0.58,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -10508,7 +10508,7 @@
         {
           "id": "3189",
           "name": "3189 景碩",
-          "turnover_billion": 97.3,
+          "turnover_billion": 96.4,
           "vol_ratio": 0.67,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10601,8 +10601,8 @@
       "id": "16_glass_substrate",
       "name": "玻璃基板與TGV",
       "group": "次世代封裝",
-      "turnover_billion": 345.2,
-      "vol_ratio": 0.81,
+      "turnover_billion": 342.1,
+      "vol_ratio": 0.8,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -10691,7 +10691,7 @@
         {
           "id": "3037",
           "name": "3037 欣興",
-          "turnover_billion": 177.7,
+          "turnover_billion": 175.4,
           "vol_ratio": 0.87,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -10781,7 +10781,7 @@
         {
           "id": "3481",
           "name": "3481 群創",
-          "turnover_billion": 18.2,
+          "turnover_billion": 18.1,
           "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -11321,8 +11321,8 @@
         {
           "id": "2464",
           "name": "2464 盟立",
-          "turnover_billion": 81.2,
-          "vol_ratio": 1.54,
+          "turnover_billion": 80.7,
+          "vol_ratio": 1.53,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -11404,14 +11404,14 @@
             ],
             [
               102.07,
-              96.78
+              96.79
             ]
           ]
         },
         {
           "id": "1802",
           "name": "1802 台玻",
-          "turnover_billion": 44.4,
+          "turnover_billion": 44.3,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -11504,8 +11504,8 @@
       "id": "17_cpo_silicon_photonics",
       "name": "矽光子與CPO",
       "group": "光通訊",
-      "turnover_billion": 244.5,
-      "vol_ratio": 0.97,
+      "turnover_billion": 241.2,
+      "vol_ratio": 0.96,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -11954,8 +11954,8 @@
         {
           "id": "6451",
           "name": "6451 訊芯-KY",
-          "turnover_billion": 1.7,
-          "vol_ratio": 0.58,
+          "turnover_billion": 1.6,
+          "vol_ratio": 0.57,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -12044,7 +12044,7 @@
         {
           "id": "3450",
           "name": "3450 聯鈞",
-          "turnover_billion": 8.5,
+          "turnover_billion": 8.4,
           "vol_ratio": 1.13,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -12134,8 +12134,8 @@
         {
           "id": "2345",
           "name": "2345 智邦",
-          "turnover_billion": 73.7,
-          "vol_ratio": 0.9,
+          "turnover_billion": 71.1,
+          "vol_ratio": 0.89,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -12224,8 +12224,8 @@
         {
           "id": "6442",
           "name": "6442 光聖",
-          "turnover_billion": 13.1,
-          "vol_ratio": 0.75,
+          "turnover_billion": 12.7,
+          "vol_ratio": 0.74,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -12404,7 +12404,7 @@
         {
           "id": "2455",
           "name": "2455 全新",
-          "turnover_billion": 21.0,
+          "turnover_billion": 20.8,
           "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -12497,7 +12497,7 @@
       "id": "18_optical_transceiver",
       "name": "光通訊與光收發模組",
       "group": "光通訊",
-      "turnover_billion": 155.0,
+      "turnover_billion": 154.4,
       "vol_ratio": 1.12,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -12587,8 +12587,8 @@
         {
           "id": "6442",
           "name": "6442 光聖",
-          "turnover_billion": 13.1,
-          "vol_ratio": 0.75,
+          "turnover_billion": 12.7,
+          "vol_ratio": 0.74,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -13037,7 +13037,7 @@
         {
           "id": "3450",
           "name": "3450 聯鈞",
-          "turnover_billion": 8.5,
+          "turnover_billion": 8.4,
           "vol_ratio": 1.13,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13217,7 +13217,7 @@
         {
           "id": "2455",
           "name": "2455 全新",
-          "turnover_billion": 21.0,
+          "turnover_billion": 20.8,
           "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13310,7 +13310,7 @@
       "id": "19_low_orbit_satellite",
       "name": "低軌衛星與微波通訊",
       "group": "網通衛星",
-      "turnover_billion": 767.3,
+      "turnover_billion": 761.7,
       "vol_ratio": 1.19,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -13490,7 +13490,7 @@
         {
           "id": "2313",
           "name": "2313 華通",
-          "turnover_billion": 99.5,
+          "turnover_billion": 99.1,
           "vol_ratio": 0.95,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13580,7 +13580,7 @@
         {
           "id": "6285",
           "name": "6285 啟碁",
-          "turnover_billion": 121.2,
+          "turnover_billion": 120.3,
           "vol_ratio": 2.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13760,7 +13760,7 @@
         {
           "id": "2383",
           "name": "2383 台光電",
-          "turnover_billion": 109.5,
+          "turnover_billion": 105.8,
           "vol_ratio": 0.71,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13850,7 +13850,7 @@
         {
           "id": "3596",
           "name": "3596 智易",
-          "turnover_billion": 34.8,
+          "turnover_billion": 34.6,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -13940,7 +13940,7 @@
         {
           "id": "5388",
           "name": "5388 中磊",
-          "turnover_billion": 84.8,
+          "turnover_billion": 84.5,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -14023,7 +14023,7 @@
             ],
             [
               108.78,
-              114.66
+              114.67
             ]
           ]
         },
@@ -14031,7 +14031,7 @@
           "id": "3062",
           "name": "3062 建漢",
           "turnover_billion": 0.2,
-          "vol_ratio": 1.83,
+          "vol_ratio": 1.84,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -14120,7 +14120,7 @@
         {
           "id": "2455",
           "name": "2455 全新",
-          "turnover_billion": 21.0,
+          "turnover_billion": 20.8,
           "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -14303,8 +14303,8 @@
       "id": "20_networking_switch",
       "name": "網通設備與高速交換器",
       "group": "網通衛星",
-      "turnover_billion": 338.3,
-      "vol_ratio": 1.96,
+      "turnover_billion": 334.3,
+      "vol_ratio": 1.95,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -14393,8 +14393,8 @@
         {
           "id": "2345",
           "name": "2345 智邦",
-          "turnover_billion": 73.7,
-          "vol_ratio": 0.9,
+          "turnover_billion": 71.1,
+          "vol_ratio": 0.89,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -14483,7 +14483,7 @@
         {
           "id": "6285",
           "name": "6285 啟碁",
-          "turnover_billion": 121.2,
+          "turnover_billion": 120.3,
           "vol_ratio": 2.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -14573,7 +14573,7 @@
         {
           "id": "5388",
           "name": "5388 中磊",
-          "turnover_billion": 84.8,
+          "turnover_billion": 84.5,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -14656,14 +14656,14 @@
             ],
             [
               108.78,
-              114.66
+              114.67
             ]
           ]
         },
         {
           "id": "3596",
           "name": "3596 智易",
-          "turnover_billion": 34.8,
+          "turnover_billion": 34.6,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -14753,7 +14753,7 @@
         {
           "id": "3704",
           "name": "3704 合勤控",
-          "turnover_billion": 21.6,
+          "turnover_billion": 21.5,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -15026,7 +15026,7 @@
       "id": "21_ai_server_odm",
       "name": "AI伺服器組裝",
       "group": "AI硬體",
-      "turnover_billion": 300.0,
+      "turnover_billion": 294.5,
       "vol_ratio": 1.09,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -15109,14 +15109,14 @@
         ],
         [
           101.48,
-          101.69
+          101.68
         ]
       ],
       "stocks": [
         {
           "id": "2317",
           "name": "2317 鴻海",
-          "turnover_billion": 54.5,
+          "turnover_billion": 53.8,
           "vol_ratio": 0.85,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -15206,7 +15206,7 @@
         {
           "id": "2382",
           "name": "2382 廣達",
-          "turnover_billion": 54.1,
+          "turnover_billion": 53.1,
           "vol_ratio": 1.61,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -15289,15 +15289,15 @@
             ],
             [
               101.73,
-              102.27
+              102.26
             ]
           ]
         },
         {
           "id": "3231",
           "name": "3231 緯創",
-          "turnover_billion": 23.2,
-          "vol_ratio": 0.65,
+          "turnover_billion": 23.1,
+          "vol_ratio": 0.64,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -15386,8 +15386,8 @@
         {
           "id": "6669",
           "name": "6669 緯穎",
-          "turnover_billion": 116.7,
-          "vol_ratio": 1.26,
+          "turnover_billion": 113.1,
+          "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -15566,7 +15566,7 @@
         {
           "id": "2376",
           "name": "2376 技嘉",
-          "turnover_billion": 28.4,
+          "turnover_billion": 28.3,
           "vol_ratio": 1.11,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -15836,7 +15836,7 @@
         {
           "id": "3706",
           "name": "3706 神達",
-          "turnover_billion": 13.8,
+          "turnover_billion": 13.7,
           "vol_ratio": 2.35,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -15929,8 +15929,8 @@
       "id": "22_server_chassis_rail",
       "name": "伺服器機殼與導軌",
       "group": "AI硬體",
-      "turnover_billion": 23.3,
-      "vol_ratio": 0.69,
+      "turnover_billion": 21.9,
+      "vol_ratio": 0.68,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -16012,15 +16012,15 @@
         ],
         [
           98.86,
-          99.05
+          99.04
         ]
       ],
       "stocks": [
         {
           "id": "2059",
           "name": "2059 川湖",
-          "turnover_billion": 17.7,
-          "vol_ratio": 0.72,
+          "turnover_billion": 16.5,
+          "vol_ratio": 0.71,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -16109,8 +16109,8 @@
         {
           "id": "8210",
           "name": "8210 勤誠",
-          "turnover_billion": 2.4,
-          "vol_ratio": 0.8,
+          "turnover_billion": 2.3,
+          "vol_ratio": 0.79,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -16562,8 +16562,8 @@
       "id": "23_liquid_cooling",
       "name": "散熱模組與水冷零組件",
       "group": "AI硬體",
-      "turnover_billion": 195.7,
-      "vol_ratio": 0.73,
+      "turnover_billion": 189.1,
+      "vol_ratio": 0.72,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -16652,8 +16652,8 @@
         {
           "id": "3017",
           "name": "3017 奇鋐",
-          "turnover_billion": 74.3,
-          "vol_ratio": 0.74,
+          "turnover_billion": 70.5,
+          "vol_ratio": 0.72,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -16832,8 +16832,8 @@
         {
           "id": "3653",
           "name": "3653 健策",
-          "turnover_billion": 41.7,
-          "vol_ratio": 0.64,
+          "turnover_billion": 39.6,
+          "vol_ratio": 0.63,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -16923,7 +16923,7 @@
           "id": "2421",
           "name": "2421 建準",
           "turnover_billion": 0.6,
-          "vol_ratio": 0.71,
+          "vol_ratio": 0.7,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -17103,7 +17103,7 @@
           "id": "3338",
           "name": "3338 泰碩",
           "turnover_billion": 0.0,
-          "vol_ratio": 1.03,
+          "vol_ratio": 1.02,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -17192,8 +17192,8 @@
         {
           "id": "8996",
           "name": "8996 高力",
-          "turnover_billion": 40.9,
-          "vol_ratio": 1.03,
+          "turnover_billion": 40.1,
+          "vol_ratio": 1.02,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -17375,8 +17375,8 @@
       "id": "24_ai_power_supply",
       "name": "AI電源供應器",
       "group": "AI電力",
-      "turnover_billion": 137.2,
-      "vol_ratio": 0.68,
+      "turnover_billion": 133.8,
+      "vol_ratio": 0.67,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -17458,15 +17458,15 @@
         ],
         [
           100.91,
-          100.06
+          100.05
         ]
       ],
       "stocks": [
         {
           "id": "2308",
           "name": "2308 台達電",
-          "turnover_billion": 97.2,
-          "vol_ratio": 0.63,
+          "turnover_billion": 94.1,
+          "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -17555,7 +17555,7 @@
         {
           "id": "2301",
           "name": "2301 光寶科",
-          "turnover_billion": 38.5,
+          "turnover_billion": 38.2,
           "vol_ratio": 0.94,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -17918,8 +17918,8 @@
       "id": "25_bbu_battery",
       "name": "BBU備援電池模組",
       "group": "AI電力",
-      "turnover_billion": 144.3,
-      "vol_ratio": 0.69,
+      "turnover_billion": 140.9,
+      "vol_ratio": 0.68,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -18008,8 +18008,8 @@
         {
           "id": "6781",
           "name": "6781 AES-KY",
-          "turnover_billion": 1.4,
-          "vol_ratio": 0.64,
+          "turnover_billion": 1.3,
+          "vol_ratio": 0.63,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -18458,8 +18458,8 @@
         {
           "id": "2308",
           "name": "2308 台達電",
-          "turnover_billion": 97.2,
-          "vol_ratio": 0.63,
+          "turnover_billion": 94.1,
+          "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -18548,7 +18548,7 @@
         {
           "id": "2301",
           "name": "2301 光寶科",
-          "turnover_billion": 38.5,
+          "turnover_billion": 38.2,
           "vol_ratio": 0.94,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -18641,8 +18641,8 @@
       "id": "26_robotics_vision",
       "name": "機器人與機器視覺",
       "group": "自動化",
-      "turnover_billion": 208.7,
-      "vol_ratio": 1.91,
+      "turnover_billion": 207.2,
+      "vol_ratio": 1.9,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -18731,7 +18731,7 @@
         {
           "id": "2359",
           "name": "2359 所羅門",
-          "turnover_billion": 20.0,
+          "turnover_billion": 19.8,
           "vol_ratio": 1.25,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -19001,7 +19001,7 @@
         {
           "id": "6166",
           "name": "6166 凌華",
-          "turnover_billion": 5.5,
+          "turnover_billion": 5.4,
           "vol_ratio": 2.06,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -19091,8 +19091,8 @@
         {
           "id": "2464",
           "name": "2464 盟立",
-          "turnover_billion": 81.2,
-          "vol_ratio": 1.54,
+          "turnover_billion": 80.7,
+          "vol_ratio": 1.53,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -19174,7 +19174,7 @@
             ],
             [
               102.07,
-              96.78
+              96.79
             ]
           ]
         },
@@ -19361,7 +19361,7 @@
         {
           "id": "2049",
           "name": "2049 上銀",
-          "turnover_billion": 96.2,
+          "turnover_billion": 95.5,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -19454,8 +19454,8 @@
       "id": "27_automation_precision",
       "name": "精密傳動與工具機",
       "group": "自動化",
-      "turnover_billion": 136.1,
-      "vol_ratio": 2.21,
+      "turnover_billion": 134.7,
+      "vol_ratio": 2.2,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -19544,7 +19544,7 @@
         {
           "id": "2049",
           "name": "2049 上銀",
-          "turnover_billion": 96.2,
+          "turnover_billion": 95.5,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -19634,7 +19634,7 @@
         {
           "id": "1590",
           "name": "1590 亞德客-KY",
-          "turnover_billion": 4.0,
+          "turnover_billion": 3.8,
           "vol_ratio": 0.82,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -19724,8 +19724,8 @@
         {
           "id": "4576",
           "name": "4576 大銀微系統",
-          "turnover_billion": 29.0,
-          "vol_ratio": 1.74,
+          "turnover_billion": 28.6,
+          "vol_ratio": 1.73,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -19807,7 +19807,7 @@
             ],
             [
               104.68,
-              97.09
+              97.1
             ]
           ]
         },
@@ -19815,7 +19815,7 @@
           "id": "4562",
           "name": "4562 全球傳動",
           "turnover_billion": 0.4,
-          "vol_ratio": 1.21,
+          "vol_ratio": 1.22,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -19905,7 +19905,7 @@
           "id": "1536",
           "name": "1536 和大",
           "turnover_billion": 0.7,
-          "vol_ratio": 1.28,
+          "vol_ratio": 1.27,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -19994,7 +19994,7 @@
         {
           "id": "4583",
           "name": "4583 台灣精銳",
-          "turnover_billion": 5.9,
+          "turnover_billion": 5.7,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -20087,8 +20087,8 @@
       "id": "28_ai_pc_brand",
       "name": "AI PC與品牌主機板",
       "group": "終端裝置",
-      "turnover_billion": 71.1,
-      "vol_ratio": 0.81,
+      "turnover_billion": 70.8,
+      "vol_ratio": 0.8,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -20177,8 +20177,8 @@
         {
           "id": "2357",
           "name": "2357 華碩",
-          "turnover_billion": 14.5,
-          "vol_ratio": 0.78,
+          "turnover_billion": 14.3,
+          "vol_ratio": 0.77,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -20447,7 +20447,7 @@
         {
           "id": "2376",
           "name": "2376 技嘉",
-          "turnover_billion": 28.4,
+          "turnover_billion": 28.3,
           "vol_ratio": 1.11,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -20537,8 +20537,8 @@
         {
           "id": "3231",
           "name": "3231 緯創",
-          "turnover_billion": 23.2,
-          "vol_ratio": 0.65,
+          "turnover_billion": 23.1,
+          "vol_ratio": 0.64,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -20630,8 +20630,8 @@
       "id": "29_ipc_edge_ai",
       "name": "工業電腦與邊緣AI",
       "group": "終端裝置",
-      "turnover_billion": 44.2,
-      "vol_ratio": 1.74,
+      "turnover_billion": 43.3,
+      "vol_ratio": 1.73,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -20713,15 +20713,15 @@
         ],
         [
           105.43,
-          100.14
+          100.15
         ]
       ],
       "stocks": [
         {
           "id": "2395",
           "name": "2395 研華",
-          "turnover_billion": 29.8,
-          "vol_ratio": 1.71,
+          "turnover_billion": 29.1,
+          "vol_ratio": 1.7,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -20803,14 +20803,14 @@
             ],
             [
               104.14,
-              99.45
+              99.46
             ]
           ]
         },
         {
           "id": "6414",
           "name": "6414 樺漢",
-          "turnover_billion": 4.8,
+          "turnover_billion": 4.7,
           "vol_ratio": 1.95,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -20901,7 +20901,7 @@
           "id": "8114",
           "name": "8114 振樺電",
           "turnover_billion": 0.2,
-          "vol_ratio": 0.99,
+          "vol_ratio": 0.98,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -21080,7 +21080,7 @@
         {
           "id": "6166",
           "name": "6166 凌華",
-          "turnover_billion": 5.5,
+          "turnover_billion": 5.4,
           "vol_ratio": 2.06,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -21171,7 +21171,7 @@
           "id": "6579",
           "name": "6579 研揚",
           "turnover_billion": 1.0,
-          "vol_ratio": 1.77,
+          "vol_ratio": 1.76,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -21253,7 +21253,7 @@
             ],
             [
               103.09,
-              101.22
+              101.21
             ]
           ]
         }
@@ -21263,8 +21263,8 @@
       "id": "30_optical_lens",
       "name": "光學鏡頭與車載鏡頭",
       "group": "光電零組件",
-      "turnover_billion": 78.3,
-      "vol_ratio": 0.74,
+      "turnover_billion": 75.9,
+      "vol_ratio": 0.73,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -21353,8 +21353,8 @@
         {
           "id": "3008",
           "name": "3008 大立光",
-          "turnover_billion": 49.9,
-          "vol_ratio": 0.68,
+          "turnover_billion": 47.7,
+          "vol_ratio": 0.67,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -21443,8 +21443,8 @@
         {
           "id": "3406",
           "name": "3406 玉晶光",
-          "turnover_billion": 22.5,
-          "vol_ratio": 0.87,
+          "turnover_billion": 22.3,
+          "vol_ratio": 0.86,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -21623,7 +21623,7 @@
         {
           "id": "3019",
           "name": "3019 亞光",
-          "turnover_billion": 2.3,
+          "turnover_billion": 2.2,
           "vol_ratio": 1.13,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -21896,7 +21896,7 @@
       "id": "31_panel_microled",
       "name": "面板與MicroLED",
       "group": "光電零組件",
-      "turnover_billion": 51.0,
+      "turnover_billion": 50.9,
       "vol_ratio": 0.65,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -21986,7 +21986,7 @@
         {
           "id": "3481",
           "name": "3481 群創",
-          "turnover_billion": 18.2,
+          "turnover_billion": 18.1,
           "vol_ratio": 0.62,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -22256,7 +22256,7 @@
         {
           "id": "3714",
           "name": "3714 富采",
-          "turnover_billion": 1.0,
+          "turnover_billion": 0.9,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -22529,7 +22529,7 @@
       "id": "32_passive_quartz",
       "name": "被動元件與石英元件",
       "group": "電子元件",
-      "turnover_billion": 81.2,
+      "turnover_billion": 80.3,
       "vol_ratio": 0.51,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -22612,14 +22612,14 @@
         ],
         [
           97.84,
-          95.72
+          95.71
         ]
       ],
       "stocks": [
         {
           "id": "2327",
           "name": "2327 國巨",
-          "turnover_billion": 51.2,
+          "turnover_billion": 50.4,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -22709,7 +22709,7 @@
         {
           "id": "2492",
           "name": "2492 華新科",
-          "turnover_billion": 21.4,
+          "turnover_billion": 21.2,
           "vol_ratio": 0.59,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -22890,7 +22890,7 @@
           "id": "3042",
           "name": "3042 晶技",
           "turnover_billion": 2.4,
-          "vol_ratio": 0.56,
+          "vol_ratio": 0.55,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -23152,7 +23152,7 @@
             ],
             [
               96.83,
-              96.56
+              96.55
             ]
           ]
         },
@@ -23252,7 +23252,7 @@
       "id": "33_connector_cable",
       "name": "高速連接器與線束",
       "group": "電子元件",
-      "turnover_billion": 65.1,
+      "turnover_billion": 63.7,
       "vol_ratio": 0.85,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -23342,7 +23342,7 @@
         {
           "id": "3665",
           "name": "3665 貿聯-KY",
-          "turnover_billion": 32.9,
+          "turnover_billion": 32.2,
           "vol_ratio": 0.78,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -23432,7 +23432,7 @@
         {
           "id": "3533",
           "name": "3533 嘉澤",
-          "turnover_billion": 12.3,
+          "turnover_billion": 12.0,
           "vol_ratio": 0.61,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -23702,7 +23702,7 @@
         {
           "id": "3023",
           "name": "3023 信邦",
-          "turnover_billion": 18.7,
+          "turnover_billion": 18.3,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -23885,7 +23885,7 @@
       "id": "34_heavy_electric",
       "name": "重電與強韌電網",
       "group": "電力能源",
-      "turnover_billion": 16.7,
+      "turnover_billion": 16.2,
       "vol_ratio": 1.01,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -23975,8 +23975,8 @@
         {
           "id": "1519",
           "name": "1519 華城",
-          "turnover_billion": 12.6,
-          "vol_ratio": 1.09,
+          "turnover_billion": 12.2,
+          "vol_ratio": 1.08,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -24156,7 +24156,7 @@
           "id": "1503",
           "name": "1503 士電",
           "turnover_billion": 1.3,
-          "vol_ratio": 1.18,
+          "vol_ratio": 1.17,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -24336,7 +24336,7 @@
           "id": "1514",
           "name": "1514 亞力",
           "turnover_billion": 0.5,
-          "vol_ratio": 1.01,
+          "vol_ratio": 1.0,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -24699,7 +24699,7 @@
           "id": "1608",
           "name": "1608 華榮",
           "turnover_billion": 0.1,
-          "vol_ratio": 0.72,
+          "vol_ratio": 0.71,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -25424,7 +25424,7 @@
       "id": "37_container_shipping",
       "name": "貨櫃航運",
       "group": "航運航空",
-      "turnover_billion": 20.5,
+      "turnover_billion": 20.4,
       "vol_ratio": 0.5,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -25514,7 +25514,7 @@
         {
           "id": "2603",
           "name": "2603 長榮",
-          "turnover_billion": 12.4,
+          "turnover_billion": 12.3,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -25604,7 +25604,7 @@
         {
           "id": "2609",
           "name": "2609 陽明",
-          "turnover_billion": 5.1,
+          "turnover_billion": 5.0,
           "vol_ratio": 0.94,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -25694,7 +25694,7 @@
         {
           "id": "2615",
           "name": "2615 萬海",
-          "turnover_billion": 3.1,
+          "turnover_billion": 3.0,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -26683,7 +26683,7 @@
             ],
             [
               99.71,
-              99.78
+              99.79
             ]
           ]
         },
@@ -26781,7 +26781,7 @@
           "id": "2727",
           "name": "2727 王品",
           "turnover_billion": 0.2,
-          "vol_ratio": 0.58,
+          "vol_ratio": 0.56,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -26871,7 +26871,7 @@
           "id": "2731",
           "name": "2731 雄獅",
           "turnover_billion": 0.2,
-          "vol_ratio": 0.8,
+          "vol_ratio": 0.79,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -26961,7 +26961,7 @@
           "id": "2707",
           "name": "2707 晶華",
           "turnover_billion": 0.1,
-          "vol_ratio": 0.66,
+          "vol_ratio": 0.65,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -27053,7 +27053,7 @@
       "id": "40_financial_holding",
       "name": "金控與大型銀行",
       "group": "金融",
-      "turnover_billion": 342.6,
+      "turnover_billion": 342.0,
       "vol_ratio": 1.21,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -27143,7 +27143,7 @@
         {
           "id": "2881",
           "name": "2881 富邦金",
-          "turnover_billion": 32.8,
+          "turnover_billion": 32.7,
           "vol_ratio": 0.88,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -27323,7 +27323,7 @@
         {
           "id": "2891",
           "name": "2891 中信金",
-          "turnover_billion": 112.9,
+          "turnover_billion": 112.8,
           "vol_ratio": 1.71,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -27503,7 +27503,7 @@
         {
           "id": "2884",
           "name": "2884 玉山金",
-          "turnover_billion": 16.7,
+          "turnover_billion": 16.6,
           "vol_ratio": 1.1,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -27773,7 +27773,7 @@
         {
           "id": "2880",
           "name": "2880 華南金",
-          "turnover_billion": 58.1,
+          "turnover_billion": 58.0,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -28043,7 +28043,7 @@
         {
           "id": "2890",
           "name": "2890 永豐金",
-          "turnover_billion": 13.2,
+          "turnover_billion": 13.1,
           "vol_ratio": 0.9,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -28226,7 +28226,7 @@
       "id": "41_securities_life",
       "name": "證券與獨立銀行壽險",
       "group": "金融",
-      "turnover_billion": 8.2,
+      "turnover_billion": 8.1,
       "vol_ratio": 0.67,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -28399,7 +28399,7 @@
             ],
             [
               100.01,
-              100.28
+              100.29
             ]
           ]
         },
@@ -28859,8 +28859,8 @@
       "id": "42_biotech_newdrug",
       "name": "生技新藥與CDMO",
       "group": "生技醫療",
-      "turnover_billion": 109.5,
-      "vol_ratio": 2.14,
+      "turnover_billion": 106.7,
+      "vol_ratio": 2.13,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -28949,8 +28949,8 @@
         {
           "id": "6446",
           "name": "6446 藥華藥",
-          "turnover_billion": 88.9,
-          "vol_ratio": 2.48,
+          "turnover_billion": 86.6,
+          "vol_ratio": 2.47,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -29032,15 +29032,15 @@
             ],
             [
               102.84,
-              105.95
+              105.94
             ]
           ]
         },
         {
           "id": "6472",
           "name": "6472 保瑞",
-          "turnover_billion": 14.5,
-          "vol_ratio": 2.07,
+          "turnover_billion": 14.1,
+          "vol_ratio": 2.05,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -29122,7 +29122,7 @@
             ],
             [
               104.75,
-              103.77
+              103.75
             ]
           ]
         },
@@ -29219,8 +29219,8 @@
         {
           "id": "1795",
           "name": "1795 美時",
-          "turnover_billion": 2.6,
-          "vol_ratio": 0.51,
+          "turnover_billion": 2.5,
+          "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -29755,7 +29755,7 @@
         ],
         [
           101.76,
-          101.75
+          101.74
         ]
       ],
       "stocks": [
@@ -29763,7 +29763,7 @@
           "id": "1760",
           "name": "1760 寶齡富錦",
           "turnover_billion": 0.4,
-          "vol_ratio": 1.55,
+          "vol_ratio": 1.54,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -30205,14 +30205,14 @@
             ],
             [
               100.33,
-              101.09
+              101.08
             ]
           ]
         },
         {
           "id": "6782",
           "name": "6782 視陽",
-          "turnover_billion": 2.1,
+          "turnover_billion": 2.0,
           "vol_ratio": 0.98,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -30938,8 +30938,8 @@
       "id": "45_petrochem_plastics",
       "name": "塑化與台塑四寶",
       "group": "傳產原物料",
-      "turnover_billion": 216.0,
-      "vol_ratio": 0.92,
+      "turnover_billion": 214.9,
+      "vol_ratio": 0.91,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -31028,7 +31028,7 @@
         {
           "id": "1301",
           "name": "1301 台塑",
-          "turnover_billion": 4.5,
+          "turnover_billion": 4.4,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -31118,7 +31118,7 @@
         {
           "id": "1303",
           "name": "1303 南亞",
-          "turnover_billion": 174.8,
+          "turnover_billion": 173.7,
           "vol_ratio": 0.87,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -31208,7 +31208,7 @@
         {
           "id": "1326",
           "name": "1326 台化",
-          "turnover_billion": 7.5,
+          "turnover_billion": 7.4,
           "vol_ratio": 1.15,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -31298,7 +31298,7 @@
         {
           "id": "6505",
           "name": "6505 台塑化",
-          "turnover_billion": 28.4,
+          "turnover_billion": 28.3,
           "vol_ratio": 1.77,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -31571,8 +31571,8 @@
       "id": "46_cement_construction",
       "name": "水泥與營建資產",
       "group": "傳產原物料",
-      "turnover_billion": 20.5,
-      "vol_ratio": 1.23,
+      "turnover_billion": 20.3,
+      "vol_ratio": 1.22,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
       "trail": [
@@ -31654,7 +31654,7 @@
         ],
         [
           101.28,
-          101.79
+          101.78
         ]
       ],
       "stocks": [
@@ -31841,7 +31841,7 @@
         {
           "id": "2542",
           "name": "2542 興富發",
-          "turnover_billion": 2.9,
+          "turnover_billion": 2.8,
           "vol_ratio": 1.08,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -32112,7 +32112,7 @@
           "id": "5522",
           "name": "5522 遠雄",
           "turnover_billion": 0.4,
-          "vol_ratio": 0.86,
+          "vol_ratio": 0.85,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -32201,7 +32201,7 @@
         {
           "id": "2548",
           "name": "2548 華固",
-          "turnover_billion": 9.8,
+          "turnover_billion": 9.6,
           "vol_ratio": 2.17,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -32655,7 +32655,7 @@
           "id": "6605",
           "name": "6605 帝寶",
           "turnover_billion": 0.1,
-          "vol_ratio": 1.09,
+          "vol_ratio": 1.08,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -32737,7 +32737,7 @@
             ],
             [
               101.38,
-              101.69
+              101.68
             ]
           ]
         },
@@ -33107,7 +33107,7 @@
       "id": "48_aerospace_defense",
       "name": "軍工與航太工業",
       "group": "政策題材",
-      "turnover_billion": 16.7,
+      "turnover_billion": 16.6,
       "vol_ratio": 1.91,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -33640,7 +33640,7 @@
             ],
             [
               98.86,
-              100.1
+              100.11
             ]
           ]
         },
@@ -33738,7 +33738,7 @@
           "id": "2208",
           "name": "2208 台船",
           "turnover_billion": 0.2,
-          "vol_ratio": 1.18,
+          "vol_ratio": 1.17,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
           "trail": [
@@ -33830,7 +33830,7 @@
       "id": "49_software_telecom",
       "name": "資安軟體與電信服務",
       "group": "軟體防禦",
-      "turnover_billion": 102.7,
+      "turnover_billion": 102.3,
       "vol_ratio": 1.22,
       "inst_net_billion": 0.0,
       "foreign_trust_net_billion": 0.0,
@@ -33920,7 +33920,7 @@
         {
           "id": "2412",
           "name": "2412 中華電",
-          "turnover_billion": 9.4,
+          "turnover_billion": 9.3,
           "vol_ratio": 0.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -34190,7 +34190,7 @@
         {
           "id": "6214",
           "name": "6214 精誠",
-          "turnover_billion": 18.8,
+          "turnover_billion": 18.6,
           "vol_ratio": 2.5,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
@@ -34280,7 +34280,7 @@
         {
           "id": "3029",
           "name": "3029 零壹",
-          "turnover_billion": 13.1,
+          "turnover_billion": 13.0,
           "vol_ratio": 1.23,
           "inst_net_billion": 0.0,
           "foreign_trust_net_billion": 0.0,
